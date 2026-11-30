@@ -287,6 +287,21 @@
   .track-heads .th.hack{background:var(--amber);}
   .track-heads .th small{display:block;font-weight:500;opacity:.85;font-size:11px;margin-top:2px;}
 
+  /* SESSION CHAIRS */
+  .chair-row{
+    display:grid;
+    grid-template-columns:96px 1fr 1fr 1fr;
+    gap:12px;
+    margin:-2px 0 4px;
+  }
+  .chair-row .chair{
+    font-size:12px;
+    color:var(--grey);
+    font-style:italic;
+    padding:0 2px;
+  }
+  .chair-row .chair b{font-style:normal;color:var(--navy-light);}
+
   /* SPEAKER DIRECTORY */
   .speaker-grid{
     display:grid;
@@ -341,6 +356,8 @@
     .break, .row.solo .break{grid-column:1;}
     .note-row{grid-column:1;}
     .track-heads{display:none;}
+    .chair-row{grid-template-columns:1fr;gap:2px;margin:-6px 0 8px;}
+    .chair-row .chair::before{content:attr(data-track) ": ";font-weight:700;color:var(--navy-light);font-style:normal;}
     .card::before{
       content:attr(data-track);
       display:block;
@@ -412,8 +429,6 @@
       <li><a class="tab" href="/summit-2026/speakers">Speaker Line-up</a></li>
       <li><a class="tab" href="/summit-2026/info#getting-there">Location &amp; Getting Around</a></li>
       <li><a class="tab" href="/summit-2026/expo">Expo</a></li>
-      <li><span class="tab-off" aria-disabled="true">Start-up Battle<span class="sr-only"> (coming soon)</span></span></li>
-      <li><span class="tab-off" aria-disabled="true">Demos<span class="sr-only"> (coming soon)</span></span></li>
       <li><a class="tab" href="/summit-2026/hackathon">Hackathon</a></li>
       <li><a class="tab" href="/summit-2026/workshops">Workshops</a></li>
       <li><a class="tab" href="/summit-2026/sponsors">Sponsors</a></li>
@@ -421,7 +436,6 @@
       <li><a class="tab" href="/summit-2026/info#other">Other Information</a></li>
       <li><a class="tab" href="/summit-2026/info">Speaker and Exhibitor Information</a></li>
     </ul>
-    <p>Greyed-out sections are coming soon.</p>
   </div>
 </nav>
 <!-- /summit-tabs -->
@@ -429,8 +443,8 @@
 <div class="wrap">
 
   <div class="legend">
-    <div class="item"><span class="dot tech"></span> Technical Track — Tim Winton Lecture Theatre, Room 213.101</div>
-    <div class="item"><span class="dot impact"></span> Business &amp; Impact Track — Tim Winton Lecture Theatre, Room 213.104</div>
+    <div class="item"><span class="dot tech"></span> Technical Track — Tim Winton Lecture Theatre, 213.101</div>
+    <div class="item"><span class="dot impact"></span> Business &amp; Impact Track — Tim Winton Lecture Theatre, 213.104</div>
     <div class="item"><span class="dot hack"></span> Hackathon &amp; Workshops — B105, Level 4</div>
   </div>
 
@@ -439,23 +453,23 @@
   <div class="schedule">
 
     <div class="row solo">
-      <div class="time">8:45 AM<span class="end">45 min</span></div>
-      <div class="break optional"><span class="opt-tag">Optional</span>☀️ Get-to-Know-You Coffee <span class="loc">— La Vita Café, Curtin Uni · hosted by Jia</span></div>
+      <div class="time">8:30 AM<span class="end">45 min</span></div>
+      <div class="break optional"><span class="opt-tag">Optional</span>☀️ Get-to-Know-You Coffee <span class="loc">— Coffee Cart, near Curtin Library B105 · hosted by Jia · grab your coffee token at Rego</span></div>
     </div>
 
     <div class="row solo">
-      <div class="time">9:30 AM<span class="end">30 min</span></div>
-      <div class="break">☕ Registration &amp; Morning Tea <span class="loc">— Tim Winton Foyer</span></div>
+      <div class="time">9:15 AM<span class="end">30 min</span></div>
+      <div class="break">☕ Registration, Morning Tea and Start-up Expo <span class="loc">— Library, Building 105 Level 4 · then move to Tim Winton LT</span></div>
     </div>
 
     <div class="row solo">
-      <div class="time">10:00 AM<span class="end">10 min</span></div>
-      <div class="break">👋 Welcome, Housekeeping &amp; Sponsor Message <span class="loc">— Perth AI and sponsors (Interfuze Consulting, Cohezion, ACS, WADSIH, Horst Maberly)</span></div>
+      <div class="time">9:45 AM<span class="end">10 min</span></div>
+      <div class="break">👋 Welcome, Housekeeping &amp; Sponsor Message <span class="loc">— Tim Winton LT 213.101 · Perth AI and sponsors (Interfuze Consulting, Cohezion, ACS, WADSIH, Horst Maberly)</span></div>
     </div>
 
     <div class="row solo">
-      <div class="time">10:10 AM<span class="end">20 min</span></div>
-      <div class="break"><span>🎤 Opening Keynote — <img class="break-photo" src="/images/2026/1212-disrupt-summit/speakers/rafael-avigad.jpeg" alt="" width="200" height="200"><b style="color:var(--ink)"><a class="sp-link-name" id="agenda-rafael-avigad" href="/summit-2026/speakers#rafael-avigad">Rafael Avigad</a></b></span> <span class="dur">10:10–10:30 AM</span><span class="tag keynote">20 MIN</span> <span class="loc">— Slop: a deep dive</span></div>
+      <div class="time">9:55 AM<span class="end">25 min</span></div>
+      <div class="break"><span>🎤 Opening Keynote — <img class="break-photo" src="/images/2026/1212-disrupt-summit/speakers/rafael-avigad.jpeg" alt="" width="200" height="200"><b style="color:var(--ink)"><a class="sp-link-name" id="agenda-rafael-avigad" href="/summit-2026/speakers#rafael-avigad">Rafael Avigad</a></b></span> <span class="dur">9:55–10:20 AM</span><span class="tag keynote">25 MIN</span> <span class="loc">— Slop: a deep dive</span></div>
     </div>
 
   </div>
@@ -471,46 +485,53 @@
 
   <div class="schedule">
 
+    <div class="row chair-row">
+      <div class="time"></div>
+      <div class="chair" data-track="Technical Track">👤 Session Chair: <b>TBC</b></div>
+      <div class="chair" data-track="Business &amp; Impact Track">👤 Session Chair: <b>Madelene Kawitzki</b>, ACS WA Vice President</div>
+      <div></div>
+    </div>
+
     <div class="row">
-      <div class="time">10:35 AM<span class="end">11:00</span></div>
+      <div class="time">10:20 AM<span class="end">10:45</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/jakub-suplicki.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-jakub-suplicki" href="/summit-2026/speakers#jakub-suplicki">Jakub Suplicki</a> <span class="dur">10:35–11:00 AM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/jakub-suplicki.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-jakub-suplicki" href="/summit-2026/speakers#jakub-suplicki">Jakub Suplicki</a> <span class="dur">10:20–10:45 AM</span></div>
         <div class="title">How a Chatbot Cost a Man His Italian Car Collection</div>
         <p class="teaser">A live demo of what happens when an AI agent isn't checked on what it's allowed to do.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag tbc">Details TBC</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/team/alex-jenkins.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-alex-jenkins" href="/summit-2026/speakers#alex-jenkins">Alex Jenkins</a> <span class="dur">10:35–11:00 AM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/team/alex-jenkins.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-alex-jenkins" href="/summit-2026/speakers#alex-jenkins">Alex Jenkins</a> <span class="dur">10:20–10:45 AM</span></div>
         <div class="title">Talk details to be confirmed</div>
         <p class="teaser">More info coming soon — check back closer to the event.</p>
       </div>
       <div class="card hack" data-track="Hackathon & Workshops">
         <span class="tag talk">Hackathon</span>
-        <div class="speaker"><span class="agenda-photos"><img class="agenda-photo" src="/team/timothy-de-boer.jpg" alt="" width="64" height="64"><img class="agenda-photo" src="/team/mash-prime.jpeg" alt="" width="64" height="64"></span><a class="sp-link-name" id="agenda-mash-prime-and-tim-de-boer" href="/summit-2026/speakers#mash-prime-and-tim-de-boer">Tim de Boer &amp; Mash Prime</a> <span class="dur">from 10:35 AM</span></div>
-        <div class="title"><a href="/summit-2026/hackathon">Hackathon Kicks Off</a></div>
+        <div class="speaker"><span class="agenda-photos"><img class="agenda-photo" src="/team/timothy-de-boer.jpg" alt="" width="64" height="64"><img class="agenda-photo" src="/team/mash-prime.jpeg" alt="" width="64" height="64"></span><a class="sp-link-name" id="agenda-mash-prime-and-tim-de-boer" href="/summit-2026/speakers#mash-prime-and-tim-de-boer">Tim de Boer &amp; Mash Prime</a> <span class="dur">from 10:20 AM</span></div>
+        <div class="title"><a href="/summit-2026/hackathon">Hack for Hearts Hackathon Kicks Off</a></div>
         <p class="teaser">Teams form and start building. <a href="/summit-2026/hackathon">About the hackathon</a>.</p>
       </div>
     </div>
 
     <div class="row">
-      <div class="time">11:05 AM<span class="end">11:30</span></div>
+      <div class="time">10:50 AM<span class="end">11:15</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/camilo-pestana.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-camilo-pestana" href="/summit-2026/speakers#camilo-pestana">Dr Camilo Pestana</a> <span class="dur">11:05–11:30 AM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/camilo-pestana.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-camilo-pestana" href="/summit-2026/speakers#camilo-pestana">Dr Camilo Pestana</a> <span class="dur">10:50–11:15 AM</span></div>
         <div class="title">Breaking AI: How to Hack Intelligent Systems</div>
         <p class="teaser">Beyond prompt injection: learn how to hack any AI system, from decision models to self-driving cars and more, and how to test for it.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><span class="agenda-photos"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Jimmy-Li.jpeg" alt="" width="64" height="64"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/alex-wood.jpeg" alt="" width="64" height="64"></span><a class="sp-link-name" id="agenda-jimmy-li" href="/summit-2026/speakers#jimmy-li">Jimmy Li &amp; Alex Wood</a> <span class="dur">11:05–11:30 AM</span></div>
+        <div class="speaker"><span class="agenda-photos"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Jimmy-Li.jpeg" alt="" width="64" height="64"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/alex-wood.jpeg" alt="" width="64" height="64"></span><a class="sp-link-name" id="agenda-jimmy-li" href="/summit-2026/speakers#jimmy-li">Jimmy Li &amp; Alex Wood</a> <span class="dur">10:50–11:15 AM</span></div>
         <div class="title">AI in Practice: A Tech Visit to China</div>
         <p class="teaser">Agents, open-source and robotics — notes from GOSIM Shenzhen 2026.</p>
       </div>
       <div class="split" data-track="Hackathon & Workshops">
         <div class="card hack" data-track="Hackathon & Workshops">
           <span class="tag workshop">Workshop</span><span class="tag duration">2 HRS</span>
-          <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/andy-spamer.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-andy-spamer" href="/summit-2026/speakers#andy-spamer">Andy Spamer</a> <span class="dur">11:15 AM–1:15 PM</span></div>
+          <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/andy-spamer.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-andy-spamer" href="/summit-2026/speakers#andy-spamer">Andy Spamer</a> <span class="dur">11:00 AM–1:00 PM</span></div>
           <div class="title">A 2-Hour Speedrun of Yegge's 8 Levels of Agentic Coding</div>
           <p class="teaser">From tab completion to your own custom harness. Bring a laptop and an AI subscription.</p>
         </div>
@@ -520,16 +541,16 @@
     </div>
 
     <div class="row">
-      <div class="time">11:35 AM<span class="end">12:00</span></div>
+      <div class="time">11:20 AM<span class="end">11:45</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Michelle-Sandford.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-michelle-sandford" href="/summit-2026/speakers#michelle-sandford">Michelle Sandford</a> <span class="dur">11:35 AM–12:00 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Michelle-Sandford.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-michelle-sandford" href="/summit-2026/speakers#michelle-sandford">Michelle Sandford</a> <span class="dur">11:20–11:45 AM</span></div>
         <div class="title">Building the AI Native Cloud</div>
         <p class="teaser">What it takes to build cloud infrastructure that's AI-native from the ground up.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag demo">Demo</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/jia-keatnuxsuo.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-jia-keatnuxsuo" href="/summit-2026/speakers#jia-keatnuxsuo">Jia Keatnuxsuo</a> <span class="dur">11:35 AM–12:00 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/jia-keatnuxsuo.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-jia-keatnuxsuo" href="/summit-2026/speakers#jia-keatnuxsuo">Jia Keatnuxsuo</a> <span class="dur">11:20–11:45 AM</span></div>
         <div class="title">Full Stack Sorcery</div>
         <p class="teaser">Voice AI, sensors and glowing lights: building a physical "crystal ball" on stage.</p>
       </div>
@@ -537,59 +558,66 @@
     </div>
 
     <div class="row">
-      <div class="time">12:05 PM<span class="end">12:30</span></div>
+      <div class="time">11:50 AM<span class="end">12:15</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Vladimir-Vorotilov.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-vladimir-vorotilov" href="/summit-2026/speakers#vladimir-vorotilov">Vladimir Vorotilov</a> <span class="dur">12:05–12:30 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Vladimir-Vorotilov.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-vladimir-vorotilov" href="/summit-2026/speakers#vladimir-vorotilov">Vladimir Vorotilov</a> <span class="dur">11:50 AM–12:15 PM</span></div>
         <div class="title">Digital Twins That Act</div>
         <p class="teaser">Digital twins, ontologies and agents that act inside limits a person set, drawn from a mine haulage twin.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Noal-Atkinson-profile.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-noal-atkinson" href="/summit-2026/speakers#noal-atkinson">Dr Noal Atkinson</a> <span class="dur">12:05–12:30 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Noal-Atkinson-profile.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-noal-atkinson" href="/summit-2026/speakers#noal-atkinson">Dr Noal Atkinson</a> <span class="dur">11:50 AM–12:15 PM</span></div>
         <div class="title">Silicon Valley, Shenzhen and the rest of us: What really fuels an AI Superpower</div>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Workshop wraps up at 1:15 PM · hackathon continues</div>
+      <div class="cont-card" data-track="Hackathon & Workshops">↳ Workshop wraps up at 1:00 PM · hackathon continues</div>
     </div>
 
     <div class="row solo">
-      <div class="time">12:30 PM<span class="end">60 min</span></div>
-      <div class="break">🍽️ Networking Lunch <span class="loc">— Tim Winton Foyer / Lantern · Hackathon &amp; workshops continue through lunch</span></div>
+      <div class="time">12:15 PM<span class="end">60 min</span></div>
+      <div class="break">🍽️ Networking Lunch and Expo <span class="loc">— Library, Building 105 Level 4 · Hackathon &amp; workshops continue through lunch</span></div>
+    </div>
+
+    <div class="row chair-row">
+      <div class="time"></div>
+      <div class="chair" data-track="Technical Track">👤 Session Chair: <b>TBC</b></div>
+      <div class="chair" data-track="Business &amp; Impact Track">👤 Session Chair: <b>TBC</b></div>
+      <div></div>
     </div>
 
     <div class="row">
-      <div class="time">1:30 PM<span class="end">1:55</span></div>
+      <div class="time">1:15 PM<span class="end">1:40</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag handson">Hands-On</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/John-Marshall.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-john-marshall" href="/summit-2026/speakers#john-marshall">John Marshall</a> <span class="dur">1:30–1:55 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/John-Marshall.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-john-marshall" href="/summit-2026/speakers#john-marshall">John Marshall</a> <span class="dur">1:15–1:40 PM</span></div>
         <div class="title">From Alarm to Root Cause: Agentic NetOps on AWS AgentCore</div>
         <p class="teaser">How an agentic system reasons from a network alarm to a probable root cause.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/charlotte-mawle.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-charlotte-mawle" href="/summit-2026/speakers#charlotte-mawle">Charlotte Mawle</a> <span class="dur">1:30–1:55 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/charlotte-mawle.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-charlotte-mawle" href="/summit-2026/speakers#charlotte-mawle">Charlotte Mawle</a> <span class="dur">1:15–1:40 PM</span></div>
         <div class="title">AI Adoption &amp; Change Management</div>
         <p class="teaser">Helping organisations actually adopt AI — the change management side of the rollout.</p>
       </div>
       <div class="card hack" data-track="Hackathon & Workshops">
         <span class="tag talk">Hackathon</span>
         <div class="speaker">Hackathon Build Time <span class="dur">(run by <span class="agenda-photos"><img class="agenda-photo" src="/team/timothy-de-boer.jpg" alt="" width="64" height="64"><img class="agenda-photo" src="/team/mash-prime.jpeg" alt="" width="64" height="64"></span><a class="sp-link-name" href="/summit-2026/speakers#mash-prime-and-tim-de-boer">Tim de Boer &amp; Mash Prime</a>)</span></div>
-        <div class="title">Through to judging at 3:45 PM</div>
+        <div class="title">Through to judging at 3:40 PM</div>
         <p class="teaser">Teams keep building — drop by the Hackathon Lab any time.</p>
       </div>
     </div>
 
     <div class="row">
-      <div class="time">2:00 PM<span class="end">2:25</span></div>
+      <div class="time">1:45 PM<span class="end">2:10</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/richard-giles.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-richard-giles" href="/summit-2026/speakers#richard-giles">Richard Giles</a> <span class="dur">2:00–2:25 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/richard-giles.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-richard-giles" href="/summit-2026/speakers#richard-giles">Richard Giles</a> <span class="dur">1:45–2:10 PM</span></div>
         <div class="title">How Far Can You Let the Agents Run?</div>
         <p class="teaser">Exploring the feedback loops and limits of autonomous software development.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Stephanie-Stoll.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-stephanie-stoll" href="/summit-2026/speakers#stephanie-stoll">Dr Stephanie Stoll</a> <span class="dur">2:00–2:25 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Stephanie-Stoll.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-stephanie-stoll" href="/summit-2026/speakers#stephanie-stoll">Dr Stephanie Stoll</a> <span class="dur">1:45–2:10 PM</span></div>
         <div class="title">Brain Enshittification: AI and Cognitive Outsourcing</div>
         <p class="teaser">What happens to our thinking when we outsource it to AI?</p>
       </div>
@@ -597,16 +625,16 @@
     </div>
 
     <div class="row">
-      <div class="time">2:30 PM<span class="end">2:55</span></div>
+      <div class="time">2:15 PM<span class="end">2:40</span></div>
       <div class="card tech" data-track="Technical Track">
-        <span class="tag handson">Hands-On</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><span class="agenda-photos"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/aidan-morgan.webp" alt="" width="64" height="64"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/cairo-malet.webp" alt="" width="64" height="64"></span><a class="sp-link-name" id="agenda-aidan-morgan" href="/summit-2026/speakers#aidan-morgan">Aidan Morgan &amp; Cairo Malet</a> <span class="dur">2:30–2:55 PM</span></div>
+        <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
+        <div class="speaker"><span class="agenda-photos"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/aidan-morgan.webp" alt="" width="64" height="64"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/cairo-malet.webp" alt="" width="64" height="64"></span><a class="sp-link-name" id="agenda-aidan-morgan" href="/summit-2026/speakers#aidan-morgan">Aidan Morgan &amp; Cairo Malet</a> <span class="dur">2:15–2:40 PM</span></div>
         <div class="title">The Road to HAL Is Paved with Good Intentions: Pragmatic AI Security</div>
         <p class="teaser">What can go wrong when AI moves from demo to production, and the controls to put in place before launch.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Jack-Taylor.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-jack-taylor" href="/summit-2026/speakers#jack-taylor">Jack Taylor</a> <span class="dur">2:30–2:55 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Jack-Taylor.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-jack-taylor" href="/summit-2026/speakers#jack-taylor">Jack Taylor</a> <span class="dur">2:15–2:40 PM</span></div>
         <div class="title">Politics Will Never Be the Same</div>
         <p class="teaser">What WA's MPs are really saying about AI, and who fact-checks the AI when only AI can read everything.</p>
       </div>
@@ -614,16 +642,16 @@
     </div>
 
     <div class="row">
-      <div class="time">3:00 PM<span class="end">3:25</span></div>
+      <div class="time">2:45 PM<span class="end">3:10</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/team/kristina-gagalova.jpg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-kristina-gagalova" href="/summit-2026/speakers#kristina-gagalova">Dr Kristina Gagalova</a> <span class="dur">3:00–3:25 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/team/kristina-gagalova.jpg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-kristina-gagalova" href="/summit-2026/speakers#kristina-gagalova">Dr Kristina Gagalova</a> <span class="dur">2:45–3:10 PM</span></div>
         <div class="title">AI in Scientific Research: Co-scientist for Protein Design</div>
         <p class="teaser">How AI is accelerating bioinformatics, from coding co-scientists to protein design.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag talk">Talk</span><span class="tag duration">25 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Lydia%20Dawe.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-lydia-dawe" href="/summit-2026/speakers#lydia-dawe">Lydia Dawe</a> <span class="dur">3:00–3:25 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Lydia%20Dawe.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-lydia-dawe" href="/summit-2026/speakers#lydia-dawe">Lydia Dawe</a> <span class="dur">2:45–3:10 PM</span></div>
         <div class="title">Navigating Copyright and AI in the Australian Context</div>
         <p class="teaser">How copyright and AI intersect, and where the debate stands in Australia and the US.</p>
       </div>
@@ -631,43 +659,50 @@
     </div>
 
     <div class="row solo">
-      <div class="time">3:25 PM<span class="end">20 min</span></div>
-      <div class="break">☕ Afternoon Tea <span class="loc">— Tim Winton Foyer · Hackathon continues</span></div>
+      <div class="time">3:10 PM<span class="end">30 min</span></div>
+      <div class="break">☕ Afternoon Tea and Expo <span class="loc">— Library, Level 4 · Hackathon continues (time is short, head back to Lecture Theatres for lightning talks)</span></div>
+    </div>
+
+    <div class="row chair-row">
+      <div class="time"></div>
+      <div class="chair" data-track="Technical Track">👤 Session Chair: <b>TBC</b></div>
+      <div class="chair" data-track="Business &amp; Impact Track">👤 Session Chair: <b>TBC</b></div>
+      <div></div>
     </div>
 
     <div class="row">
-      <div class="time">3:45 PM<span class="end">3:52</span></div>
+      <div class="time">3:40 PM<span class="end">3:47</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Chris-McKelt.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-chris-mckelt" href="/summit-2026/speakers#chris-mckelt">Chris McKelt</a> <span class="dur">3:45–3:52 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Chris-McKelt.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-chris-mckelt" href="/summit-2026/speakers#chris-mckelt">Chris McKelt</a> <span class="dur">3:40–3:47 PM</span></div>
         <div class="title">AI Architecture with ArcKit: Transforming Your Business with AI</div>
         <p class="teaser">How an open-source architecture harness takes one idea from business case to build-or-buy in days, not months.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Angla-Li.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-angla-li" href="/summit-2026/speakers#angla-li">Angla Li</a> <span class="dur">3:45–3:52 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Angla-Li.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-angla-li" href="/summit-2026/speakers#angla-li">Angla Li</a> <span class="dur">3:40–3:47 PM</span></div>
         <div class="title">How Does GenAI Impact Employees' Wellbeing?</div>
         <p class="teaser">Findings from interviews with Australian software developers and knowledge workers on confidence, value and job security.</p>
       </div>
       <div class="card hack" data-track="Hackathon & Workshops">
         <span class="tag talk">Hackathon Voting</span>
         <div class="speaker">Judging &amp; Demos <span class="dur">(run by <span class="agenda-photos"><img class="agenda-photo" src="/team/timothy-de-boer.jpg" alt="" width="64" height="64"><img class="agenda-photo" src="/team/mash-prime.jpeg" alt="" width="64" height="64"></span><a class="sp-link-name" href="/summit-2026/speakers#mash-prime-and-tim-de-boer">Tim de Boer &amp; Mash Prime</a>)</span></div>
-        <div class="title">3:45 PM – 4:40 PM · Group A &amp; Group B</div>
+        <div class="title">3:40 PM – 4:35 PM · Group A &amp; Group B</div>
         <p class="teaser">Teams demo to judges. Winners announced at Close.</p>
       </div>
     </div>
 
     <div class="row">
-      <div class="time">3:57 PM<span class="end">4:04</span></div>
+      <div class="time">3:52 PM<span class="end">3:59</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/luca-intini.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-luca-intini" href="/summit-2026/speakers#luca-intini">Luca Intini</a> <span class="dur">3:57–4:04 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/luca-intini.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-luca-intini" href="/summit-2026/speakers#luca-intini">Luca Intini</a> <span class="dur">3:52–3:59 PM</span></div>
         <div class="title">My 20 AI Teammates Never Sleep</div>
         <p class="teaser">The org chart, real numbers and guard rails behind a one-person company run by ~20 AI agents.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/team/will-webster.jpg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-will-webster" href="/summit-2026/speakers#will-webster">Will Webster</a> <span class="dur">3:57–4:04 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/team/will-webster.jpg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-will-webster" href="/summit-2026/speakers#will-webster">Will Webster</a> <span class="dur">3:52–3:59 PM</span></div>
         <div class="title">Big-Firm Polish, Small-Firm Overheads</div>
         <p class="teaser">How I run my consultancy Cohezion lean and professional by leveraging AI tools.</p>
       </div>
@@ -675,16 +710,16 @@
     </div>
 
     <div class="row">
-      <div class="time">4:09 PM<span class="end">4:16</span></div>
+      <div class="time">4:04 PM<span class="end">4:11</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/josh-qwek.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-josh-qwek" href="/summit-2026/speakers#josh-qwek">Josh Qwek</a> <span class="dur">4:09–4:16 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/josh-qwek.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-josh-qwek" href="/summit-2026/speakers#josh-qwek">Josh Qwek</a> <span class="dur">4:04–4:11 PM</span></div>
         <div class="title">From 20 Years in Cybersecurity to an AI Advisor</div>
         <p class="teaser">Turning two decades of security expertise into an AI advisor for small business.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/marcus-holmes.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-marcus-holmes" href="/summit-2026/speakers#marcus-holmes">Marcus Holmes</a> <span class="dur">4:09–4:16 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/marcus-holmes.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-marcus-holmes" href="/summit-2026/speakers#marcus-holmes">Marcus Holmes</a> <span class="dur">4:04–4:11 PM</span></div>
         <div class="title">The Democratisation of Code</div>
         <p class="teaser">The explosion of software now being built by non-technical creators.</p>
       </div>
@@ -692,16 +727,16 @@
     </div>
 
     <div class="row">
-      <div class="time">4:21 PM<span class="end">4:28</span></div>
+      <div class="time">4:16 PM<span class="end">4:23</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/bright-qi.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-bright-qi" href="/summit-2026/speakers#bright-qi">Bright Qi</a> <span class="dur">4:21–4:28 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/bright-qi.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-bright-qi" href="/summit-2026/speakers#bright-qi">Bright Qi</a> <span class="dur">4:16–4:23 PM</span></div>
         <div class="title">The Knowledge Your AI Will Never Have</div>
         <p class="teaser">A method for turning an expert's unwritten judgement into rules an agent can follow.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Yifei-Ren.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-yifei-ren" href="/summit-2026/speakers#yifei-ren">Dr Yifei Ren</a> <span class="dur">4:21–4:28 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Yifei-Ren.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-yifei-ren" href="/summit-2026/speakers#yifei-ren">Dr Yifei Ren</a> <span class="dur">4:16–4:23 PM</span></div>
         <div class="title">The Chat Is the New App Store</div>
         <p class="teaser">Why the next generation of apps ships its own interface inside ChatGPT and Claude.</p>
       </div>
@@ -709,16 +744,16 @@
     </div>
 
     <div class="row">
-      <div class="time">4:33 PM<span class="end">4:40</span></div>
+      <div class="time">4:28 PM<span class="end">4:35</span></div>
       <div class="card tech" data-track="Technical Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Yina-Liu.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-yina-liu" href="/summit-2026/speakers#yina-liu">Yina Liu</a> <span class="dur">4:33–4:40 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/Yina-Liu.jpeg" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-yina-liu" href="/summit-2026/speakers#yina-liu">Yina Liu</a> <span class="dur">4:28–4:35 PM</span></div>
         <div class="title">Beyond the Prototype</div>
         <p class="teaser">Why building an AI prototype is the easy half of the challenge.</p>
       </div>
       <div class="card impact" data-track="Business & Impact Track">
         <span class="tag lightning">Lightning Talk</span><span class="tag duration">~7 MIN</span>
-        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/bulat-almukhametov.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-bulat-almukhametov" href="/summit-2026/speakers#bulat-almukhametov">Bulat Almukhametov</a> <span class="dur">4:33–4:40 PM</span></div>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/bulat-almukhametov.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-bulat-almukhametov" href="/summit-2026/speakers#bulat-almukhametov">Bulat Almukhametov</a> <span class="dur">4:28–4:35 PM</span></div>
         <div class="title">AI in Physical Safety</div>
         <p class="teaser">Where AI is genuinely working in workplace health &amp; safety — and where the hype runs ahead.</p>
       </div>
@@ -731,8 +766,8 @@
   <div class="day-label">Close</div>
   <div class="schedule">
     <div class="row solo">
-      <div class="time">4:45 PM<span class="end">20 min</span></div>
-      <div class="break"><span>🎤 Locknote — <img class="break-photo" src="/images/2026/1212-disrupt-summit/speakers/Sam-Donegan.jpeg" alt="" width="64" height="64"><b style="color:var(--ink)"><a class="sp-link-name" id="agenda-sam-donegan" href="/summit-2026/speakers#sam-donegan">Dr Sam Donegan</a></b>, MLAI, Melbourne</span> <span class="dur">4:45–5:05 PM</span><span class="tag keynote">20 MIN</span> <span class="loc">— From AI Curiosity to Community: MLAI and What Comes Next</span></div>
+      <div class="time">4:40 PM<span class="end">25 min</span></div>
+      <div class="break"><span>🎤 Locknote — <img class="break-photo" src="/images/2026/1212-disrupt-summit/speakers/Sam-Donegan.jpeg" alt="" width="64" height="64"><b style="color:var(--ink)"><a class="sp-link-name" id="agenda-sam-donegan" href="/summit-2026/speakers#sam-donegan">Dr Sam Donegan</a></b>, MLAI, Melbourne</span> <span class="dur">4:40–5:05 PM</span><span class="tag keynote">25 MIN</span> <span class="loc">— From AI Curiosity to Community: MLAI and What Comes Next</span></div>
     </div>
 
     <div class="row solo">
@@ -742,7 +777,7 @@
 
     <div class="row solo">
       <div class="time">5:33 PM<span class="end">onwards</span></div>
-      <div class="break optional"><span class="opt-tag">Optional</span>🌇 Sundowner <span class="loc">— Varsity, Waterford · pay your own</span></div>
+      <div class="break optional"><span class="opt-tag">Optional</span>🌇 Sundowner <span class="loc">— Varsity, Waterford · bar tab, plus pay your own</span></div>
     </div>
 
   </div>

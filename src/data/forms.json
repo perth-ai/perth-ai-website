@@ -1,5 +1,11 @@
 {
   "_note": "Both forms post to Web3Forms. `action` is the shared endpoint; `accessKey` is the per-inbox key from web3forms.com — it is public by design (it ships in the HTML and only names the destination inbox), so it is fine in this file. If `accessKey` is ever blanked or reset to a PASTE_ placeholder the form falls back to opening the visitor's email client, so nothing is silently lost.",
+  "slack": {
+    "action": "https://api.web3forms.com/submit",
+    "accessKey": "ac17bbac-6677-481a-89ea-42f08f88bb7f",
+    "title": "Ask for a Slack invite",
+    "intro": "Join the Perth AI conversation. Send your name and email and an organiser will send you an invite."
+  },
   "eventIdea": {
     "action": "https://api.web3forms.com/submit",
     "accessKey": "ac17bbac-6677-481a-89ea-42f08f88bb7f",

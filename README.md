@@ -74,6 +74,9 @@ flag must not leave the launched site invisible to Google.
 Set variables under **Workers & Pages → perth-ai-website → Settings → Build**.
 Runtime variables in wrangler.jsonc do not change built HTML. Remove an old
 ALLOW_INDEXING=false setting (or set it to true) and rebuild to launch indexing.
+The Astro config resolves this policy in the build process and embeds the boolean
+in page code. Do not read process.env from the layout: Cloudflare prerenders in
+workerd, which does not inherit the build process's environment.
 Local builds with a non-production SITE_URL and *.pages.dev / *.workers.dev builds
 remain noindex. When deploying a preview outside Cloudflare Builds, set
 ALLOW_INDEXING=false explicitly if reusing the production canonical origin.

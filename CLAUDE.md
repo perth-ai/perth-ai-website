@@ -5,8 +5,10 @@ a change safely, without knowing Astro. Read this before editing.
 
 ## What this is
 
-A static site built with **Astro 5 + Tailwind 4**, deployed to **Cloudflare Pages**. No database, no
-server, no API keys. `npm run build` produces plain HTML in `dist/`.
+A mostly static site built with **Astro + Tailwind**, deployed to **Cloudflare Workers**.
+`npm run build` produces static HTML in `dist/client/` and a Worker in `dist/server/`.
+The kiosk and game APIs below use D1; see [deployment notes](docs/deployment.md) for
+branch previews and the checks required before merging.
 
 **One temporary exception:** the DDD Perth 2026 booth kiosk at `/ddd-2026` has API routes and a D1
 database. Read [docs/ddd-2026.md](docs/ddd-2026.md) before touching anything under `ddd-2026`.

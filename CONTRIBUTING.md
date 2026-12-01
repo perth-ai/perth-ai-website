@@ -62,7 +62,7 @@ Someone else needs to look before this lands.
 
 ## Git workflow
 
-`main` is always deployable — Cloudflare Pages builds and publishes it on every push.
+`main` is always deployable — Cloudflare Workers Builds publishes it on every push.
 
 For show and ask changes:
 
@@ -70,8 +70,20 @@ For show and ask changes:
 git checkout -b your-change
 ```
 
-Commit, push, open a PR. Cloudflare builds a preview URL for every PR, so you can send people a
-link to look at rather than a description.
+Commit, push a feature branch to `perth-ai/perth-ai-website`, and open a PR. Cloudflare
+builds branches in its connected repository and posts a preview URL on the PR. Push
+again to update that preview. A fork branch is not a branch of the connected repository;
+do not assume a fork PR gets a Cloudflare preview. Maintainers can review it and push
+the reviewed commit to a branch in the connected repository when a preview is needed.
+
+Wait for both **Site checks (production)** and **Site checks (preview)**, and the
+Cloudflare build, before merging. Open the preview link and check the changed pages
+on phone and desktop widths. Preview pages must stay `noindex`; never switch the
+preview command to `wrangler deploy`, which publishes production.
+
+See [deployment and preview setup](docs/deployment.md) for dashboard settings,
+preview data, and verification after merging. GitHub's review rule remains in place;
+these checks do not replace a review for changes in the "ask" category.
 
 Keep PRs small. One change per PR is much easier to review than five.
 

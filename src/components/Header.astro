@@ -1,5 +1,6 @@
 ---
-import site from '../data/site.json';
+interface NavLink { label: string; href: string; cta?: boolean }
+type NavItem = NavLink | { label: string; match: string[]; items: NavLink[] };
 
 /* Everything event-shaped lives behind one "Events" capsule, including the
    Luma CTA that used to sit on its own at the end of the bar.
@@ -17,7 +18,7 @@ import site from '../data/site.json';
 
    Measure at exactly 768px before adding a capsule. That is the tightest
    the row ever gets. */
-const nav = [
+const nav: NavItem[] = [
   {
     label: 'Events',
     /* The group reads as current on any page it contains, so the capsule
@@ -167,7 +168,7 @@ const frost = [
     <nav aria-label="Main" class="ml-auto hidden items-center gap-2 md:flex">
       {
         nav.map((item) =>
-          item.items ? (
+          'items' in item ? (
             /* Grouped capsule. A <details> for the same reason the mobile
                menu is one: it opens, closes and takes focus with no
                JavaScript at all. Like that menu, it stays open until it is
@@ -295,7 +296,7 @@ const frost = [
             names the group for screen readers via aria-labelledby. */}
         {
           nav.map((item) =>
-            item.items ? (
+            'items' in item ? (
               <div role="group" aria-labelledby={`m-${item.label}`}>
                 <p
                   id={`m-${item.label}`}

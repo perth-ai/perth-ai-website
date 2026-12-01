@@ -3,32 +3,24 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 import cloudflare from "@astrojs/cloudflare";
+import { indexingConfig } from './scripts/indexing.mjs';
+import searchMetadata from './scripts/search-metadata.mjs';
 
-// Where this build is being served from. Used for canonical URLs and social
-// share tags, so it needs to match reality or link previews break.
-//
-//   SITE_URL      set this by hand, to the real domain, as a build variable
-//                 in the Cloudflare dashboard (Settings -> Build). It must be
-//                 a *build* variable: this file runs at build time, so a
-//                 runtime var in wrangler.jsonc would be ignored.
-//
-//                 It no longer decides whether the site is indexable. That is
-//                 ALLOW_INDEXING, a separate switch in src/layouts/Base.astro,
-//                 so setting the domain cannot publish the site by accident.
-//   CF_PAGES_URL  set automatically by Cloudflare *Pages*, which we no longer
-//                 use - the site moved to Workers, and Workers Builds does not
-//                 set it. Kept as a harmless fallback. The consequence is that
-//                 preview builds have no domain of their own and fall back to
-//                 localhost, so a preview link pasted into Slack will not
-//                 unfurl correctly until SITE_URL is set for that build.
-const site = process.env.SITE_URL || process.env.CF_PAGES_URL || 'http://localhost:4321';
+// Canonical URLs default to the live domain. Preview branches stay unlisted.
+const { site, allowIndexing } = indexingConfig();
 
 // https://astro.build/config
 export default defineConfig({
   site,
+  integrations: [searchMetadata()],
 
   vite: {
     plugins: [tailwindcss()],
+    // Prerendering runs in workerd, which does not inherit the build process's
+    // environment. Embed only the resolved public indexing decision.
+    define: {
+      'import.meta.env.PERTH_AI_INDEXABLE': JSON.stringify(allowIndexing),
+    },
   },
 
   adapter: cloudflare()

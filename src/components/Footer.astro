@@ -6,7 +6,7 @@ import about from '../data/about.json';
 const social = [
   { label: 'Luma', href: site.links.luma },
   { label: 'LinkedIn', href: site.links.linkedin },
-  { label: 'Slack', href: site.links.slack },
+  { label: 'Slack', href: site.links.slack || '/get-involved#slack' },
   { label: 'GitHub', href: site.links.github },
 ].filter((s) => s.href);
 

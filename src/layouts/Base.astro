@@ -28,20 +28,9 @@ const {
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
-// Are we on a real domain? Local builds and *.pages.dev previews are not.
-// This governs nothing on its own — it is only half of the indexing decision.
-const host = Astro.site?.hostname ?? '';
-const hasRealDomain = host !== '' && host !== 'localhost' && !host.endsWith('.pages.dev');
-
-// Being indexable is a deliberate choice, not something to infer from knowing
-// our own domain. SITE_URL has to be set for canonical URLs, social previews
-// and the form redirect to be right, and none of that should imply "we are
-// ready to be found in Google". So indexing takes its own switch: set
-// ALLOW_INDEXING=true as a build variable when the site is genuinely finished.
-//
-// Absent or misspelt, the answer is noindex. That is the safe direction — the
-// worst case is an unlisted site rather than a half-built one in search results.
-const allowIndexing = !noindex && hasRealDomain && process.env.ALLOW_INDEXING === 'true';
+// Resolved in astro.config.mjs and embedded at build time: workerd does not
+// inherit Node's build environment when it prerenders these pages.
+const allowIndexing = !noindex && import.meta.env.PERTH_AI_INDEXABLE;
 ---
 
 <!doctype html>

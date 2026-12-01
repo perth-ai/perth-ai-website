@@ -13,12 +13,13 @@ export function getStaticPaths() {
 }
 
 const { event } = Astro.props;
+const galleries: Record<string, string[]> = summitGalleries;
 const artworks =
   event.artworks ?? (event.artwork ? [{ src: event.artwork, alt: event.artworkAlt }] : []);
 const photos =
   event.gallery ??
   event.galleryGroups?.flatMap((gallery) =>
-    summitGalleries[gallery].map((filename) => `/images/2025/2025-12-summit/${gallery}/${filename}`),
+    (galleries[gallery] ?? []).map((filename) => `/images/2025/2025-12-summit/${gallery}/${filename}`),
   ) ??
   [];
 ---
@@ -79,16 +80,16 @@ const photos =
                 {paragraph.map((segment) =>
                   typeof segment === 'string' ? (
                     segment
-                  ) : segment.url ? (
+                  ) : 'url' in segment && segment.url ? (
                     <a
                       href={segment.url}
                       target={segment.url.startsWith('/') ? undefined : '_blank'}
                       rel={segment.url.startsWith('/') ? undefined : 'noopener noreferrer'}
                       class="font-medium text-ink-900 underline decoration-sunset-500 underline-offset-4"
                     >
-                      {segment.bold ? <strong>{segment.text}</strong> : segment.text}
+                      {'bold' in segment && segment.bold ? <strong>{segment.text}</strong> : segment.text}
                     </a>
-                  ) : segment.bold ? (
+                  ) : 'bold' in segment && segment.bold ? (
                     <strong>{segment.text}</strong>
                   ) : (
                     segment.text
@@ -103,16 +104,16 @@ const photos =
                     {item.map((segment) =>
                       typeof segment === 'string' ? (
                         segment
-                      ) : segment.url ? (
+                      ) : 'url' in segment && segment.url ? (
                         <a
                           href={segment.url}
                           target={segment.url.startsWith('/') ? undefined : '_blank'}
                           rel={segment.url.startsWith('/') ? undefined : 'noopener noreferrer'}
                           class="font-medium text-ink-900 underline decoration-sunset-500 underline-offset-4"
                         >
-                          {segment.bold ? <strong>{segment.text}</strong> : segment.text}
+                          {'bold' in segment && segment.bold ? <strong>{segment.text}</strong> : segment.text}
                         </a>
-                      ) : segment.bold ? (
+                      ) : 'bold' in segment && segment.bold ? (
                         <strong>{segment.text}</strong>
                       ) : (
                         segment.text

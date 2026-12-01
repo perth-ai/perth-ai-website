@@ -48,9 +48,21 @@ use production resources. Do not use `wrangler deploy` for branch previews.
 
 Previews do not inherit production bindings or secrets. Keep them separate from
 the live D1 databases and never copy the production admin PIN or participant data.
-The Astro adapter supplies the Images and session binding configuration. Database
-bindings require explicit preview resources; without them leaderboard APIs cannot
-be tested. A working homepage alone does not verify the game backend.
+The Astro adapter supplies Images and a `SESSION` KV binding, but preview uploads
+require an explicit KV namespace ID. Add the separate test namespace ID under
+`previews.kv_namespaces` in `wrangler.jsonc`; do not use the production namespace.
+Database bindings likewise require explicit preview resources; without them
+leaderboard APIs cannot be tested. A working homepage alone does not verify the
+game backend.
+
+Initial setup is incomplete as of 2 December 2026: branch builds are enabled, but
+the first preview upload failed because `SESSION` had no namespace ID. Resource
+creation is awaiting approval. The proposed test-only resources are
+`perth-ai-website-preview-session` (KV), `perth-ai-ddd-2026-preview` (D1), and
+`perth-ai-quokka-run-preview` (D1). Once approved, create empty resources, configure
+their IDs under `previews`, push again, and verify the PR comment's URL plus the
+two leaderboard APIs. These are shared preview resources, not per-branch databases;
+schema experiments need their own database. Do not merge until the preview passes.
 
 Preview HTML has noindex metadata, a global X-Robots-Tag header and an empty
 sitemap. This prevents indexing; it is not access control. Do not put private

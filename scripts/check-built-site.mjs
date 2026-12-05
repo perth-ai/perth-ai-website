@@ -7,7 +7,9 @@ const mode = process.argv[2];
 assert.ok(['production', 'preview'].includes(mode), 'Usage: node scripts/check-built-site.mjs production|preview');
 const directory = resolve('dist/client');
 const read = (path) => readFile(join(directory, path), 'utf8');
-const noindex = (html) => /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
+// Attribute order varies, so test each <meta> tag on its own.
+const noindex = (html) => [...html.matchAll(/<meta\b[^>]*>/gi)].some(([tag]) =>
+  /\bname=["']robots["']/i.test(tag) && /\bcontent=["'][^"']*noindex/i.test(tag));
 const sitemap = await read('sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const headers = await read('_headers');

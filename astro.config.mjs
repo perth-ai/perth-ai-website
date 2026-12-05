@@ -23,5 +23,10 @@ export default defineConfig({
     },
   },
 
+  // No Astro sessions. Left on, the adapter adds a SESSION KV binding with no
+  // namespace ID, which `wrangler preview` rejects, so every branch preview
+  // fails. Nothing here uses Astro.session. See docs/deployment.md.
+  session: false,
+
   adapter: cloudflare()
 });

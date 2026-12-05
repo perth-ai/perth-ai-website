@@ -82,8 +82,8 @@ on phone and desktop widths. Preview pages must stay `noindex`; never switch the
 preview command to `wrangler deploy`, which publishes production.
 
 See [deployment and preview setup](docs/deployment.md) for dashboard settings,
-preview data, and verification after merging. GitHub's review rule remains in place;
-these checks do not replace a review for changes in the "ask" category.
+preview data, and verification after merging. These checks do not replace a review
+for changes in the "ask" category.
 
 Keep PRs small. One change per PR is much easier to review than five.
 

@@ -31,11 +31,11 @@ const {
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
-// Resolved in astro.config.mjs and embedded at build time: workerd does not
-// inherit Node's build environment when it prerenders these pages.
 // Escape "<" so nothing in the data can close the <script> tag early.
 const jsonLdScript = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 
+// Resolved in astro.config.mjs and embedded at build time: workerd does not
+// inherit Node's build environment when it prerenders these pages.
 const allowIndexing = !noindex && import.meta.env.PERTH_AI_INDEXABLE;
 ---
 

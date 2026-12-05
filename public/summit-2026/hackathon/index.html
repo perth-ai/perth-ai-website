@@ -189,7 +189,9 @@
   @media (max-width:520px){
     .video-play{width:60px;height:60px;margin:-30px 0 0 -30px;}
     .video-play svg{width:28px;height:28px;margin-left:4px;}
-    .video-label{right:8px;top:8px;font-size:13px;padding:6px 10px;}
+    .video-label{right:8px;top:8px;font-size:13px;padding:6px 10px;gap:6px;}
+    /* Short label on phones, so the pill doesn't cover the poster's title. */
+    .video-label-long{display:none;}
   }
   @media (prefers-reduced-motion:reduce){
     .video-poster,.video-play,.video-poster img{transition:none;}
@@ -269,10 +271,10 @@
          Safari needs for video. A link to YouTube, so it works without
          JavaScript; on click the script swaps the poster for a privacy-enhanced
          (youtube-nocookie) player, so nothing loads from YouTube until then. -->
-    <a class="video-poster" href="https://www.youtube.com/watch?v=iBrKc7bHzg0" data-video="iBrKc7bHzg0">
+    <a class="video-poster" href="https://www.youtube.com/watch?v=iBrKc7bHzg0" data-video="iBrKc7bHzg0" aria-label="Watch the challenge explained, video, 1 minute 45 seconds">
       <img src="/images/2026/1212-disrupt-summit/hackathon/hackathon-poster.webp" alt="" width="1647" height="1001">
       <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      <span class="video-label">Watch the challenge explained <span class="video-time">1:45</span></span>
+      <span class="video-label" aria-hidden="true">Watch<span class="video-label-long">&nbsp;the challenge explained</span> <span class="video-time">1:45</span></span>
     </a>
     <p><a href="https://research.csiro.au/ihp/home-2/projects/preventing-rheumatic-heart-disease/" target="_blank" rel="noopener">Read about the project at CSIRO</a>.</p>
   </section>

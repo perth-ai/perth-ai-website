@@ -156,6 +156,45 @@
 
   footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--grey);}
   footer a{color:var(--purple);font-weight:700;}
+
+  /* Explainer video: a poster that is clearly a "play" button, swapped for
+     the player on click. The frame is 16:9 like the video; the poster is a
+     touch taller, so it sits centred on its own background colour. */
+  .video-poster,.video-frame{
+    position:relative;display:block;aspect-ratio:16/9;margin:22px 0;
+    border-radius:14px;overflow:hidden;background:#efe2d0;
+    box-shadow:0 4px 14px rgba(15,27,45,.14);
+  }
+  .video-frame{background:#000;}
+  .video-frame video{display:block;width:100%;height:100%;}
+  .video-poster{text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+  .video-poster img{display:block;width:100%;height:100%;object-fit:contain;transition:filter .2s;}
+  .video-poster:hover,.video-poster:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,27,45,.24);}
+  .video-poster:hover img,.video-poster:focus-visible img{filter:brightness(.9);}
+  .video-poster:focus-visible{outline:3px solid var(--purple);outline-offset:3px;}
+  .video-play{
+    position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;
+    background:var(--amber);box-shadow:0 0 0 8px rgba(255,158,44,.3),0 6px 18px rgba(0,0,0,.3);
+    transition:transform .2s;
+  }
+  .video-play svg{width:40px;height:40px;margin-left:5px;fill:var(--navy);}
+  .video-poster:hover .video-play,.video-poster:focus-visible .video-play{transform:scale(1.1);}
+  .video-label{
+    position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:8px;
+    padding:8px 14px;border-radius:999px;background:var(--navy);color:var(--white);
+    font-size:15px;font-weight:700;
+  }
+  .video-time{font-weight:400;opacity:.8;}
+  @media (max-width:520px){
+    .video-play{width:60px;height:60px;margin:-30px 0 0 -30px;}
+    .video-play svg{width:28px;height:28px;margin-left:4px;}
+    .video-label{right:8px;top:8px;font-size:13px;padding:6px 10px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .video-poster,.video-play,.video-poster img{transition:none;}
+    .video-poster:hover,.video-poster:focus-visible{transform:none;}
+  }
 </style>
 <link rel="stylesheet" href="/summit-2026/fonts.css">
 <link rel="stylesheet" href="/summit-2026/logo.css">
@@ -225,6 +264,13 @@
   <section class="panel">
     <p>Acute rheumatic fever (ARF) can follow an untreated Group A Strep (Strep A) infection, and it can permanently damage the heart's valves. That lasting damage is rheumatic heart disease (RHD). In Australia, ARF and RHD persist almost entirely in Aboriginal and Torres Strait Islander communities, because of continued high rates of Strep A exposure.</p>
     <p>Stopping Strep A infections early is how you stop ARF and RHD. The SToPPING ARF trial is testing for Strep A at the point of care in remote communities, where sending samples to a lab is slow. Faster testing gives a clearer picture of where infections are happening, and that picture is what helps prevent them.</p>
+    <!-- Explainer video. A link to the mp4, so it still works without JavaScript;
+         the script at the end of the page swaps the poster for an inline player. -->
+    <a class="video-poster" href="/images/2026/1212-disrupt-summit/hackathon/hackathon.mp4" data-video>
+      <img src="/images/2026/1212-disrupt-summit/hackathon/hackathon-poster.webp" alt="" width="1647" height="1001">
+      <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="video-label">Watch the challenge explained <span class="video-time">1:45</span></span>
+    </a>
     <p><a href="https://research.csiro.au/ihp/home-2/projects/preventing-rheumatic-heart-disease/" target="_blank" rel="noopener">Read about the project at CSIRO</a>.</p>
   </section>
 
@@ -312,5 +358,24 @@
 
 </div>
 
+<script>
+  // Swap the explainer poster for the video player and start it.
+  document.querySelectorAll('a[data-video]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var frame = document.createElement('div');
+      frame.className = 'video-frame';
+      var video = document.createElement('video');
+      video.src = link.href;
+      video.controls = true;
+      video.playsInline = true;
+      video.setAttribute('aria-label', 'Hackathon challenge explainer video');
+      frame.append(video);
+      link.replaceWith(frame);
+      video.focus();
+      video.play().catch(function () {});
+    });
+  });
+</script>
 </body>
 </html>

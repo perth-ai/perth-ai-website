@@ -15,6 +15,18 @@ const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[
 const headers = await read('_headers');
 const robots = await read('robots.txt');
 
+// The summit's Event data lists its speakers, read from the speakers page at
+// build time (see src/pages/summit-2026.astro). Every card must yield a name.
+{
+  const cards = (await read('summit-2026/speakers/index.html')).match(/class="speaker-card"/g)?.length ?? 0;
+  const summit = await read('summit-2026/index.html');
+  const ld = JSON.parse(summit.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const performers = ld.performer ?? [];
+  assert.ok(cards > 0, 'No speaker cards found on /summit-2026/speakers/');
+  assert.ok(performers.length >= cards, `Summit Event data lists ${performers.length} performers for ${cards} speaker cards`);
+  for (const person of performers) assert.ok(person.name && !/[<&]/.test(person.name), `Bad performer name: ${person.name}`);
+}
+
 async function htmlFiles(dir) {
   const result = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {

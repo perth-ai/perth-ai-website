@@ -9,10 +9,38 @@ import Icon from '../components/Icon.astro';
 import SummitCountdown from '../components/SummitCountdown.astro';
 import forms from '../data/forms.json';
 import site from '../data/site.json';
+import speakersPage from '../../public/summit-2026/speakers/index.html?raw';
 
 // Event structured data, so the summit can show up in Google's event results.
 // Dates and venue come from site.summit in site.json.
 const home = new URL('/', Astro.site).href;
+
+// Speakers are read from the speakers page itself at build time, so this list
+// can't drift from it. Each card's <h2 class="sp-name"> holds one name or a
+// pair joined by "&". scripts/check-built-site.mjs fails the build if a markup
+// change stops this finding them.
+const speakersUrl = new URL('/summit-2026/speakers/', Astro.site).href;
+const performers = [
+  ...speakersPage.matchAll(
+    /<article class="speaker-card" id="([^"]+)">[\s\S]*?<h2 class="sp-name">([\s\S]*?)<\/h2>/g,
+  ),
+].flatMap(([, id, heading]) =>
+  heading
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .split(/\s+&\s+|\s+and\s+/)
+    .map((name) => name.trim())
+    .filter(Boolean)
+    .map((name) => {
+      const doctor = /^Dr\.?\s+/.test(name);
+      return {
+        '@type': 'Person',
+        name: name.replace(/^Dr\.?\s+/, ''),
+        ...(doctor && { honorificPrefix: 'Dr' }),
+        url: `${speakersUrl}#${id}`,
+      };
+    }),
+);
 const summitEvent = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -37,6 +65,7 @@ const summitEvent = {
     },
   },
   organizer: { '@type': 'Organization', '@id': `${home}#organization`, name: site.name, url: home },
+  performer: performers,
   offers: {
     '@type': 'Offer',
     url: site.summit.registrationUrl,

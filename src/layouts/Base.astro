@@ -14,10 +14,13 @@ interface Props {
   imageHeight?: string;
   /** Keep this page out of search results even when ALLOW_INDEXING is on. For unlisted pages. */
   noindex?: boolean;
+  /** Structured data (schema.org) for search engines. One object, or a list of them. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   noindex = false,
+  jsonLd,
   title,
   description = site.description,
   image = '/og-perth-ai.jpg',
@@ -30,6 +33,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // Resolved in astro.config.mjs and embedded at build time: workerd does not
 // inherit Node's build environment when it prerenders these pages.
+// Escape "<" so nothing in the data can close the <script> tag early.
+const jsonLdScript = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
+
 const allowIndexing = !noindex && import.meta.env.PERTH_AI_INDEXABLE;
 ---
 
@@ -57,6 +63,7 @@ const allowIndexing = !noindex && import.meta.env.PERTH_AI_INDEXABLE;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b132b" />
     <meta name="generator" content={Astro.generator} />
+    {jsonLdScript && <script type="application/ld+json" set:html={jsonLdScript} />}
   </head>
   <body class="flex min-h-screen flex-col">
     <a

@@ -16,9 +16,27 @@ const accentRing = {
   azure: 'border-t-azure-500',
   ink: 'border-t-ink-600',
 };
+
+// Tells search engines who Perth AI is, for Google's knowledge panel.
+// sameAs picks up any social profile filled in under links in site.json.
+const home = new URL('/', Astro.site).href;
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${home}#organization`,
+  name: site.name,
+  url: home,
+  logo: new URL('/perth-ai-mark.webp', Astro.site).href,
+  description: site.description,
+  email: site.email,
+  areaServed: { '@type': 'State', name: 'Western Australia' },
+  sameAs: Object.entries(site.links)
+    .filter(([key, url]) => key !== 'lumaEmbedId' && typeof url === 'string' && url.startsWith('https://'))
+    .map(([, url]) => url),
+};
 ---
 
-<Base>
+<Base jsonLd={organisation}>
   {/* Hero — the pixel-art Perth skyline from the branding pack, bottom-anchored
        over the brand navy. The navy base shows through if the image fails.
 

@@ -18,7 +18,9 @@ const accentRing = {
 };
 
 // Tells search engines who Perth AI is, for Google's knowledge panel.
-// sameAs picks up any social profile filled in under links in site.json.
+// sameAs picks up the public profiles filled in under links in site.json. Only
+// profile keys count: an invite link (Slack) or embed URL isn't a profile.
+const profileLinks = ['luma', 'linkedin', 'github', 'x'] as const;
 const home = new URL('/', Astro.site).href;
 const organisation = {
   '@context': 'https://schema.org',
@@ -30,9 +32,9 @@ const organisation = {
   description: site.description,
   email: site.email,
   areaServed: { '@type': 'State', name: 'Western Australia' },
-  sameAs: Object.entries(site.links)
-    .filter(([key, url]) => key !== 'lumaEmbedId' && typeof url === 'string' && url.startsWith('https://'))
-    .map(([, url]) => url),
+  sameAs: profileLinks
+    .map((key) => site.links[key])
+    .filter((url) => url.startsWith('https://')),
 };
 ---
 

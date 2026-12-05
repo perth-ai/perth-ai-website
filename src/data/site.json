@@ -36,6 +36,8 @@
     },
     "_venue": "The summit venue, used for search engines.",
     "registrationUrl": "https://luma.com/50dna1ry",
+    "ticketPrice": 50,
+    "_ticketPrice": "General admission in AUD once early bird ends (5 December 2026). Used for search engines. Update it if the Luma price changes.",
     "extraRegistrations": [
       { "label": "Register for Andy Spamer's workshop", "url": "https://luma.com/d6nrse2y" },
       { "label": "Join the hackathon", "url": "/summit-2026/hackathon" }

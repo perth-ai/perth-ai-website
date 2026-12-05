@@ -23,7 +23,7 @@ const summitEvent = {
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   url: new URL(Astro.url.pathname, Astro.site).href,
-  image: [new URL('/images/2026/1212-disrupt-summit/disrupt-2026-hero-tile.png', Astro.site).href],
+  image: [new URL('/images/2026/1212-disrupt-summit/disrupt-2026-hero-tile.jpg', Astro.site).href],
   location: {
     '@type': 'Place',
     name: site.summit.venue.name,
@@ -40,6 +40,8 @@ const summitEvent = {
   offers: {
     '@type': 'Offer',
     url: site.summit.registrationUrl,
+    price: site.summit.ticketPrice,
+    priceCurrency: 'AUD',
     availability: 'https://schema.org/InStock',
   },
 };
@@ -49,7 +51,7 @@ const summitEvent = {
   jsonLd={summitEvent}
   title="AI Disrupt Summit 2026"
   description="Join Perth AI's AI Disrupt Summit 2026, a day for AI builders, product and software engineers, founders and enterprise teams. Saturday 12 December at Curtin University, Bentley."
-  image="/images/2026/1212-disrupt-summit/disrupt-2026-hero-tile.png"
+  image="/images/2026/1212-disrupt-summit/disrupt-2026-hero-tile.jpg"
   imageAlt="AI Disrupt Summit 2026 by Perth AI, part of West Tech Fest. Build, learn, connect. Saturday 12 December, all day, Tim Winton Lecture Theatre and TL Robertson Library, Curtin University. Pixel-art Perth skyline at sunset with a quokka in sunglasses, and sponsor logos for ACS, WA Data Science Innovation Hub, Interfuze, Cohezion and Horst Maberly."
   imageWidth="1920"
   imageHeight="1080"
@@ -129,7 +131,7 @@ const summitEvent = {
   <Section class="pt-10 sm:pt-12">
     <figure>
       <img
-        src="/images/2026/1212-disrupt-summit/disrupt-2026-hero-tile.png"
+        src="/images/2026/1212-disrupt-summit/disrupt-2026-hero-tile.webp"
         alt="AI Disrupt Summit 2026 by Perth AI, part of West Tech Fest. Build, learn, connect. Saturday 12 December, all day, Tim Winton Lecture Theatre and TL Robertson Library, Curtin University. Pixel-art Perth skyline at sunset with a quokka in sunglasses, and sponsor logos for ACS, WA Data Science Innovation Hub, Interfuze, Cohezion and Horst Maberly."
         width="1920"
         height="1080"

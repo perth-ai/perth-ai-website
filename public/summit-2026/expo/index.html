@@ -187,8 +187,9 @@
   /* ROGR's logo is a yellow speech bubble on a transparent background, made for dark backgrounds. */
   .ex-logo.rogr{background:var(--navy);}
   .ex-logo.rogr img{max-width:70%;height:auto;}
-  .ex-logo.architectiq{background:#eff3f4;overflow:hidden;}
-  .ex-logo.architectiq img{max-width:none;max-height:none;height:130%;}
+  .ex-logo.architectiq{background:#eff3f4;overflow:hidden;position:relative;}
+  /* Absolutely positioned so the image's own width can't widen the grid column. 130% height trims only the file's empty margin. */
+  .ex-logo.architectiq img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:130%;width:auto;max-width:none;max-height:none;}
   .ex-logo.casemate{background:#f4f5f8;}
   .ex-logo.guidenest{background:var(--navy);}
   .ex-logo.guidenest img{max-height:100%;}

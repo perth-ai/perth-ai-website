@@ -506,5 +506,58 @@
   AI Disrupt Summit 2026 — Attendee Information
 </footer>
 
+<style>
+  /* Click-to-zoom for the photos and maps. Each opens in a throwaway
+     dialog that is removed from the page when it closes. */
+  .card figure img{cursor:zoom-in;}
+  .zoom-pane{
+    border:0;padding:0;margin:auto;background:transparent;
+    max-width:96vw;max-height:94vh;overflow:visible;
+  }
+  .zoom-pane::backdrop{background:rgba(5,10,23,.85);}
+  .zoom-pane img{
+    display:block;max-width:96vw;max-height:86vh;width:auto;height:auto;
+    border-radius:12px;cursor:zoom-out;background:#fff;
+  }
+  .zoom-pane p{color:#fff;text-align:center;font-size:14px;margin:10px 0 0;}
+  .zoom-pane button{
+    position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;
+    border:0;background:#fff;color:var(--ink-950);font-size:22px;line-height:1;cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.3);
+  }
+  .zoom-pane button:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;}
+</style>
+<script>
+  document.querySelectorAll('.card figure img').forEach(function (img) {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Enlarge image: ' + img.alt);
+    function open() {
+      var pane = document.createElement('dialog');
+      pane.className = 'zoom-pane';
+      pane.setAttribute('aria-label', img.alt);
+      var big = document.createElement('img');
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Close');
+      close.textContent = '×';
+      pane.append(close, big);
+      var cap = img.closest('figure').querySelector('figcaption');
+      if (cap) { var p = document.createElement('p'); p.textContent = cap.textContent; pane.append(p); }
+      // Any click (image, backdrop or close button) dismisses it; Esc does too.
+      pane.addEventListener('click', function () { pane.close(); });
+      pane.addEventListener('close', function () { pane.remove(); img.focus(); });
+      document.body.append(pane);
+      pane.showModal();
+    }
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  });
+</script>
+
 </body>
 </html>

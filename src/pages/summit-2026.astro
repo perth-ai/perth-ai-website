@@ -11,9 +11,7 @@ import forms from '../data/forms.json';
 import site from '../data/site.json';
 
 // Event structured data, so the summit can show up in Google's event results.
-// endDate is a date with no time: the agenda ends "5:00 PM onwards" with an
-// optional sundowner off campus, so there is no fixed finish. Both come from
-// site.summit in site.json.
+// Dates and venue come from site.summit in site.json.
 const home = new URL('/', Astro.site).href;
 const summitEvent = {
   '@context': 'https://schema.org',
@@ -28,14 +26,14 @@ const summitEvent = {
   image: [new URL('/images/2026/1212-disrupt-summit/disrupt-2026-hero-tile.png', Astro.site).href],
   location: {
     '@type': 'Place',
-    name: 'Curtin University, Bentley',
+    name: site.summit.venue.name,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Kent Street',
-      addressLocality: 'Bentley',
-      addressRegion: 'WA',
-      postalCode: '6102',
-      addressCountry: 'AU',
+      streetAddress: site.summit.venue.streetAddress,
+      addressLocality: site.summit.venue.locality,
+      addressRegion: site.summit.venue.region,
+      postalCode: site.summit.venue.postcode,
+      addressCountry: site.summit.venue.country,
     },
   },
   organizer: { '@type': 'Organization', '@id': `${home}#organization`, name: site.name, url: home },

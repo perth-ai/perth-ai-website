@@ -24,6 +24,8 @@
     "when": "Saturday 12 December 2026, all day",
     "startsAt": "2026-12-12T09:15:00+08:00",
     "_startsAt": "Registration opens, Perth time. The homepage countdown counts down to this and hides itself once it has passed.",
+    "endsAt": "2026-12-12",
+    "_endsAt": "The day the summit finishes, used for search engines. A date on its own, as the day has no fixed finish time (the agenda ends \"5:00 PM onwards\").",
     "registrationUrl": "https://luma.com/50dna1ry",
     "extraRegistrations": [
       { "label": "Register for Andy Spamer's workshop", "url": "https://luma.com/d6nrse2y" },

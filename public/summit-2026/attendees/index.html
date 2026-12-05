@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Disrupt Summit 2026 — Attendee Information</title>
+<link rel="stylesheet" href="/summit-2026/fonts.css">
+<link rel="stylesheet" href="/summit-2026/logo.css">
+<style>
+  :root{
+    --ink-950:#050A17;
+    --ink-700:#1C2742;
+    --ink-600:#3E4B6F;
+    --ink-400:#6B7694;
+    --ink-100:#E0E3EB;
+    --bg:#F9FAFB;
+    --card:#ffffff;
+    --azure:#00C2FF;
+    --orchid:#7B3FE4;
+    --coral:#FF6B8A;
+    --sunset:#FF9E2C;
+    --line:var(--ink-100);
+    --warn-bg:#FFF4E2;
+    --warn-border:var(--sunset);
+    --warn-ink:#8A5200;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter Variable', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink-950);
+    line-height:1.6;
+  }
+  h1, h2, h3, .sub{
+    font-family:'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  }
+  .topbar{
+    height:6px;
+    background:linear-gradient(to right, var(--azure) 0%, var(--orchid) 50%, var(--coral) 100%);
+  }
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1100px 480px at 12% -15%, rgba(123,63,228,0.45), transparent 60%),
+      radial-gradient(900px 460px at 105% -10%, rgba(0,194,255,0.35), transparent 55%),
+      radial-gradient(800px 420px at 50% 125%, rgba(255,107,138,0.3), transparent 60%),
+      var(--ink-950);
+    color:#fff;
+    padding:64px 24px 48px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .back-link{
+    position:absolute;
+    top:18px;
+    left:20px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:rgba(255,255,255,0.88);
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.3);
+  }
+  .back-link:hover{background:rgba(255,255,255,0.12);color:#fff;}
+  .back-link:focus-visible{outline:2px solid var(--azure);outline-offset:2px;}
+  .hero .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:13px;
+    font-weight:700;
+    color:var(--sunset);
+    margin-bottom:10px;
+  }
+  .hero h1{
+    margin:0 0 14px;
+    font-size:clamp(28px, 5vw, 44px);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .hero p.tagline{
+    margin:0 auto 24px;
+    max-width:620px;
+    font-size:17px;
+    color:rgba(255,255,255,0.82);
+  }
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:14px;
+    margin-top:18px;
+  }
+  .hero-meta .pill{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.3);
+    backdrop-filter:blur(4px);
+    padding:9px 18px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .wrap{
+    max-width:880px;
+    margin:0 auto;
+    padding:0 20px 80px;
+  }
+  /* "On this page": plain text links, so it doesn't read as a second copy of the
+     "Event information" tab bar above it (tabs.css). */
+  nav.toc{
+    margin:22px auto 32px;
+    max-width:840px;
+    padding:0 2px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  nav.toc h2{
+    display:inline;
+    font-size:13px;
+    color:var(--ink-600);
+    margin:0 8px 0 0;
+    font-family:'Inter Variable', sans-serif;
+    font-weight:700;
+  }
+  nav.toc ul{list-style:none;margin:0;padding:0;display:inline;}
+  nav.toc li{display:inline;margin:0;}
+  nav.toc li + li::before{content:"·";margin:0 8px;color:var(--ink-600);}
+  nav.toc a{
+    font-size:14px;
+    font-weight:500;
+    color:#571bc1; /* orchid-700 */
+    text-decoration:underline;
+    text-underline-offset:3px;
+    line-height:1.9;
+  }
+  nav.toc a:hover{color:var(--ink-900, #0b132b);}
+  nav.toc a:focus-visible{outline:2px solid #7b3fe4;outline-offset:2px;border-radius:2px;}
+
+  section.card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:4px solid var(--orchid);
+    border-radius:var(--radius);
+    padding:30px 32px;
+    margin-bottom:22px;
+  }
+  section.card.accent-sunset{border-top-color:var(--sunset);}
+  section.card.accent-azure{border-top-color:var(--azure);}
+  section.card.accent-orchid{border-top-color:var(--orchid);}
+  section.card.accent-coral{border-top-color:var(--coral);}
+  section.card.accent-navy{border-top-color:var(--ink-600);}
+  section.card h2{
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 6px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--ink-950);
+  }
+  section.card h2 .icon{
+    font-size:22px;
+  }
+  section.card .section-sub{
+    color:var(--ink-600);
+    font-size:14px;
+    margin:0 0 18px;
+  }
+  h3.sub{
+    font-size:16px;
+    font-weight:600;
+    margin:22px 0 8px;
+    color:var(--orchid);
+  }
+  h4.group{
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    margin:18px 0 8px;
+    color:var(--ink-600);
+  }
+  p{margin:0 0 12px;}
+  ul{margin:0 0 12px;padding-left:22px;}
+  li{margin-bottom:6px;}
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:14px 0 0;
+  }
+  .contact-row .tag{
+    background:var(--ink-100);
+    color:var(--ink-700);
+    font-size:13px;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:8px;
+  }
+  .note{
+    background:var(--warn-bg);
+    border:1px solid var(--warn-border);
+    color:var(--warn-ink);
+    border-radius:10px;
+    padding:12px 16px;
+    font-size:14px;
+    margin:14px 0;
+  }
+  .note strong{font-weight:700;}
+  table.schedule{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    font-size:14.5px;
+  }
+  table.schedule td{
+    padding:9px 12px;
+    border-bottom:1px solid var(--line);
+  }
+  table.schedule td:first-child{
+    font-weight:700;
+    color:var(--orchid);
+    white-space:nowrap;
+    width:160px;
+  }
+  .room-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:14px;
+    margin:16px 0;
+  }
+  .room-card{
+    border:1px solid var(--line);
+    background:var(--bg);
+    border-radius:12px;
+    padding:16px 18px;
+  }
+  .room-card .room-name{
+    font-weight:700;
+    font-family:'Space Grotesk Variable', sans-serif;
+    color:var(--ink-950);
+    font-size:15px;
+    margin-bottom:4px;
+  }
+  .room-card .room-track{
+    font-size:13px;
+    color:var(--ink-600);
+  }
+  .room-card.has-btn{
+    display:flex;
+    flex-direction:column;
+  }
+  .room-card a.btn{
+    margin:auto 0 0;
+    align-self:flex-start;
+    font-size:13px;
+    padding:8px 14px;
+  }
+  .room-card.has-btn .room-track{margin-bottom:14px;}
+  .sr-only{
+    position:absolute;
+    width:1px;height:1px;
+    padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);
+    white-space:nowrap;border:0;
+  }
+  a.btn{
+    display:inline-block;
+    background:var(--sunset);
+    color:var(--ink-950);
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    padding:10px 20px;
+    border-radius:12px;
+    margin:6px 8px 6px 0;
+  }
+  a.btn:hover{background:#ffae55;}
+  a.link{color:var(--orchid); font-weight:600;}
+  a.link:hover{color:var(--ink-950);}
+  .map-gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:16px;
+    margin:16px 0;
+  }
+  .map-gallery.single{
+    grid-template-columns:none;
+    max-width:520px;
+  }
+  .map-gallery figure{
+    margin:0;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--bg);
+  }
+  .map-gallery img{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .map-gallery figcaption{
+    padding:10px 14px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-700);
+  }
+  .expo-photo{
+    margin:16px 0;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--bg);
+  }
+  .expo-photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;}
+  .expo-photo figcaption{
+    padding:10px 14px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-700);
+  }
+  footer{
+    text-align:center;
+    color:var(--ink-600);
+    font-size:13px;
+    padding:30px 20px 50px;
+  }
+</style>
+<link rel="stylesheet" href="/summit-2026/tabs.css">
+</head>
+<body>
+<div class="topbar"></div>
+
+<div class="hero">
+  <nav class="back-links" aria-label="Summit pages"><a class="back-link" href="/summit-2026"><span aria-hidden="true">←</span> Back to the summit</a><a class="back-link" href="/summit-2026/agenda"><span aria-hidden="true">←</span> Back to the agenda</a></nav>
+  <a class="brand-logo" href="/"><img src="/perth-ai-badge.webp" alt="Perth AI home" width="384" height="384"></a>
+  <div class="eyebrow">Perth AI presents</div>
+  <h1>AI Disrupt Summit 2026</h1>
+  <p class="tagline">Everything you need to know if you're coming along as an attendee.</p>
+  <div class="hero-meta">
+    <div class="pill">📅 Saturday 12 December 2026</div>
+    <div class="pill">📍 Curtin University, Bentley Campus</div>
+    <div class="pill">🌐 perthai.org/summit-2026</div>
+  </div>
+</div>
+
+<!-- summit-tabs -->
+<nav class="summit-tabs" aria-labelledby="summit-tabs-title">
+  <div class="summit-tabs-box">
+    <div class="summit-tabs-head">
+      <h2 id="summit-tabs-title">Event information</h2>
+      <a class="ticket-cta" href="https://luma.com/50dna1ry" rel="noopener">Get your summit ticket <span aria-hidden="true">→</span></a>
+    </div>
+    <ul>
+      <li><a class="tab" href="/summit-2026/agenda">Agenda</a></li>
+      <li><a class="tab" href="/summit-2026/speakers">Speaker Line-up</a></li>
+      <li><a class="tab" href="/summit-2026/attendees#getting-there">Location &amp; Getting Around</a></li>
+      <li><a class="tab" href="/summit-2026/expo">Expo</a></li>
+      <li><a class="tab" href="/summit-2026/hackathon">Hackathon</a></li>
+      <li><a class="tab" href="/summit-2026/workshops">Workshop</a></li>
+      <li><a class="tab" href="/summit-2026/sponsors">Sponsors</a></li>
+      <li><a class="tab" href="/summit-2026/attendees#bring">What to Bring</a></li>
+      <li><a class="tab" href="/summit-2026/attendees" aria-current="page">Attendee Information</a></li>
+      <li><a class="tab" href="/summit-2026/info">Speaker and Exhibitor Information</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /summit-tabs -->
+
+<div class="wrap">
+
+<nav class="toc">
+  <h2>On this page</h2>
+  <ul>
+    <li><a href="#where-to-arrive">Where to Arrive</a></li>
+    <li><a href="#getting-there">Location &amp; Getting Around</a></li>
+    <li><a href="#sundowner">Sundowner</a></li>
+    <li><a href="#bring">What to Bring</a></li>
+    <li><a href="#other">Other Information</a></li>
+  </ul>
+</nav>
+
+<section class="card accent-sunset" id="where-to-arrive">
+  <h2><span class="icon">🧭</span> Where to Arrive</h2>
+  <p>Doing the early coffee? Head to <strong>The Hex</strong> first. Otherwise, go straight to <strong>Level 4 of the Library</strong> for official registration, where you'll also find morning tea and the start-up expo.</p>
+  <p>Come in early! Our get-to-know-you coffee, hosted by Jia Keatnuxsuo, runs before official registration opens. It's your chance to get to know people before the day kicks off, and to find a buddy to walk into the summit with. No need to arrive solo.</p>
+  <div class="room-grid">
+    <div class="room-card has-btn">
+      <div class="room-name">Get-to-Know-You Coffee &amp; Early Rego</div>
+      <div class="room-track">Chat &amp; Co Coffee Van, at the Hexagon near Curtin B105 T. L. Robertson Library — grab your coffee token at Rego (you can grab it early), your coffee's on us</div>
+      <a class="btn" href="https://campusmap.curtin.edu.au/bentley/?poi=1053114" target="_blank" rel="noopener">Open <span class="sr-only">the Coffee Cart </span>in Curtin Maps →</a>
+    </div>
+  </div>
+</section>
+
+<section class="card accent-azure" id="getting-there">
+  <h2><span class="icon">🗺️</span> Location &amp; Getting Around</h2>
+  <p>All timings are on the <a class="link" href="/summit-2026/agenda">agenda</a> and may change slightly.</p>
+  <p><strong>Venue:</strong> Curtin University, Bentley Campus. All location and parking information is on the website.</p>
+  <p>Tim Winton Lecture Theatre (talks) and the T. L. Robertson Library (start-up expo, workshop &amp; hackathon, Building 105 Level 4) are a short walk apart on Curtin's Bentley campus &mdash; look out for <strong>The Hex</strong> landmark roughly halfway between the two.</p>
+  <p>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tim+Winton+Lecture+Theatre%2C+Curtin+University%2C+Bentley+WA&amp;destination=Robertson+Library%2C+Curtin+University%2C+Bentley+WA&amp;travelmode=walking" target="_blank" rel="noopener">Walking directions: Tim Winton LT → Library →</a>
+  </p>
+  <div class="map-gallery single">
+    <figure>
+      <img src="/images/2026/1212-disrupt-summit/maps/tim-winton-lt.webp" alt="The Tim Winton Lecture Theatre building exterior, with the Study Bar out front" width="1218" height="917">
+      <figcaption>Tim Winton Lecture Theatre, with the Study Bar out front</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/2026/1212-disrupt-summit/maps/campus-venue-map.webp" alt="Campus venue map showing Tim Winton Lecture Theatre, Building 213, for talks, and TL Robertson Library, Building 105, as the event hub, with car park Pi1 and the coffee cart at The Hex" width="1536" height="1024">
+      <figcaption>Campus venue map — Building 213 (talks) and Building 105 (event hub)</figcaption>
+    </figure>
+  </div>
+  <h3 class="sub">Where everything is</h3>
+
+  <h4 class="group">Tim Winton Lecture Theatre</h4>
+  <div class="room-grid">
+    <div class="room-card has-btn">
+      <div class="room-name">Technical track</div>
+      <div class="room-track">Tim Winton LT 213.101</div>
+      <a class="btn" href="https://campusmap.curtin.edu.au/bentley/?poi=1000462346" target="_blank" rel="noopener">Open <span class="sr-only">Tim Winton LT 213.101 </span>in Curtin Maps →</a>
+    </div>
+    <div class="room-card has-btn">
+      <div class="room-name">Business &amp; Impact track</div>
+      <div class="room-track">Tim Winton LT 213.104</div>
+      <a class="btn" href="https://campusmap.curtin.edu.au/bentley/?poi=1000462346" target="_blank" rel="noopener">Open <span class="sr-only">Tim Winton LT 213.104 </span>in Curtin Maps →</a>
+    </div>
+  </div>
+
+  <h4 class="group">Library</h4>
+  <p>Please use the stairs to Level 4 if you can, to lighten the load on the lifts.</p>
+  <div class="map-gallery single">
+    <figure>
+      <img src="/images/2026/1212-disrupt-summit/maps/library-entrance.webp" alt="The TL Robertson Library entrance, Building 105, with the large illuminated sign above the glass doors" width="1218" height="917">
+      <figcaption>TL Robertson Library entrance</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/2026/1212-disrupt-summit/maps/level-4-floor-map.webp" alt="Level 4 floor map of the TL Robertson Library showing the hackathon in rooms 434A and 434B, expo booths in 403, food in 417 and the workshop in 418" width="1600" height="900">
+      <figcaption>Level 4 floor map — Library, Building 105</figcaption>
+    </figure>
+  </div>
+  <div class="room-grid">
+    <div class="room-card has-btn">
+      <div class="room-name">Start-up expo</div>
+      <div class="room-track">Library: Building 105 Level 4</div>
+      <a class="btn" href="https://campusmap.curtin.edu.au/bentley/?poi=793902" target="_blank" rel="noopener">Open <span class="sr-only">the Expo </span>in Curtin Maps →</a>
+    </div>
+    <div class="room-card has-btn">
+      <div class="room-name">Workshop</div>
+      <div class="room-track">Library: Building 105, Room 105.434B</div>
+      <a class="btn" href="https://campusmap.curtin.edu.au/bentley/?poi=1001425428" target="_blank" rel="noopener">Open <span class="sr-only">Room 105.434B </span>in Curtin Maps →</a>
+    </div>
+    <div class="room-card has-btn">
+      <div class="room-name">Hackathon</div>
+      <div class="room-track">Library: Building 105, Room 105.434A</div>
+      <a class="btn" href="https://campusmap.curtin.edu.au/bentley/?poi=1001425388" target="_blank" rel="noopener">Open <span class="sr-only">Room 105.434A </span>in Curtin Maps →</a>
+    </div>
+  </div>
+
+  <h4 class="group">Car Parking</h4>
+  <div class="room-grid">
+    <div class="room-card has-btn">
+      <div class="room-name">Car parking</div>
+      <div class="room-track">Car park Yellow Pi1 is best for Tim Winton LT. Parking is generally free on weekends. Check the signage.</div>
+      <a class="btn" href="https://campusmap.curtin.edu.au/bentley/?poi=793047" target="_blank" rel="noopener">Open <span class="sr-only">car parking </span>in Curtin Maps →</a>
+    </div>
+  </div>
+
+</section>
+
+<section class="card accent-coral" id="sundowner">
+  <h2><span class="icon">🌇</span> Sundowner</h2>
+  <p>After the closing remarks, join us for the sundowner. Location TBC — there's a bar tab, plus pay your own after that.</p>
+</section>
+
+
+<section class="card accent-navy" id="bring">
+  <h2><span class="icon">🎒</span> What to Bring</h2>
+  <ul>
+    <li>Laptop, fully charged (essential if participating in Hackathon or Workshop)</li>
+    <li>Charger, HDMI adapter if you have a Mac</li>
+    <li>Water bottle</li>
+  </ul>
+</section>
+
+<section class="card accent-azure" id="other">
+  <h2><span class="icon">ℹ️</span> Other Information</h2>
+  <p><strong>Expected weather:</strong> TBA</p>
+  <p><strong>Water:</strong> There are water fountains at the rear of Tim Winton Lecture Theatre, and near the lift in the library.</p>
+  <p><strong>Nearby:</strong> Tucker Fresh IGA is about a 15 minute walk — <a class="link" href="https://campusmap.curtin.edu.au/bentley/?poi=1002307335" target="_blank" rel="noopener">view on the campus map</a>.</p>
+  <p><strong>Questions?</strong> Get in touch at <a class="link" href="mailto:hello@perthai.org">hello@perthai.org</a>.</p>
+</section>
+
+</div>
+
+<footer>
+  AI Disrupt Summit 2026 — Attendee Information
+</footer>
+
+</body>
+</html>

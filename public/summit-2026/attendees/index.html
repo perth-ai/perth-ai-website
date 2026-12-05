@@ -526,6 +526,11 @@
     box-shadow:0 2px 8px rgba(0,0,0,.3);
   }
   .zoom-pane button:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;}
+  /* On narrower screens the image fills the width, so there is no room for the
+     close button to hang off its right edge. Line it up with the edge instead. */
+  @media (max-width:960px){
+    .zoom-pane button{right:0;}
+  }
 </style>
 <script>
   document.querySelectorAll('.card figure img').forEach(function (img) {

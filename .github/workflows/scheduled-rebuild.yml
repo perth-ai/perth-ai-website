@@ -8,8 +8,8 @@ name: Scheduled rebuild
 # we ever move from the iframe embed to build-time rendering.
 #
 # Setup (one-off):
-#   1. Cloudflare dashboard → your Pages project → Settings → Builds & deployments
-#      → Deploy hooks → Add deploy hook. Branch: main. Copy the URL.
+#   1. Cloudflare dashboard → your Worker → Settings → Builds
+#      → Production → Deploy hooks → Add. Branch: main. Copy the URL.
 #   2. Add it to this repo as a secret named CLOUDFLARE_DEPLOY_HOOK:
 #
 #        gh secret set CLOUDFLARE_DEPLOY_HOOK --repo perth-ai/perth-ai-website
@@ -18,8 +18,8 @@ name: Scheduled rebuild
 #      terminal history. Anyone holding it can trigger builds, so treat it as
 #      a credential — it must not be committed.
 #
-# Until that secret exists this workflow runs and exits cleanly, so it is
-# harmless to merge before Cloudflare is wired up.
+# The secret is configured. A missing hook must fail visibly instead of leaving
+# time-sensitive pages stale while reporting a successful scheduled rebuild.
 
 on:
   schedule:
@@ -27,23 +27,21 @@ on:
     - cron: '0 19 * * *'
   # Lets you trigger a rebuild by hand from the Actions tab.
   workflow_dispatch:
-  # Also deploy whenever main actually changes, not just on the daily timer.
-  push:
-    branches:
-      - main
+  # Main pushes already deploy through Workers Builds' Git integration.
+  # Do not trigger the hook on push as well: that queues a duplicate build.
 
 jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Cloudflare Pages build
+      - name: Trigger Cloudflare production build
         env:
           DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: |
           if [ -z "$DEPLOY_HOOK" ]; then
-            echo "CLOUDFLARE_DEPLOY_HOOK is not set — skipping."
+            echo "::error::CLOUDFLARE_DEPLOY_HOOK is not set. Scheduled rebuilding is unavailable."
             echo "See the setup notes at the top of this workflow file."
-            exit 0
+            exit 1
           fi
 
           # --fail-with-body so a non-2xx response fails the job loudly rather

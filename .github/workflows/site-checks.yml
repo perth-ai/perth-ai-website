@@ -1,0 +1,46 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Site checks (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [production, preview]
+    env:
+      SITE_URL: https://perthai.org
+      # Deliberately true in both jobs: a preview branch must still be noindex.
+      ALLOW_INDEXING: 'true'
+      WORKERS_CI_BRANCH: ${{ matrix.mode == 'production' && 'main' || 'ci-preview' }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --global npm@10.9.2
+      - run: npm ci
+      - run: npm run check
+        if: matrix.mode == 'production'
+      - run: node --test tests/search-metadata.test.mjs
+        if: matrix.mode == 'production'
+      - run: npm run build
+      - run: node scripts/check-built-site.mjs ${{ matrix.mode }}

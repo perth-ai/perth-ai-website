@@ -187,7 +187,12 @@
   /* ROGR's logo is a yellow speech bubble on a transparent background, made for dark backgrounds. */
   .ex-logo.rogr{background:var(--navy);}
   .ex-logo.rogr img{max-width:70%;height:auto;}
+  .ex-logo.architectiq{background:#eff3f4;overflow:hidden;position:relative;}
+  /* Absolutely positioned so the image's own width can't widen the grid column. 130% height trims only the file's empty margin. */
+  .ex-logo.architectiq img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:130%;width:auto;max-width:none;max-height:none;}
   .ex-logo.casemate{background:#f4f5f8;}
+  .ex-logo.guidenest{background:var(--navy);}
+  .ex-logo.guidenest img{max-height:100%;}
   /* SHEDAI's logo, as sent by Bulat: dark artwork on white. */
   .ex-logo.shedai{background:#fff;border:1px solid var(--line);}
   /* Community partners without a logo file yet: name set as text on a navy tile. */
@@ -221,7 +226,7 @@
   <p class="sub">Growth-stage start-ups from Perth and the wider Australian AI ecosystem, showing what they're building.</p>
   <div class="hero-meta">
     <span>📅 Saturday, 12 December 2026</span>
-    <span>📍 Library, Building 105 Level 4 (TBC)</span>
+    <span>📍 Library, Building 105 Level 4</span>
   </div>
 </div>
 
@@ -235,13 +240,13 @@
     <ul>
       <li><a class="tab" href="/summit-2026/agenda">Agenda</a></li>
       <li><a class="tab" href="/summit-2026/speakers">Speaker Line-up</a></li>
-      <li><a class="tab" href="/summit-2026/info#getting-there">Location &amp; Getting Around</a></li>
+      <li><a class="tab" href="/summit-2026/attendees#getting-there">Location &amp; Getting Around</a></li>
       <li><a class="tab" href="/summit-2026/expo" aria-current="page">Expo</a></li>
       <li><a class="tab" href="/summit-2026/hackathon">Hackathon</a></li>
       <li><a class="tab" href="/summit-2026/workshops">Workshop</a></li>
       <li><a class="tab" href="/summit-2026/sponsors">Sponsors</a></li>
-      <li><a class="tab" href="/summit-2026/info#bring">What to Bring</a></li>
-      <li><a class="tab" href="/summit-2026/info#other">Other Information</a></li>
+      <li><a class="tab" href="/summit-2026/attendees#bring">What to Bring</a></li>
+      <li><a class="tab" href="/summit-2026/attendees">Attendee Information</a></li>
       <li><a class="tab" href="/summit-2026/info">Speaker and Exhibitor Information</a></li>
     </ul>
   </div>
@@ -260,9 +265,9 @@
   <h2 class="day-label">Best times to visit</h2>
   <section class="panel">
     <ul class="timeline">
-      <li><span class="t">9:15 – 9:45 AM</span><span>Registration &amp; morning tea</span></li>
-      <li><span class="t">12:15 – 1:15 PM</span><span>Networking lunch</span></li>
-      <li><span class="t">3:10 – 3:40 PM</span><span>Afternoon tea</span></li>
+      <li><span class="t">9:00 – 9:30 AM</span><span>Registration &amp; morning tea</span></li>
+      <li><span class="t">12:00 – 1:00 PM</span><span>Networking lunch</span></li>
+      <li><span class="t">2:55 – 3:15 PM</span><span>Afternoon tea</span></li>
     </ul>
   </section>
 
@@ -292,7 +297,7 @@
       <li class="exhibitor">
         <details>
           <summary>
-            <div class="ex-logo partner-name" role="img" aria-label="ArchitectIQ"><span aria-hidden="true">ArchitectIQ</span></div>
+            <div class="ex-logo architectiq"><img src="/images/2026/1212-disrupt-summit/expo/architectiq-logo.webp" alt="ArchitectIQ logo" width="704" height="384"></div>
             <div class="ex-name"><span>ArchitectIQ</span><span class="ex-toggle" aria-hidden="true"></span></div>
           </summary>
           <div class="ex-body">
@@ -338,18 +343,32 @@
       <li class="exhibitor">
         <details>
           <summary>
-            <div class="ex-logo k3"><img src="/images/2026/1212-disrupt-summit/expo/k3-team-logo.webp" alt="K3 Team logo" width="400" height="400"></div>
-            <div class="ex-name"><span>K3 Team</span><span class="ex-toggle" aria-hidden="true"></span></div>
-            <p class="ex-prize"><strong class="prize-label">Prize:</strong> to be revealed soon!</p>
+            <div class="ex-logo guidenest"><img src="/images/2026/1212-disrupt-summit/expo/guidenest-logo.webp" alt="GuideNest logo" width="520" height="306"></div>
+            <div class="ex-name"><span>GuideNest</span><span class="ex-toggle" aria-hidden="true"></span></div>
           </summary>
           <div class="ex-body">
-            <p class="ex-stage">Pavel Kuksa</p>
-            <p>A Perth team that designs CRM and ERP systems and AI-powered workflows for Australian businesses, so they spend less time, money and effort on admin. They set up and customise the tools that run a business, from sales and customer relationships to inventory and accounting, so it all works in one place.</p>
-            <p>They implement Odoo, Planfix and Resto Soft, and automate work between apps with n8n and Make.com. They've also built CRM4Agencies, a CRM for migration and education agencies that tracks leads, visa applications and expiry dates, and client documents.</p>
-            <p><strong>The AI part:</strong> AI-powered workflows built into the systems they set up. They also set up AI Employees for businesses on the Newo AI platform.</p>
-            <p>K3-Team started in 2010, has passed 500 projects, and opened in Australia in 2021.</p>
-            <p class="tbc">Booth details coming soon.</p>
-            <p><strong class="prize-label">Prize:</strong> to be revealed soon!</p>
+            <p class="ex-stage">Early stage · Hass</p>
+            <p>A healthtech platform for families of neurodivergent children and the allied health clinicians who work with them. Care for neurodivergent kids is often split across several practitioners, and GuideNest aims to close the gaps in that care: better outcomes and engagement for families, and better revenue for clinicians.</p>
+            <p>At the booth, try the platform yourself and see how it works.</p>
+            <p><strong>The AI part:</strong> the AI sits across both practitioners and families. It helps parents coordinate and manage their child's care, and takes on the admin and fragmented operations that sit in between.</p>
+            <p class="ex-links"><a href="https://guidenest.com.au/" target="_blank" rel="noopener">guidenest.com.au →</a></p>
+          </div>
+        </details>
+      </li>
+      <li class="exhibitor">
+        <details>
+          <summary>
+            <div class="ex-logo k3"><img src="/images/2026/1212-disrupt-summit/expo/k3-team-logo.webp" alt="K3 Team logo" width="400" height="400"></div>
+            <div class="ex-name"><span>K3 Team</span><span class="ex-toggle" aria-hidden="true"></span></div>
+            <p class="ex-prize"><strong class="prize-label">Prize:</strong> 50 free calls with Olivia Voice AI + 2 hours of setup support from K3-Team</p>
+          </summary>
+          <div class="ex-body">
+            <p class="ex-stage">CEO Pavel Kuksa</p>
+            <p>K3-Team is a Perth-based technology company that helps Australian businesses spend less time on admin. The team implements CRM and ERP systems, connects business apps and builds AI-powered workflows for everyday tasks such as processing documents and following up on customer enquiries.</p>
+            <p>At the booth, Pavel will showcase Olivia Voice AI, a 24/7 AI phone receptionist built by K3-Team. When you're on a job, with a customer or closed for the day, Olivia can answer calls, handle common questions, book appointments and log new enquiries in your CRM. She can also make outbound calls to follow up on enquiries, return calls and remind customers about upcoming appointments.</p>
+            <p><strong>The AI part:</strong> Olivia Voice AI answers and makes calls on the business's behalf — handling enquiries, bookings and reminders — and logs it all straight into the CRM.</p>
+            <p>Come say hello to Pavel at the event and put Olivia to the test. Ask her a tricky question or see how she handles a booking. Keen to try her before the event? Give her a ring on <a href="tel:0485048946">0485 048 946</a>.</p>
+            <p><strong class="prize-label">Prize:</strong> The winner will receive 50 free calls with Olivia Voice AI, plus 2 hours of setup support from K3-Team.</p>
             <p class="ex-links"><a href="https://www.k3-team.com/" target="_blank" rel="noopener">k3-team.com →</a><a href="https://www.linkedin.com/company/k3-team/" target="_blank" rel="noopener">K3 Team on LinkedIn →</a><a href="https://www.linkedin.com/in/pavelkuksa/" target="_blank" rel="noopener">Pavel on LinkedIn →</a></p>
           </div>
         </details>
@@ -536,10 +555,10 @@
 
   <h2 class="day-label">Where</h2>
   <section class="panel">
-    <h2>Library, Building 105 Level 4 (TBC)</h2>
+    <h2>Library, Building 105 Level 4</h2>
     <p class="muted">On the same floor as the hackathon and workshops.</p>
     <div class="btns">
-      <a class="btn" href="https://campusmap.curtin.edu.au/bentley/?poi=1000462610" target="_blank" rel="noopener">Open the Library in Curtin Maps →</a>
+      <a class="btn" href="https://campusmap.curtin.edu.au/bentley/?poi=793902" target="_blank" rel="noopener">Open the Expo in Curtin Maps →</a>
     </div>
   </section>
 

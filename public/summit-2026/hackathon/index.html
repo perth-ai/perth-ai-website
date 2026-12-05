@@ -166,7 +166,7 @@
     box-shadow:0 4px 14px rgba(15,27,45,.14);
   }
   .video-frame{background:#000;}
-  .video-frame video{display:block;width:100%;height:100%;}
+  .video-frame iframe{display:block;width:100%;height:100%;border:0;}
   .video-poster{text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s;}
   .video-poster img{display:block;width:100%;height:100%;object-fit:contain;transition:filter .2s;}
   .video-poster:hover,.video-poster:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,27,45,.24);}
@@ -264,9 +264,12 @@
   <section class="panel">
     <p>Acute rheumatic fever (ARF) can follow an untreated Group A Strep (Strep A) infection, and it can permanently damage the heart's valves. That lasting damage is rheumatic heart disease (RHD). In Australia, ARF and RHD persist almost entirely in Aboriginal and Torres Strait Islander communities, because of continued high rates of Strep A exposure.</p>
     <p>Stopping Strep A infections early is how you stop ARF and RHD. The SToPPING ARF trial is testing for Strep A at the point of care in remote communities, where sending samples to a lab is slow. Faster testing gives a clearer picture of where infections are happening, and that picture is what helps prevent them.</p>
-    <!-- Explainer video. A link to the mp4, so it still works without JavaScript;
-         the script at the end of the page swaps the poster for an inline player. -->
-    <a class="video-poster" href="/images/2026/1212-disrupt-summit/hackathon/hackathon.mp4" data-video>
+    <!-- Explainer video, unlisted on the Perth AI YouTube channel. Self-hosting
+         failed on iPhone: the site doesn't answer byte-range requests, which
+         Safari needs for video. A link to YouTube, so it works without
+         JavaScript; on click the script swaps the poster for a privacy-enhanced
+         (youtube-nocookie) player, so nothing loads from YouTube until then. -->
+    <a class="video-poster" href="https://www.youtube.com/watch?v=iBrKc7bHzg0" data-video="iBrKc7bHzg0">
       <img src="/images/2026/1212-disrupt-summit/hackathon/hackathon-poster.webp" alt="" width="1647" height="1001">
       <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
       <span class="video-label">Watch the challenge explained <span class="video-time">1:45</span></span>
@@ -365,15 +368,15 @@
       e.preventDefault();
       var frame = document.createElement('div');
       frame.className = 'video-frame';
-      var video = document.createElement('video');
-      video.src = link.href;
-      video.controls = true;
-      video.playsInline = true;
-      video.setAttribute('aria-label', 'Hackathon challenge explainer video');
-      frame.append(video);
+      var player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.video +
+        '?autoplay=1&rel=0&playsinline=1';
+      player.title = 'Hack for Hearts: the challenge explained (video)';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      frame.append(player);
       link.replaceWith(frame);
-      video.focus();
-      video.play().catch(function () {});
+      player.focus();
     });
   });
 </script>

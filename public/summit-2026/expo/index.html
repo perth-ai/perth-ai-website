@@ -19,6 +19,7 @@
     --paper:#f7f8fa;
     --line:#e3e7ec;
     --white:#ffffff;
+    --coral:#ff6b8a;
   }
   *{box-sizing:border-box;}
   body{
@@ -87,10 +88,16 @@
   .panel{
     background:var(--white);
     border:1px solid var(--line);
+    border-top:4px solid var(--purple);
     border-radius:16px;
     padding:22px 24px;
     margin-bottom:14px;
   }
+  .panel.accent-sunset{border-top-color:var(--amber);}
+  .panel.accent-azure{border-top-color:var(--teal);}
+  .panel.accent-orchid{border-top-color:var(--purple);}
+  .panel.accent-coral{border-top-color:var(--coral);}
+  .panel.accent-navy{border-top-color:var(--grey);}
   .panel h2{margin:0 0 8px;font-size:19px;}
   .panel p{margin:0 0 10px;font-size:15px;color:var(--ink);}
   .panel p:last-child{margin-bottom:0;}
@@ -256,23 +263,24 @@
 <div class="wrap">
 
   <h2 class="day-label">What it is</h2>
-  <section class="panel">
+  <section class="panel accent-sunset">
     <h2>Meet the start-ups</h2>
     <p>After its success last year, the start-up expo returns to showcase the work of growth-stage start-ups. Drop by between sessions, see what they're building and talk to the people behind it.</p>
-    <p>The expo runs all day. Exhibitors aim to be at their tables during the breaks below.</p>
+    <p>The expo runs all day. Exhibitors aim to be at their tables during the breaks below — see the <a href="/summit-2026/agenda">agenda</a> for the full day.</p>
   </section>
 
   <h2 class="day-label">Best times to visit</h2>
-  <section class="panel">
+  <section class="panel accent-azure">
     <ul class="timeline">
-      <li><span class="t">9:00 – 9:30 AM</span><span>Registration &amp; morning tea</span></li>
-      <li><span class="t">12:00 – 1:00 PM</span><span>Networking lunch</span></li>
-      <li><span class="t">2:55 – 3:15 PM</span><span>Afternoon tea</span></li>
+      <li><span class="t">Morning</span><span>Registration &amp; morning tea</span></li>
+      <li><span class="t">Midday</span><span>Networking lunch</span></li>
+      <li><span class="t">Afternoon</span><span>Afternoon tea</span></li>
     </ul>
+    <p class="muted" style="margin:14px 0 0">See the <a href="/summit-2026/agenda">agenda</a> for exact times.</p>
   </section>
 
   <h2 class="day-label">Exhibitors</h2>
-  <section class="panel">
+  <section class="panel accent-coral">
     <p class="muted" style="margin-bottom:14px">Click a start-up to find out more about them and their giveaways.</p>
     <ul class="exhibitors">
       <!-- Keep exhibitors in alphabetical order by name. -->
@@ -508,7 +516,7 @@
   </section>
 
   <h2 class="day-label" id="community-partners">Community partners</h2>
-  <section class="panel">
+  <section class="panel accent-navy">
     <p>Perth AI doesn't do this alone. Our community partners will have tables in the expo area too. Come and meet the groups that help keep Perth's tech community going, and find your next meet-up.</p>
     <ul class="exhibitors" style="margin-top:14px">
       <!-- Keep community partners in alphabetical order by name. -->
@@ -525,36 +533,31 @@
   </section>
 
   <h2 class="day-label">Our sponsors</h2>
-  <section class="panel">
+  <section class="panel accent-orchid">
     <p>Their support is what makes the day possible. Some of them will have a booth in the expo area, so if you see one, stop by and say hello.</p>
     <ul class="sponsor-grid">
       <li class="sponsor">
         <a class="sponsor-logo-link" href="https://wadsih.org.au/" target="_blank" rel="noopener"><div class="sponsor-logo"><img src="/images/2026/1212-disrupt-summit/sponsors/WADSIH%20logo.png" alt="WA Data Science Innovation Hub website (opens in a new tab)"></div></a>
-        <p class="sponsor-name">WA Data Science Innovation Hub</p>
       </li>
       <li class="sponsor">
         <a class="sponsor-logo-link" href="https://www.acs.org.au/" target="_blank" rel="noopener"><div class="sponsor-logo crop"><img src="/images/2026/1212-disrupt-summit/sponsors/ACS-Logo_ForWhiteBackground_StandardSpacing-RGB%20(1).png" alt="ACS website (opens in a new tab)"></div></a>
-        <p class="sponsor-name">ACS</p>
       </li>
       <li class="sponsor">
         <a class="sponsor-logo-link" href="https://www.interfuze.com.au/" target="_blank" rel="noopener"><div class="sponsor-logo"><img src="/images/2026/1212-disrupt-summit/sponsors/interfuze-consulting.webp" alt="Interfuze Consulting website (opens in a new tab)"></div></a>
-        <p class="sponsor-name">Interfuze Consulting</p>
       </li>
       <li class="sponsor">
         <a class="sponsor-logo-link" href="https://www.cohezion.com.au/" target="_blank" rel="noopener"><div class="sponsor-logo on-dark cohezion"><img src="/images/2026/1212-disrupt-summit/sponsors/Cohezion.webp" alt="Cohezion website (opens in a new tab)"></div></a>
-        <p class="sponsor-name">Cohezion</p>
       </li>
       <li class="sponsor">
         <!-- TODO: wrap in a sponsor-logo-link once we have Horst Maberly's website. -->
         <div class="sponsor-logo"><img src="/images/2026/1212-disrupt-summit/sponsors/horst-maberly-logo.webp" alt="Horst Maberly logo" width="442" height="81" style="max-width:75%"></div>
-        <p class="sponsor-name">Horst Maberly</p>
       </li>
     </ul>
     <p class="muted" style="margin-top:12px">See them all on the <a href="/summit-2026/sponsors">sponsors page</a>.</p>
   </section>
 
   <h2 class="day-label">Where</h2>
-  <section class="panel">
+  <section class="panel accent-sunset">
     <h2>Library, Building 105 Level 4</h2>
     <p class="muted">On the same floor as the hackathon and workshops.</p>
     <div class="btns">
@@ -563,7 +566,7 @@
   </section>
 
   <h2 class="day-label">Exhibiting</h2>
-  <section class="panel">
+  <section class="panel accent-azure">
     <h2>Running a start-up?</h2>
     <p>Ask us for a booth. If you already have one, the exhibitor information covers set-up, power and what to bring.</p>
     <div class="btns">

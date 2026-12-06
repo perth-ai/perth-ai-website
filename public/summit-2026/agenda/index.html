@@ -11,6 +11,7 @@
     --teal:#1fb6a7;
     --amber:#e8a13a;
     --purple:#7c6fe0;
+    --rose:#c14545;
     --grey:#5c6b7a;
     --ink:#1a2330;
     --paper:#f7f8fa;
@@ -120,6 +121,7 @@
   .dot.tech{background:var(--teal);}
   .dot.impact{background:var(--purple);}
   .dot.hack{background:var(--amber);}
+  .dot.workshop{background:var(--rose);}
 
   /* SECTION LABEL */
   .day-label{
@@ -140,7 +142,7 @@
   }
   .row{
     display:grid;
-    grid-template-columns:96px 1fr 1fr 1fr;
+    grid-template-columns:96px 1fr 1fr 1fr 1fr;
     gap:12px;
     align-items:stretch;
   }
@@ -166,11 +168,20 @@
   .card.tech{border-top:3px solid var(--teal);}
   .card.impact{border-top:3px solid var(--purple);}
   .card.hack{border-top:3px solid var(--amber);}
-  /* Two workshops side by side in the workshops column. Stacks when the column gets narrow. */
-  .split{display:grid;grid-template-columns:1fr;gap:8px;align-content:start;}
-  .split .card{padding:12px 13px;}
-  .split-note{grid-column:1/-1;margin:0;font-size:12px;color:var(--grey);}
-  @media (min-width:900px){.split{grid-template-columns:1fr 1fr;}}
+  .card.workshop{border-top:3px solid var(--rose);}
+
+  /* SPAN BLOCK: lets a card span several time-slot rows as one continuous
+     block instead of repeating "continues" notes per row. */
+  .span-block{
+    display:grid;
+    grid-template-columns:96px 1fr 1fr 1fr 1fr;
+    gap:10px 12px;
+    align-items:stretch;
+  }
+  .span-block .row{display:contents;}
+  .span-4{grid-row:span 4;}
+  .span-5{grid-row:span 5;}
+  .cont-card.mobile-only-note{display:none;}
 
   .tag{
     display:inline-block;
@@ -270,7 +281,7 @@
   /* TRACK HEADS */
   .track-heads{
     display:grid;
-    grid-template-columns:96px 1fr 1fr 1fr;
+    grid-template-columns:96px 1fr 1fr 1fr 1fr;
     gap:12px;
     margin:28px 0 12px;
   }
@@ -285,12 +296,13 @@
   .track-heads .th.tech{background:var(--teal);}
   .track-heads .th.impact{background:var(--purple);}
   .track-heads .th.hack{background:var(--amber);}
+  .track-heads .th.workshop{background:var(--rose);}
   .track-heads .th small{display:block;font-weight:500;opacity:.85;font-size:11px;margin-top:2px;}
 
   /* SESSION CHAIRS */
   .chair-row{
     display:grid;
-    grid-template-columns:96px 1fr 1fr 1fr;
+    grid-template-columns:96px 1fr 1fr 1fr 1fr;
     gap:12px;
     margin:-2px 0 4px;
   }
@@ -356,6 +368,11 @@
     .break, .row.solo .break{grid-column:1;}
     .note-row{grid-column:1;}
     .track-heads{display:none;}
+    .empty-card{display:none;}
+    .span-block{display:flex;flex-direction:column;gap:10px;}
+    .span-block .row{display:grid;}
+    .span-4,.span-5{grid-row:auto;}
+    .cont-card.mobile-only-note{display:flex;}
     .chair-row{grid-template-columns:1fr;gap:2px;margin:-6px 0 8px;}
     .chair-row .chair::before{content:attr(data-track) ": ";font-weight:700;color:var(--navy-light);font-style:normal;}
     .card::before{
@@ -370,6 +387,7 @@
     .card.tech::before{color:var(--teal);}
     .card.impact::before{color:var(--purple);}
     .card.hack::before{color:var(--amber);}
+    .card.workshop::before{color:var(--rose);}
   }
 
   /* DOWNLOAD BUTTON */
@@ -445,7 +463,8 @@
   <div class="legend">
     <div class="item"><span class="dot tech"></span> Technical Track — Tim Winton Lecture Theatre, 213.101</div>
     <div class="item"><span class="dot impact"></span> Business &amp; Impact Track — Tim Winton Lecture Theatre, 213.104</div>
-    <div class="item"><span class="dot hack"></span> Hackathon &amp; Workshops — B105, Level 4</div>
+    <div class="item"><span class="dot hack"></span> Hackathon — Library, Level 4</div>
+    <div class="item"><span class="dot workshop"></span> Workshop — Library, Level 4</div>
   </div>
 
   <!-- MORNING: shared -->
@@ -453,23 +472,23 @@
   <div class="schedule">
 
     <div class="row solo">
-      <div class="time">8:30 AM<span class="end">30 min</span></div>
+      <div class="time">8:00 AM<span class="end">40 min</span></div>
       <div class="break optional"><span class="opt-tag">Optional</span>☀️ Get-to-Know-You Coffee &amp; Early Rego <span class="loc">— Coffee Cart, at the Hexagon near Curtin B105 T. L. Robertson Library · hosted by Jia Keatnuxsuo · grab your coffee token at Early Rego</span></div>
     </div>
 
     <div class="row solo">
-      <div class="time">9:00 AM<span class="end">30 min</span></div>
+      <div class="time">8:40 AM<span class="end">40 min</span></div>
       <div class="break">☕ Registration, Morning Tea and Start-up Expo <span class="loc">— Library, Building 105 Level 4 · Expo hosted by Nick Jerrat · then move to Tim Winton LT</span></div>
     </div>
 
     <div class="row solo">
-      <div class="time">9:30 AM<span class="end">10 min</span></div>
+      <div class="time">9:20 AM<span class="end">15 min</span></div>
       <div class="break">👋 Welcome, Housekeeping &amp; Sponsor Message <span class="loc">— Tim Winton LT 213.101 · hosted by Susannah Soon &amp; Tim de Boer · Perth AI and sponsors (Interfuze Consulting, Cohezion, ACS, WADSIH, Horst Maberly)</span></div>
     </div>
 
     <div class="row solo">
-      <div class="time">9:40 AM<span class="end">25 min</span></div>
-      <div class="break"><span>🎤 Opening Keynote — <img class="break-photo" src="/images/2026/1212-disrupt-summit/speakers/rafael-avigad.jpeg" alt="" width="200" height="200"><b style="color:var(--ink)"><a class="sp-link-name" id="agenda-rafael-avigad" href="/summit-2026/speakers#rafael-avigad">Rafael Avigad</a></b></span> <span class="dur">9:40–10:05 AM</span><span class="tag keynote">20 MIN</span><span class="tag duration">+5 MIN Q&amp;A/Changeover</span> <span class="loc">— Slop: a deep dive</span></div>
+      <div class="time">9:35 AM<span class="end">30 min</span></div>
+      <div class="break"><span>🎤 Opening Keynote — <img class="break-photo" src="/images/2026/1212-disrupt-summit/speakers/rafael-avigad.jpeg" alt="" width="200" height="200"><b style="color:var(--ink)"><a class="sp-link-name" id="agenda-rafael-avigad" href="/summit-2026/speakers#rafael-avigad">Rafael Avigad</a></b></span> <span class="dur">9:35–10:05 AM</span><span class="tag keynote">25 MIN</span><span class="tag duration">+5 MIN Q&amp;A/Changeover</span> <span class="loc">— Slop: a deep dive</span></div>
     </div>
 
   </div>
@@ -480,7 +499,8 @@
     <div></div>
     <div class="th tech">Technical Track<small>Tim Winton LT · 213.101</small></div>
     <div class="th impact">Business &amp; Impact Track<small>Tim Winton LT · 213.104</small></div>
-    <div class="th hack">Hackathon &amp; Workshops<small>B105, Level 4</small></div>
+    <div class="th hack">Hackathon<small>Library, Level 4</small></div>
+    <div class="th workshop">Workshop<small>Library, Level 4</small></div>
   </div>
 
   <div class="schedule">
@@ -490,8 +510,10 @@
       <div class="chair" data-track="Technical Track">🎯 Theme: <b>Build and Break</b><br>👤 Session Chair: <b>Dr Camilo Pestana</b></div>
       <div class="chair" data-track="Business &amp; Impact Track">🎯 Theme: <b>Perth to Shenzhen</b><br>👤 Session Chair: <b>Madelene Kawitzki</b>, ACS WA Vice President</div>
       <div></div>
+      <div></div>
     </div>
 
+    <div class="span-block">
     <div class="row">
       <div class="time">10:05 AM<span class="end">10:30</span></div>
       <div class="card tech" data-track="Technical Track">
@@ -506,11 +528,17 @@
         <div class="title">From Idea to Impact: End-to-End Applications with AI; A WADSIH Case Study</div>
         <p class="teaser">How WADSIH uses AI to go from idea to working app ten times faster, and what that pace changes.</p>
       </div>
-      <div class="card hack" data-track="Hackathon & Workshops">
+      <div class="card hack span-4" data-track="Hackathon">
         <span class="tag talk">Hackathon</span>
         <div class="speaker"><span class="agenda-photos"><img class="agenda-photo" src="/team/timothy-de-boer.jpg" alt="" width="64" height="64"><img class="agenda-photo" src="/team/mash-prime.jpeg" alt="" width="64" height="64"></span><a class="sp-link-name" id="agenda-mash-prime-and-tim-de-boer" href="/summit-2026/speakers#mash-prime-and-tim-de-boer">Tim de Boer &amp; Mash Prime</a> <span class="dur">from 10:05 AM</span></div>
         <div class="title"><a href="/summit-2026/hackathon">Hack for Hearts Hackathon Kicks Off</a></div>
         <p class="teaser">Teams form and start building. <a href="/summit-2026/hackathon">About the hackathon</a>.</p>
+      </div>
+      <div class="card workshop span-4" data-track="Workshop">
+        <span class="tag workshop">Workshop</span><span class="tag duration">2 HRS</span>
+        <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/andy-spamer.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-andy-spamer" href="/summit-2026/speakers#andy-spamer">Andy Spamer</a> <span class="dur">10:00 AM–12:00 PM</span></div>
+        <div class="title">A 2-Hour Speedrun of Yegge's 8 Levels of Agentic Coding</div>
+        <p class="teaser">From tab completion to your own custom harness. Bring a laptop and an AI subscription. Runs in Rooms 1 &amp; 2.</p>
       </div>
     </div>
 
@@ -528,16 +556,8 @@
         <div class="title">AI in Practice: A Tech Visit to China</div>
         <p class="teaser">Agents, open-source and robotics — notes from GOSIM Shenzhen 2026.</p>
       </div>
-      <div class="split" data-track="Hackathon & Workshops">
-        <div class="card hack" data-track="Hackathon & Workshops">
-          <span class="tag workshop">Workshop</span><span class="tag duration">2 HRS</span>
-          <div class="speaker"><img class="agenda-photo" src="/images/2026/1212-disrupt-summit/speakers/andy-spamer.webp" alt="" width="64" height="64"><a class="sp-link-name" id="agenda-andy-spamer" href="/summit-2026/speakers#andy-spamer">Andy Spamer</a> <span class="dur">10:45 AM–12:45 PM</span></div>
-          <div class="title">A 2-Hour Speedrun of Yegge's 8 Levels of Agentic Coding</div>
-          <p class="teaser">From tab completion to your own custom harness. Bring a laptop and an AI subscription.</p>
-        </div>
-        <div class="cont-card" data-track="Hackathon & Workshops">↳ Hackathon build time continues</div>
-        <p class="split-note">The workshop runs in Rooms 1 &amp; 2.</p>
-      </div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Hackathon build time continues</div>
+      <div class="cont-card mobile-only-note" data-track="Workshop">↳ Workshop continues</div>
     </div>
 
     <div class="row">
@@ -554,7 +574,8 @@
         <div class="title">Full Stack Sorcery</div>
         <p class="teaser">Voice AI, sensors and glowing lights: building a physical "crystal ball" on stage.</p>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Workshop and hackathon continue</div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Hackathon build time continues</div>
+      <div class="cont-card mobile-only-note" data-track="Workshop">↳ Workshop continues</div>
     </div>
 
     <div class="row">
@@ -571,12 +592,14 @@
         <div class="title">Silicon Valley, Shenzhen and the rest of us: What really fuels an AI Superpower</div>
         <p class="teaser">Why AI power comes from whole ecosystems, not just models, chips and companies.</p>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Workshop wraps up at 12:45 PM · hackathon continues</div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Hackathon build time continues</div>
+      <div class="cont-card mobile-only-note" data-track="Workshop">↳ Workshop wraps up at 12:00 PM</div>
+    </div>
     </div>
 
     <div class="row solo">
       <div class="time">12:00 PM<span class="end">60 min</span></div>
-      <div class="break">🍽️ Networking Lunch and Expo <span class="loc">— Library, Building 105 Level 4 · Hackathon &amp; workshops continue through lunch</span></div>
+      <div class="break">🍽️ Networking Lunch and Expo <span class="loc">— Library, Building 105 Level 4 · Hackathon continues through lunch</span></div>
     </div>
 
     <div class="row chair-row">
@@ -584,8 +607,10 @@
       <div class="chair" data-track="Technical Track">🎯 Theme: <b>Agents at Work</b><br>👤 Session Chair: <b>Aidan Morgan</b></div>
       <div class="chair" data-track="Business &amp; Impact Track">🎯 Theme: <b>AI and Society</b><br>👤 Session Chair: <b>Charlotte Mawle</b> (TBC)</div>
       <div></div>
+      <div></div>
     </div>
 
+    <div class="span-block">
     <div class="row">
       <div class="time">1:00 PM<span class="end">1:25</span></div>
       <div class="card tech" data-track="Technical Track">
@@ -600,12 +625,13 @@
         <div class="title">AI Adoption &amp; Change Management</div>
         <p class="teaser">Helping organisations actually adopt AI — the change management side of the rollout.</p>
       </div>
-      <div class="card hack" data-track="Hackathon & Workshops">
+      <div class="card hack span-4" data-track="Hackathon">
         <span class="tag talk">Hackathon</span>
         <div class="speaker">Hackathon Build Time <span class="dur">(run by <span class="agenda-photos"><img class="agenda-photo" src="/team/timothy-de-boer.jpg" alt="" width="64" height="64"><img class="agenda-photo" src="/team/mash-prime.jpeg" alt="" width="64" height="64"></span><a class="sp-link-name" href="/summit-2026/speakers#mash-prime-and-tim-de-boer">Tim de Boer &amp; Mash Prime</a>)</span></div>
         <div class="title">Through to judging at 3:15 PM</div>
         <p class="teaser">Teams keep building — drop by the Hackathon Lab any time.</p>
       </div>
+      <div class="empty-card" data-track="Workshop"></div>
     </div>
 
     <div class="row">
@@ -622,7 +648,8 @@
         <div class="title">Brain Enshittification: AI and Cognitive Outsourcing</div>
         <p class="teaser">What happens to our thinking when we outsource it to AI?</p>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Hackathon build time continues</div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Hackathon build time continues</div>
+      <div class="empty-card" data-track="Workshop"></div>
     </div>
 
     <div class="row">
@@ -639,7 +666,8 @@
         <div class="title">Politics Will Never Be the Same</div>
         <p class="teaser">What WA's MPs are really saying about AI, and who fact-checks the AI when only AI can read everything.</p>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Hackathon build time continues</div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Hackathon build time continues</div>
+      <div class="empty-card" data-track="Workshop"></div>
     </div>
 
     <div class="row">
@@ -656,7 +684,9 @@
         <div class="title">Navigating Copyright and AI in the Australian Context</div>
         <p class="teaser">How copyright and AI intersect, and where the debate stands in Australia and the US.</p>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Hackathon build time continues</div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Hackathon build time continues</div>
+      <div class="empty-card" data-track="Workshop"></div>
+    </div>
     </div>
 
     <div class="row solo">
@@ -669,8 +699,10 @@
       <div class="chair" data-track="Technical Track">🎯 Theme: <b>Prototype to Production</b><br>👤 Session Chair: <b>Bulat Almukhametov</b></div>
       <div class="chair" data-track="Business &amp; Impact Track">🎯 Theme: <b>The Future of Work</b><br>👤 Session Chair: <b>Will Webster</b></div>
       <div></div>
+      <div></div>
     </div>
 
+    <div class="span-block">
     <div class="row">
       <div class="time">3:15 PM<span class="end">3:22</span></div>
       <div class="card tech" data-track="Technical Track">
@@ -683,12 +715,13 @@
         <div class="title">How Does GenAI Impact Employees' Wellbeing?</div>
         <p class="teaser">Findings from interviews with Australian software developers and knowledge workers on confidence, value and job security.</p>
       </div>
-      <div class="card hack" data-track="Hackathon & Workshops">
+      <div class="card hack span-5" data-track="Hackathon">
         <span class="tag talk">Hackathon Voting</span>
         <div class="speaker">Judging &amp; Demos <span class="dur">(run by <span class="agenda-photos"><img class="agenda-photo" src="/team/timothy-de-boer.jpg" alt="" width="64" height="64"><img class="agenda-photo" src="/team/mash-prime.jpeg" alt="" width="64" height="64"></span><a class="sp-link-name" href="/summit-2026/speakers#mash-prime-and-tim-de-boer">Tim de Boer &amp; Mash Prime</a>)</span></div>
         <div class="title">3:15 PM – 4:10 PM · Group A &amp; Group B</div>
         <p class="teaser">Teams demo to judges. Winners announced at Close.</p>
       </div>
+      <div class="empty-card" data-track="Workshop"></div>
     </div>
 
     <div class="row">
@@ -703,7 +736,8 @@
         <div class="title">Big-Firm Polish, Small-Firm Overheads</div>
         <p class="teaser">How I run my consultancy Cohezion lean and professional by leveraging AI tools.</p>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Judging continues</div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Judging continues</div>
+      <div class="empty-card" data-track="Workshop"></div>
     </div>
 
     <div class="row">
@@ -718,7 +752,8 @@
         <div class="title">The Democratisation of Code</div>
         <p class="teaser">The explosion of software now being built by non-technical creators.</p>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Judging continues</div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Judging continues</div>
+      <div class="empty-card" data-track="Workshop"></div>
     </div>
 
     <div class="row">
@@ -733,7 +768,8 @@
         <div class="title">The Chat Is the New App Store</div>
         <p class="teaser">Why the next generation of apps ships its own interface inside ChatGPT and Claude.</p>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Judging continues</div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Judging continues</div>
+      <div class="empty-card" data-track="Workshop"></div>
     </div>
 
     <div class="row">
@@ -748,7 +784,9 @@
         <div class="title">The Knowledge Your AI Will Never Have</div>
         <p class="teaser">A method for turning an expert's unwritten judgement into rules an agent can follow.</p>
       </div>
-      <div class="cont-card" data-track="Hackathon & Workshops">↳ Judging continues</div>
+      <div class="cont-card mobile-only-note" data-track="Hackathon">↳ Judging continues</div>
+      <div class="empty-card" data-track="Workshop"></div>
+    </div>
     </div>
 
     <div class="row solo">
@@ -762,22 +800,22 @@
   <div class="day-label">Close</div>
   <div class="schedule">
     <div class="row solo">
-      <div class="time">4:15 PM<span class="end">25 min</span></div>
-      <div class="break"><span>🎤 Locknote — <img class="break-photo" src="/images/2026/1212-disrupt-summit/speakers/Sam-Donegan.jpeg" alt="" width="64" height="64"><b style="color:var(--ink)"><a class="sp-link-name" id="agenda-sam-donegan" href="/summit-2026/speakers#sam-donegan">Dr Sam Donegan</a></b>, MLAI, Melbourne</span> <span class="dur">4:15–4:40 PM</span><span class="tag keynote">20 MIN</span><span class="tag duration">+5 MIN Q&amp;A/Changeover</span> <span class="loc">— From AI Curiosity to Community: MLAI and What Comes Next</span></div>
+      <div class="time">4:15 PM<span class="end">30 min</span></div>
+      <div class="break"><span>🎤 Locknote — <img class="break-photo" src="/images/2026/1212-disrupt-summit/speakers/Sam-Donegan.jpeg" alt="" width="64" height="64"><b style="color:var(--ink)"><a class="sp-link-name" id="agenda-sam-donegan" href="/summit-2026/speakers#sam-donegan">Dr Sam Donegan</a></b>, MLAI, Melbourne</span> <span class="dur">4:15–4:45 PM</span><span class="tag keynote">25 MIN</span><span class="tag duration">+5 MIN Q&amp;A/Changeover</span> <span class="loc">— From AI Curiosity to Community: MLAI and What Comes Next</span></div>
     </div>
 
     <div class="row solo">
-      <div class="time">4:40 PM<span class="end">20 min</span></div>
-      <div class="break">🎉 Closing Remarks, Hackathon Awards &amp; Thank You <span class="dur">4:40–5:00 PM</span><span class="tag duration">20 MIN</span> <span class="loc">— hosted by Susannah Soon &amp; Tim de Boer · Perth AI</span></div>
+      <div class="time">4:45 PM<span class="end">20 min</span></div>
+      <div class="break">🎉 Closing Remarks, Hackathon Awards &amp; Thank You <span class="dur">4:45–5:05 PM</span><span class="tag duration">20 MIN</span> <span class="loc">— hosted by Susannah Soon &amp; Tim de Boer · Perth AI</span></div>
     </div>
 
     <div class="row solo">
-      <div class="time">5:00 PM<span class="end">10 min</span></div>
-      <div class="break">📸 Photo Call <span class="dur">5:00–5:10 PM</span><span class="tag duration">10 MIN</span> <span class="loc">— Perth AI committee, volunteers, hackathon winners, mentors, judges &amp; available speakers</span></div>
+      <div class="time">5:05 PM<span class="end">10 min</span></div>
+      <div class="break">📸 Photo Call <span class="dur">5:05–5:15 PM</span><span class="tag duration">10 MIN</span> <span class="loc">— Perth AI committee, volunteers, hackathon winners, mentors, judges &amp; available speakers</span></div>
     </div>
 
     <div class="row solo">
-      <div class="time">5:00 PM<span class="end">onwards</span></div>
+      <div class="time">5:05 PM<span class="end">onwards</span></div>
       <div class="break optional"><span class="opt-tag">Optional</span>🌇 Sundowner <span class="loc">— Location TBC · we have a bar tab, plus pay your own</span></div>
     </div>
 

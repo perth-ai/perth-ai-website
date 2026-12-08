@@ -1,9 +1,19 @@
 ---
 import otherEvents from '../data/otherEvents.json';
 
+interface OtherEvent {
+  title: string;
+  date: string;
+  host: string;
+  location: string;
+  url: string;
+  blurb: string;
+}
+
 // Filter out anything that's already happened, then sort soonest first.
+// Typed explicitly so the list can sit empty without TypeScript inferring never[].
 const today = new Date().toISOString().slice(0, 10);
-const upcoming = otherEvents.events
+const upcoming = (otherEvents.events as OtherEvent[])
   .filter((event) => event.date >= today)
   .sort((a, b) => a.date.localeCompare(b.date));
 

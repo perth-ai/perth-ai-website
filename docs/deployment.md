@@ -11,7 +11,7 @@ The production Worker is `perth-ai-website`, connected to
    maintainer can push a reviewed fork commit to a branch in this repository.
 3. Wait for **Site checks (production)**, **Site checks (preview)** and
    **Workers Builds: perth-ai-website** to pass.
-4. Open the URL in Cloudflare's PR comment. Check the changed pages at phone and
+4. Open the preview URL from the **Preview link** comment on the PR (see below). Check the changed pages at phone and
    desktop widths. State any untested functionality in the PR.
 5. Follow the review rules in CONTRIBUTING.md, then merge. Only `main` deploys
    to production. Confirm the Cloudflare production build succeeded and check
@@ -36,8 +36,26 @@ In **Settings → Builds**, select the relevant tab:
 | SITE_URL | https://perthai.org | Defaults to https://perthai.org |
 
 Preview URLs on `*.perthai-worker.workers.dev` must be enabled under **Domains**.
-Cloudflare posts the stable branch URL and individual deployment URL on the PR.
-Use the stable URL for ongoing review and the deployment URL for an exact build.
+Each preview has a stable branch URL, `<branch>-perth-ai-website.perthai-worker.workers.dev`
+with the branch name lower-cased and `/` turned into `-`, and a deployment URL for each
+build. Use the stable URL for ongoing review and the deployment URL (in the Cloudflare
+build log) for an exact build.
+
+## Preview link comment
+
+Since 7 December 2026 Cloudflare has built every branch preview but stopped posting its
+PR comment and stopped deleting previews when PRs merge. Its push events still arrive;
+its pull request events are not acted on. The **Preview link** workflow
+(`.github/workflows/preview-link.yml`) covers the gap. On each PR from a branch in this
+repository it posts the stable URL worked out by `scripts/preview-url.mjs`, waits for the
+**Workers Builds** check on the latest commit, checks the URL answers, and updates the
+comment to say whether the preview is ready. It uses only the GitHub token, never Cloudflare
+credentials. Branch names too long for one DNS label get a hashed URL Cloudflare does not
+document; for those the comment points at the Cloudflare build instead.
+
+The workflow stands down on any PR where Cloudflare's bot has commented. When Cloudflare's
+comments are reliable again, delete the workflow, the script and its test. Previews of
+merged branches may need deleting by hand in the dashboard until then.
 The committed Wrangler lockfile is new enough for Worker Previews (requires
 4.135.0 or later). Use `npm ci`, not an older global Wrangler installation.
 
@@ -80,7 +98,8 @@ deployment success; inspect the resulting Cloudflare build if freshness matters.
 
 If a preview is missing, check that the branch is in the connected repository,
 preview builds are enabled, the Cloudflare check ran, and the Preview command is
-`npx wrangler preview`. If its PR comment says "No Preview URL", check Domains
+`npx wrangler preview`. If the preview works but no link was posted, check the
+Preview link workflow run on the PR. If Cloudflare's PR comment says "No Preview URL", check Domains
 and the Wrangler version. Open the build log for failures before retrying.
 
 References: [build branches](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/),

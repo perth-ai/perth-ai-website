@@ -1,0 +1,99 @@
+name: Preview link
+
+# Posts the Cloudflare branch preview URL on each pull request and keeps the
+# comment current. Cloudflare's own PR comment is not posted reliably; this
+# works from the branch name and the Workers Builds check alone, with no
+# Cloudflare credentials. It stands down when Cloudflare's bot has commented.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  checks: read
+  pull-requests: write
+
+concurrency:
+  group: preview-link-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  comment:
+    name: Post preview link
+    # Fork branches are not built by Cloudflare, so they have no preview.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { previewUrl } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/preview-url.mjs`);
+            const pr = context.payload.pull_request;
+            const { owner, repo } = context.repo;
+            const marker = '<!-- preview-link -->';
+            const branch = pr.head.ref;
+            const sha = pr.head.sha;
+            const url = previewUrl(branch);
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: pr.number, per_page: 100,
+            });
+            if (comments.some((c) => c.user?.login === 'cloudflare-workers-and-pages[bot]')) {
+              core.info('Cloudflare has commented on this PR; nothing to add.');
+              return;
+            }
+            const ours = comments.find((c) => c.body?.includes(marker));
+            let commentId = ours?.id;
+
+            async function post(status, buildLink) {
+              const lines = [marker, '### Cloudflare preview', ''];
+              lines.push(url
+                ? `**Preview:** ${url}`
+                : `**Preview:** this branch name is too long to work out the URL. Open the Workers Builds check for the link.`);
+              lines.push('', `**Status:** ${status} (commit \`${sha.slice(0, 7)}\`)`);
+              if (buildLink) lines.push('', `[Cloudflare build](${buildLink})`);
+              lines.push('', '<sub>Posted by the Preview link workflow. The link stays the same for every push to this branch.</sub>');
+              const body = lines.join('\n');
+              if (commentId) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: commentId, body });
+              } else {
+                const { data } = await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+                commentId = data.id;
+              }
+            }
+
+            await post('building. Wait for the Workers Builds check before reviewing.');
+
+            // Wait for Cloudflare's check run on this commit, up to 15 minutes.
+            const deadline = Date.now() + 15 * 60 * 1000;
+            let run;
+            while (Date.now() < deadline) {
+              const { data } = await github.rest.checks.listForRef({ owner, repo, ref: sha, per_page: 100 });
+              run = data.check_runs.find((r) => r.name.startsWith('Workers Builds'));
+              if (run?.status === 'completed') break;
+              await new Promise((r) => setTimeout(r, 20000));
+            }
+
+            if (!run || run.status !== 'completed') {
+              await post('no Cloudflare build finished within 15 minutes. Check the Workers Builds check.', run?.details_url);
+              return;
+            }
+            if (run.conclusion !== 'success') {
+              await post(`the Cloudflare build ended with "${run.conclusion}". The preview shows the last good build.`, run.details_url);
+              core.setFailed(`Workers Builds: ${run.conclusion}`);
+              return;
+            }
+            if (!url) {
+              await post('built.', run.details_url);
+              return;
+            }
+            const res = await fetch(url, { method: 'HEAD', redirect: 'follow' }).catch((e) => ({ ok: false, status: e.message }));
+            await post(res.ok
+              ? 'ready. The preview shows this commit.'
+              : `built, but the preview answered ${res.status}. Open the Cloudflare build for the deployment URL.`, run.details_url);

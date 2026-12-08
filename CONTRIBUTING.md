@@ -71,8 +71,9 @@ git checkout -b your-change
 ```
 
 Commit, push a feature branch to `perth-ai/perth-ai-website`, and open a PR. Cloudflare
-builds branches in its connected repository and posts a preview URL on the PR. Push
-again to update that preview. A fork branch is not a branch of the connected repository;
+builds branches in its connected repository, and the **Preview link** workflow posts the
+preview URL on the PR (Cloudflare's own comment is not reliable). Push again to update
+that preview. A fork branch is not a branch of the connected repository;
 do not assume a fork PR gets a Cloudflare preview. Maintainers can review it and push
 the reviewed commit to a branch in the connected repository when a preview is needed.
 

@@ -1,9 +1,10 @@
 name: Preview link
 
 # Posts the Cloudflare branch preview URL on each pull request and keeps the
-# comment current. Cloudflare's own PR comment is not posted reliably; this
-# works from the branch name and the Workers Builds check alone, with no
-# Cloudflare credentials. It stands down when Cloudflare's bot has commented.
+# comment current. Cloudflare's own PR comment is often missing, late, or
+# without the stable URL; this works from the branch name and the Workers
+# Builds check alone, with no Cloudflare credentials. It stands down only when
+# Cloudflare's bot has posted the same stable URL.
 
 on:
   pull_request:
@@ -44,11 +45,15 @@ jobs:
             const comments = await github.paginate(github.rest.issues.listComments, {
               owner, repo, issue_number: pr.number, per_page: 100,
             });
-            if (comments.some((c) => c.user?.login === 'cloudflare-workers-and-pages[bot]')) {
-              core.info('Cloudflare has commented on this PR; nothing to add.');
+            const ours = comments.find((c) => c.body?.includes(marker));
+            const stable = url?.replace(/\/$/, '');
+            const cloudflareHasLink = stable && comments.some((c) =>
+              c.user?.login === 'cloudflare-workers-and-pages[bot]' && c.body?.includes(stable));
+            if (cloudflareHasLink) {
+              if (ours) await github.rest.issues.deleteComment({ owner, repo, comment_id: ours.id });
+              core.info('Cloudflare has posted the stable preview URL; nothing to add.');
               return;
             }
-            const ours = comments.find((c) => c.body?.includes(marker));
             let commentId = ours?.id;
 
             async function post(status, buildLink) {
@@ -85,7 +90,7 @@ jobs:
               return;
             }
             if (run.conclusion !== 'success') {
-              await post(`the Cloudflare build ended with "${run.conclusion}". The preview shows the last good build.`, run.details_url);
+              await post(`the Cloudflare build ended with "${run.conclusion}". The preview may show an earlier build.`, run.details_url);
               core.setFailed(`Workers Builds: ${run.conclusion}`);
               return;
             }

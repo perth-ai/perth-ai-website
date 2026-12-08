@@ -11,7 +11,8 @@ The production Worker is `perth-ai-website`, connected to
    maintainer can push a reviewed fork commit to a branch in this repository.
 3. Wait for **Site checks (production)**, **Site checks (preview)** and
    **Workers Builds: perth-ai-website** to pass.
-4. Open the preview URL from the **Preview link** comment on the PR (see below). Check the changed pages at phone and
+4. Open the preview URL from the **Preview link** comment on the PR (see
+   below). Check the changed pages at phone and
    desktop widths. State any untested functionality in the PR.
 5. Follow the review rules in CONTRIBUTING.md, then merge. Only `main` deploys
    to production. Confirm the Cloudflare production build succeeded and check
@@ -43,9 +44,10 @@ build log) for an exact build.
 
 ## Preview link comment
 
-Since 7 December 2026 Cloudflare has built every branch preview but stopped posting its
-PR comment and stopped deleting previews when PRs merge. Its push events still arrive;
-its pull request events are not acted on. The **Preview link** workflow
+Since 7 December 2026 Cloudflare has built every branch preview, but its PR comment
+is mostly missing, sometimes hours late, and when it comes it may say "Preview URL
+unavailable" and give only the deployment URL. Previews of merged PRs are also no
+longer deleted. The **Preview link** workflow
 (`.github/workflows/preview-link.yml`) covers the gap. On each PR from a branch in this
 repository it posts the stable URL worked out by `scripts/preview-url.mjs`, waits for the
 **Workers Builds** check on the latest commit, checks the URL answers, and updates the
@@ -53,7 +55,8 @@ comment to say whether the preview is ready. It uses only the GitHub token, neve
 credentials. Branch names too long for one DNS label get a hashed URL Cloudflare does not
 document; for those the comment points at the Cloudflare build instead.
 
-The workflow stands down on any PR where Cloudflare's bot has commented. When Cloudflare's
+The workflow stands down, and removes its own comment, only on a PR where Cloudflare's
+bot has posted the same stable URL. When Cloudflare's
 comments are reliable again, delete the workflow, the script and its test. Previews of
 merged branches may need deleting by hand in the dashboard until then.
 The committed Wrangler lockfile is new enough for Worker Previews (requires

@@ -2,7 +2,7 @@ Describe the problem and what changes for visitors.
 
 Validation:
 - [ ] Site checks pass for production and preview builds.
-- [ ] Cloudflare preview link works (see the Cloudflare bot comment).
+- [ ] Cloudflare preview link works (see the Preview link comment).
 - [ ] Changed pages checked at phone and desktop widths.
 - [ ] Preview testing uses test data; live forms were not submitted accidentally.
 

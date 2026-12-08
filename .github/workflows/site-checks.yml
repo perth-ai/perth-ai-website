@@ -40,7 +40,7 @@ jobs:
       - run: npm ci
       - run: npm run check
         if: matrix.mode == 'production'
-      - run: node --test tests/search-metadata.test.mjs
+      - run: node --test tests/search-metadata.test.mjs tests/preview-url.test.mjs
         if: matrix.mode == 'production'
       - run: npm run build
       - run: node scripts/check-built-site.mjs ${{ matrix.mode }}

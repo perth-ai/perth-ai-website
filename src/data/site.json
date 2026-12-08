@@ -38,6 +38,8 @@
     "registrationUrl": "https://luma.com/50dna1ry",
     "ticketPrice": 50,
     "_ticketPrice": "General admission in AUD once early bird ends (5 December 2026). Used for search engines. Update it if the Luma price changes.",
+    "ticketPriceFrom": "2026-12-05T00:00:00+08:00",
+    "_ticketPriceFrom": "When ticketPrice took effect, Perth time. Search engines show it as the offer's validFrom. Change it whenever ticketPrice changes.",
     "extraRegistrations": [
       { "label": "Register for Andy Spamer's workshop", "url": "https://luma.com/d6nrse2y" },
       { "label": "Join the hackathon", "url": "/summit-2026/hackathon/" }

@@ -29,6 +29,7 @@ const embedSrc = configured.startsWith('http')
 
 {
   embedSrc ? (
+    <>
     <div class="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm">
       <iframe
         src={embedSrc}
@@ -42,6 +43,12 @@ const embedSrc = configured.startsWith('http')
         loading="lazy"
       />
     </div>
+    <p class="mt-4 text-sm text-ink-600">
+      Nothing coming up that suits?{' '}
+      <a href="/events/past/" class="font-medium text-sunset-700 hover:underline">Browse past events</a>{' '}
+      to see what we've run before.
+    </p>
+    </>
   ) : (
     <div class="rounded-2xl border border-dashed border-ink-200 bg-white p-10 text-center">
       <h3 class="font-display text-xl font-semibold">Events live on Luma</h3>

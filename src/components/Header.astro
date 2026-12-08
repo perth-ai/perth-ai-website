@@ -23,20 +23,26 @@ const nav: NavItem[] = [
     label: 'Events',
     /* The group reads as current on any page it contains, so the capsule
        still tells you where you are once a child page is open. */
-    match: ['/events', '/summit', '/summit-2026'],
+    match: ['/events/', '/summit/', '/summit-2026/'],
     items: [
-      { label: "AI Disrupt - Dec '26", href: '/summit-2026' },
-      { label: 'Luma calendar', href: '/events' },
-      { label: 'Past events', href: '/events/past' },
+      { label: "AI Disrupt - Dec '26", href: '/summit-2026/' },
+      { label: 'Luma calendar', href: '/events/' },
+      { label: 'Past events', href: '/events/past/' },
     ],
   },
-  { label: 'About', href: '/about' },
-  { label: 'Get involved', href: '/get-involved' },
-  { label: 'Sponsor', href: '/sponsor' },
+  { label: 'About', href: '/about/' },
+  { label: 'Get involved', href: '/get-involved/' },
+  { label: 'Sponsor', href: '/sponsor/' },
 ];
 
-const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+/* Links end in a slash (Cloudflare 307s /about to /about/), so compare without it:
+   '/events/' must still own '/events/past/'. */
+const trim = (p: string) => p.replace(/\/+$/, '');
+const path = trim(Astro.url.pathname);
+const isCurrent = (href: string) => {
+  const base = trim(href);
+  return path === base || path.startsWith(`${base}/`);
+};
 const isGroupCurrent = (paths: string[]) => paths.some(isCurrent);
 
 /* Frosted capsule — a translucent white wash, a hairline highlight edge and a

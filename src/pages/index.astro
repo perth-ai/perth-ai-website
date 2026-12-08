@@ -106,11 +106,11 @@ const organisation = {
         helping each other do it.
       </p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-        <Button href="/events" variant="primary">
+        <Button href="/events/" variant="primary">
           See what's on
           <Icon name="arrow" class="h-4 w-4" />
         </Button>
-        <Button href="/get-involved" variant="onDark">Get involved</Button>
+        <Button href="/get-involved/" variant="onDark">Get involved</Button>
       </div>
     </div>
   </div>
@@ -211,17 +211,17 @@ const organisation = {
           {
             title: 'Suggest an event',
             body: 'Want a dreamers session, a study group, a regular co-build? Tell us.',
-            href: '/get-involved#event-idea',
+            href: '/get-involved/#event-idea',
           },
           {
             title: 'Offer a space',
             body: 'Got a room that fits 40 people on a weeknight? That solves our biggest constraint.',
-            href: '/get-involved#space',
+            href: '/get-involved/#space',
           },
           {
             title: 'Sponsor',
             body: 'Keep events free for everyone.',
-            href: '/sponsor',
+            href: '/sponsor/',
           },
         ].map((card) => (
           <a
@@ -261,7 +261,7 @@ const organisation = {
           The game from our DDD Perth booth. Jump the hallucinations, dodge the GPU fires, and tell fact from
           hallucination at every gate. Then see where you land on the leaderboard.
         </p>
-        <Button href="/quokka-run" variant="primary" class="mt-7">
+        <Button href="/quokka-run/" variant="primary" class="mt-7">
           Play Quokka Run
           <Icon name="arrow" class="h-4 w-4" />
         </Button>
@@ -286,7 +286,7 @@ const organisation = {
             Join our Slack
           </Button>
         ) : (
-          <Button href="/get-involved#slack" variant="primary">
+          <Button href="/get-involved/#slack" variant="primary">
             Ask for a Slack invite
           </Button>
         )

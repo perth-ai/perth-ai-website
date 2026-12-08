@@ -7,7 +7,7 @@
   "links": {
     "luma": "https://luma.com/perthai",
     "lumaEmbedId": "https://luma.com/embed/calendar/cal-5FLOkSaphhpP5EL/events",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/company/perth-ai/",
     "slack": "",
     "github": "",
     "x": ""
@@ -20,7 +20,7 @@
   "summit": {
     "name": "AI Disrupt Summit 2026",
     "blurb": "Perth AI's annual signature event, bringing together people building with AI across Western Australia.",
-    "url": "/summit-2026",
+    "url": "/summit-2026/",
     "when": "Saturday 12 December 2026, all day",
     "startsAt": "2026-12-12T09:00:00+08:00",
     "_startsAt": "Registration opens, Perth time. The homepage countdown counts down to this and hides itself once it has passed.",
@@ -42,49 +42,49 @@
     "_ticketPriceFrom": "When ticketPrice took effect, Perth time. Search engines show it as the offer's validFrom. Change it whenever ticketPrice changes.",
     "extraRegistrations": [
       { "label": "Register for Andy Spamer's workshop", "url": "https://luma.com/d6nrse2y" },
-      { "label": "Join the hackathon", "url": "/summit-2026/hackathon" }
+      { "label": "Join the hackathon", "url": "/summit-2026/hackathon/" }
     ],
     "_tabs": "Quick links at the top of /summit-2026. A tab with no href shows greyed out as coming soon. Add an href to switch it on.",
     "tabs": [
       {
         "label": "Agenda",
-        "href": "/summit-2026/agenda"
+        "href": "/summit-2026/agenda/"
       },
       {
         "label": "Speaker Line-up",
-        "href": "/summit-2026/speakers"
+        "href": "/summit-2026/speakers/"
       },
       {
         "label": "Location & Getting Around",
-        "href": "/summit-2026/attendees#getting-there"
+        "href": "/summit-2026/attendees/#getting-there"
       },
       {
         "label": "Expo",
-        "href": "/summit-2026/expo"
+        "href": "/summit-2026/expo/"
       },
       {
         "label": "Hackathon",
-        "href": "/summit-2026/hackathon"
+        "href": "/summit-2026/hackathon/"
       },
       {
         "label": "Workshop",
-        "href": "/summit-2026/workshops"
+        "href": "/summit-2026/workshops/"
       },
       {
         "label": "Sponsors",
-        "href": "/summit-2026/sponsors"
+        "href": "/summit-2026/sponsors/"
       },
       {
         "label": "What to Bring",
-        "href": "/summit-2026/attendees#bring"
+        "href": "/summit-2026/attendees/#bring"
       },
       {
         "label": "Attendee Information",
-        "href": "/summit-2026/attendees"
+        "href": "/summit-2026/attendees/"
       },
       {
         "label": "Speaker and Exhibitor Information",
-        "href": "/summit-2026/info"
+        "href": "/summit-2026/info/"
       }
     ],
     "_url": "The 2025 recap and gallery are linked from /summit."

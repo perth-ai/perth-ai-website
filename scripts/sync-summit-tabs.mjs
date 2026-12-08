@@ -58,7 +58,7 @@ for (const dir of readdirSync(pagesDir, { withFileTypes: true })) {
   const original = readFileSync(file, 'utf8');
   const eol = original.includes('\r\n') ? '\r\n' : '\n';
   let html = original.replace(/\r\n/g, '\n');
-  const bar = tabBar(`/summit-2026/${dir.name}`);
+  const bar = tabBar(`/summit-2026/${dir.name}/`);
 
   if (html.includes(START) && html.includes(END)) {
     html = html.slice(0, html.indexOf(START)) + bar + html.slice(html.indexOf(END) + END.length);

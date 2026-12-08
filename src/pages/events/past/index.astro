@@ -27,7 +27,7 @@ const years = [...new Set(pastEvents.map((event) => event.dateTime.slice(0, 4)))
               .map((event) => (
                 <li>
                   <a
-                    href={`/events/past/${event.slug}`}
+                    href={`/events/past/${event.slug}/`}
                     class="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-900"
                   >
                     <img

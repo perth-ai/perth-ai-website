@@ -42,7 +42,7 @@ const siteHost = Astro.site?.hostname ?? '';
 const hasOwnDomain = siteHost !== '' && siteHost !== 'localhost' && siteHost !== '127.0.0.1';
 const isCloudflareBuild = process.env.WORKERS_CI === '1';
 const thanksUrl =
-  hasOwnDomain || !isCloudflareBuild ? (Astro.site ? new URL('/thanks', Astro.site).href : undefined) : undefined;
+  hasOwnDomain || !isCloudflareBuild ? (Astro.site ? new URL('/thanks/', Astro.site).href : undefined) : undefined;
 
 const inputClass =
   'mt-1.5 w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-sunset-500 focus:outline-none focus:ring-1 focus:ring-sunset-500';

@@ -4,7 +4,7 @@ description: 'Why we started a community for people building with AI in Western 
 date: 2026-07-27
 author: 'Perth AI'
 tags: ['community']
-draft: false
+draft: true
 ---
 
 This is a placeholder post so you can see how the blog looks. Delete it, or rewrite it into the real
@@ -13,7 +13,7 @@ welcome post.
 ## Adding a post
 
 Every post is a single markdown file in `src/content/blog/`. Copy this file, rename it — the
-filename becomes the URL, so `evals-are-the-hard-part.md` becomes `/blog/evals-are-the-hard-part` —
+filename becomes the URL, so `evals-are-the-hard-part.md` becomes `/blog/evals-are-the-hard-part/` —
 and edit the bit between the `---` lines at the top:
 
 - **title** — shows up as the heading and the browser tab

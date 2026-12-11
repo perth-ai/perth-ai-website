@@ -24,6 +24,12 @@
 /summit-2026/info/*
   X-Robots-Tag: noindex, nofollow
 
+# The venue screen banner for Sat 12 Dec. Same deal as /info: direct link only.
+/summit-2026/screen
+  X-Robots-Tag: noindex, nofollow
+/summit-2026/screen/*
+  X-Robots-Tag: noindex, nofollow
+
 # The kiosk's service worker: always check for a new one, so a fix (or the
 # off switch) reaches booth devices on their next load.
 /ddd-2026/sw.js

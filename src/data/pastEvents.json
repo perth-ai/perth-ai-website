@@ -1,5 +1,79 @@
 [
   {
+    "slug": "2026-12-summit",
+    "title": "AI Disrupt Summit 2026",
+    "date": "12 December 2026",
+    "dateTime": "2026-12-12",
+    "venue": "Tim Winton Lecture Theatre and TL Robertson Library, Curtin University",
+    "location": "Bentley",
+    "communityUrl": "https://www.linkedin.com/company/perth-ai/",
+    "summary": "Our signature event: a full day of talks, lightning talks, a start-up expo, a workshop and the Hack for Hearts hackathon at Curtin University.",
+    "description": "",
+    "image": "/images/2026/1212-disrupt-summit/photos/event-photographer/0v5a7548_347.webp",
+    "imageAlt": "Attendees, speakers and volunteers crowd the stage for a group photo under the closing slide: Thank you, Perth.",
+    "galleryTitle": "Highlights",
+    "hidePhotoCount": true,
+    "gallery": [
+      "/images/2026/1212-disrupt-summit/photos/susannah-cam/dsc_5577.webp",
+      "/images/2026/1212-disrupt-summit/photos/event-photographer/0v5a7505_304.webp",
+      "/images/2026/1212-disrupt-summit/photos/event-photographer/0v5a7299_98.webp",
+      "/images/2026/1212-disrupt-summit/photos/susannah-cam/dsc_5779.webp",
+      "/images/2026/1212-disrupt-summit/photos/event-photographer/0v5a7310_109.webp",
+      "/images/2026/1212-disrupt-summit/photos/event-photographer/0v5a7331_130.webp",
+      "/images/2026/1212-disrupt-summit/photos/susannah-cam/dsc_6127.webp",
+      "/images/2026/1212-disrupt-summit/photos/susannah-cam/dsc_6301.webp"
+    ],
+    "sections": [
+      {
+        "title": "The day",
+        "paragraphs": [
+          [
+            "Two tracks of talks in the Tim Winton Lecture Theatre, two sessions of lightning talks, a start-up expo on Level 4 of the library, Andy Spamer’s agentic coding workshop, and the Hack for Hearts hackathon with the Heart Foundation and The University of Queensland. The day finished at the Balmoral Hotel in Vic Park."
+          ],
+          [
+            "The ",
+            {
+              "text": "agenda",
+              "url": "/summit-2026/agenda/"
+            },
+            ", ",
+            {
+              "text": "speakers",
+              "url": "/summit-2026/speakers/"
+            },
+            " and ",
+            {
+              "text": "expo",
+              "url": "/summit-2026/expo/"
+            },
+            " pages are still up if you want to look back at who was there."
+          ]
+        ]
+      },
+      {
+        "title": "Photos",
+        "paragraphs": [
+          [
+            "A few highlights are below. ",
+            {
+              "text": "See all the photos",
+              "url": "/summit-2026/photos/"
+            },
+            "."
+          ]
+        ]
+      },
+      {
+        "title": "Thank you",
+        "paragraphs": [
+          [
+            "To everyone who came along, spoke, exhibited, hacked, judged, sponsored and volunteered: thank you. See you at the next one."
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "slug": "2026-10-matt-pocock-workshop-2",
     "title": "Matt Pocock Skills Workshop #2",
     "date": "28 October 2026",

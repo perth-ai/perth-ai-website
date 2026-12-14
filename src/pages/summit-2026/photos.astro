@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import PhotoLightbox from '../../components/PhotoLightbox.astro';
+import site from '../../data/site.json';
+import summitPhotos from '../../data/summit2026Photos.json';
+
+/* The curated AI Disrupt Summit 2026 photos, one camera after another.
+   The list comes from src/data/summit2026Photos.json, which
+   scripts/summit-photos.mjs writes when it converts a folder of picked originals.
+
+   Justified rows, not a fixed-ratio grid: each tile grows in proportion to its
+   photo's aspect ratio, so every photo in a row ends up the same height and
+   nothing is cropped (a 3:2 crop cut the heads off the square close-ups).
+   Each thumbnail links to the full-size photo; PhotoLightbox opens it in an
+   overlay when JavaScript is on.
+
+   Alt text says where the photo is from without naming anyone. Nobody in
+   these photos has been identified to us, and guessing at a face on a public
+   page isn't worth it. */
+
+const base = '/images/2026/1212-disrupt-summit/photos';
+// No photo count on the page, by request. The credit line only shows once
+// every camera in summit2026Photos.json has a confirmed credit, so nobody is
+// credited for someone else's photos.
+const credits = summitPhotos.cameras.map((camera) => camera.credit);
+const creditLine = credits.every(Boolean)
+  ? credits.length > 1
+    ? `${credits.slice(0, -1).join(', ')} and ${credits.at(-1)}`
+    : credits[0]
+  : '';
+
+let n = 0;
+const photos = summitPhotos.cameras.flatMap((camera) =>
+  camera.photos.map((photo) => {
+    n += 1;
+    return {
+      ...photo,
+      number: n,
+      full: `${base}/${camera.id}/${photo.file}.webp`,
+      thumb: `${base}/${camera.id}/thumb/${photo.file}.webp`,
+    };
+  }),
+);
+---
+
+<Base
+  title="AI Disrupt Summit 2026 photos"
+  description="Photos from AI Disrupt Summit 2026 at Curtin University, Bentley, on Saturday 12 December 2026."
+  image={photos[0]?.full}
+  imageAlt="A photo from AI Disrupt Summit 2026."
+  imageWidth={String(photos[0]?.width ?? 1600)}
+  imageHeight={String(photos[0]?.height ?? 1067)}
+>
+  <PageHero
+    eyebrow="AI Disrupt Summit 2026"
+    title="Photos from the day"
+    lead="Saturday 12 December 2026 at Curtin University, Bentley. Thanks to everyone who came along, spoke, exhibited, hacked and helped out."
+  />
+
+  <Section>
+    <a href={site.summit.url} class="text-sm font-semibold text-sunset-700 hover:underline">
+      &larr; Back to AI Disrupt Summit 2026
+    </a>
+    <p class="mt-4 text-sm text-ink-600">
+      {creditLine && `Photos by ${creditLine}. `}Select a photo to see it larger.
+    </p>
+    <p class="mt-2 text-sm text-ink-600">
+      In a photo and would rather not be? Email <a
+        href={`mailto:${site.email}?subject=Summit 2026 photo`}
+        class="font-medium text-orchid-700 underline decoration-orchid-700/40 underline-offset-2 hover:decoration-orchid-700"
+        >{site.email}</a
+      > with a link to the photo and we'll take it down.
+    </p>
+
+    <ul class="mt-6 flex flex-wrap gap-2 sm:gap-3">
+      {
+        photos.map((photo, index) => (
+          <li
+            style={`--r:${(photo.width / photo.height).toFixed(3)}`}
+            class="grow-[calc(var(--r)*100)] basis-[calc(var(--r)*100px)] sm:basis-[calc(var(--r)*190px)]"
+          >
+            <a
+              href={photo.full}
+              data-lightbox
+              data-width={photo.width}
+              data-height={photo.height}
+              class="group block overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900"
+            >
+              <img
+                src={photo.thumb}
+                width={photo.thumbWidth}
+                height={photo.thumbHeight}
+                alt={`AI Disrupt Summit 2026, photo ${photo.number}.`}
+                class="h-auto w-full bg-sand-200 transition duration-300 group-hover:brightness-95"
+                loading={index < 8 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </a>
+          </li>
+        ))
+      }
+      {/* Soaks up the spare width on the last row so it isn't stretched. */}
+      <li aria-hidden="true" class="grow-[1000]"></li>
+    </ul>
+  </Section>
+
+  <PhotoLightbox />
+</Base>

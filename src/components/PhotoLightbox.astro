@@ -1,0 +1,117 @@
+---
+/* Opens photos in an overlay instead of sending people to the bare image file.
+
+   Put it once on a page. Every link with data-lightbox becomes part of one
+   set, in page order: the link's href is the full-size photo, data-width and
+   data-height are its size, and the alt text of the <img> inside is reused.
+   Previous and next buttons, arrow keys and swipe move through the set; Esc,
+   the close button or a click outside the photo closes it.
+
+   This is client JavaScript, which the site avoids by default. It's a
+   progressive enhancement: with JS off, or on a middle-click or
+   ctrl/cmd-click, the links still open the full-size photo. */
+
+const button =
+  'flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+---
+
+<dialog
+  id="photo-lightbox"
+  aria-label="Photo viewer"
+  class="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-ink-950/95"
+>
+  <div data-lb-stage class="relative flex h-full w-full flex-col items-center justify-center px-3 py-16 sm:px-20">
+    <figure class="flex max-h-full max-w-full flex-col items-center">
+      <img
+        data-lb-img
+        alt=""
+        class="h-auto max-h-[calc(100dvh-9rem)] w-auto max-w-full rounded-lg object-contain shadow-2xl transition-opacity duration-200"
+      />
+    </figure>
+
+    <button type="button" data-lb-close class:list={[button, 'absolute right-3 top-3 sm:right-5 sm:top-5']}>
+      <span class="sr-only">Close</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <button type="button" data-lb-prev class:list={[button, 'absolute bottom-3 left-3 sm:bottom-auto sm:left-5 sm:top-1/2 sm:-translate-y-1/2']}>
+      <span class="sr-only">Previous photo</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <button type="button" data-lb-next class:list={[button, 'absolute bottom-3 right-3 sm:bottom-auto sm:right-5 sm:top-1/2 sm:-translate-y-1/2']}>
+      <span class="sr-only">Next photo</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('photo-lightbox') as HTMLDialogElement | null;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')];
+
+  if (dialog && links.length > 0 && typeof dialog.showModal === 'function') {
+    const stage = dialog.querySelector<HTMLElement>('[data-lb-stage]')!;
+    const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const single = links.length === 1;
+    let index = 0;
+    let opener: HTMLAnchorElement | null = null;
+
+    if (single) {
+      dialog.querySelector<HTMLElement>('[data-lb-prev]')!.hidden = true;
+      dialog.querySelector<HTMLElement>('[data-lb-next]')!.hidden = true;
+    }
+
+    const show = (n: number) => {
+      index = (n + links.length) % links.length;
+      const link = links[index];
+      img.style.opacity = '0';
+      img.width = Number(link.dataset.width) || 1600;
+      img.height = Number(link.dataset.height) || 1067;
+      img.alt = link.querySelector('img')?.alt ?? '';
+      img.src = link.href;
+      // Warm the cache for the neighbours so next/previous feel instant.
+      for (const step of [1, -1]) new Image().src = links[(index + step + links.length) % links.length].href;
+    };
+
+    img.addEventListener('load', () => (img.style.opacity = '1'));
+
+    links.forEach((link, n) =>
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        show(n);
+        document.documentElement.style.overflow = 'hidden';
+        dialog.showModal();
+      }),
+    );
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      img.removeAttribute('src');
+      opener?.focus();
+    });
+
+    dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-lb-next]')!.addEventListener('click', () => show(index + 1));
+
+    // A click on the dark area around the photo closes it.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === stage) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(index - 1);
+      else if (event.key === 'ArrowRight') show(index + 1);
+    });
+
+    let touchX: number | null = null;
+    stage.addEventListener('touchstart', (event) => (touchX = event.touches[0].clientX), { passive: true });
+    stage.addEventListener('touchend', (event) => {
+      if (touchX === null) return;
+      const dx = event.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50 && !single) show(dx < 0 ? index + 1 : index - 1);
+    });
+  }
+</script>

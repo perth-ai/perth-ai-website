@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import site from '../../data/site.json';
+import summitPhotos from '../../data/summit2026Photos.json';
+
+/* Every photo from AI Disrupt Summit 2026, one camera after another.
+   The list comes from src/data/summit2026Photos.json, which
+   scripts/summit-photos.mjs writes when it converts a folder of originals.
+   Each thumbnail links to the full-size photo, so there's no client JavaScript.
+
+   Alt text says where the photo is from without naming anyone. Nobody in
+   these photos has been identified to us, and guessing at a face on a public
+   page isn't worth it. */
+
+const base = '/images/2026/1212-disrupt-summit/photos';
+const total = summitPhotos.cameras.reduce((sum, camera) => sum + camera.photos.length, 0);
+const credits = summitPhotos.cameras.map((camera) => camera.credit);
+const creditLine = credits.length > 1 ? `${credits.slice(0, -1).join(', ')} and ${credits.at(-1)}` : credits[0];
+
+let n = 0;
+const photos = summitPhotos.cameras.flatMap((camera) =>
+  camera.photos.map((photo) => {
+    n += 1;
+    return {
+      ...photo,
+      number: n,
+      full: `${base}/${camera.id}/${photo.file}.webp`,
+      thumb: `${base}/${camera.id}/thumb/${photo.file}.webp`,
+    };
+  }),
+);
+---
+
+<Base
+  title="AI Disrupt Summit 2026 photos"
+  description={`${total} photos from AI Disrupt Summit 2026 at Curtin University, Bentley, on Saturday 12 December 2026.`}
+  image={photos[0]?.full}
+  imageAlt="A photo from AI Disrupt Summit 2026."
+  imageWidth={String(photos[0]?.width ?? 1600)}
+  imageHeight={String(photos[0]?.height ?? 1067)}
+>
+  <PageHero
+    eyebrow="AI Disrupt Summit 2026"
+    title="Photos from the day"
+    lead="Saturday 12 December 2026 at Curtin University, Bentley. Thanks to everyone who came along, spoke, exhibited, hacked and helped out."
+  />
+
+  <Section>
+    <a href={site.summit.url} class="text-sm font-semibold text-sunset-700 hover:underline">
+      &larr; Back to AI Disrupt Summit 2026
+    </a>
+    <p class="mt-4 text-sm text-ink-600">
+      {total} photos by {creditLine}. Select a photo to open it full size.
+    </p>
+    <p class="mt-2 text-sm text-ink-600">
+      In a photo and would rather not be? Email <a
+        href={`mailto:${site.email}?subject=Summit 2026 photo`}
+        class="font-medium text-orchid-700 underline decoration-orchid-700/40 underline-offset-2 hover:decoration-orchid-700"
+        >{site.email}</a
+      > with a link to the photo and we'll take it down.
+    </p>
+
+    <ul class="mt-6 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
+      {
+        photos.map((photo, index) => (
+          <li>
+            <a
+              href={photo.full}
+              class="group block overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900"
+            >
+              <img
+                src={photo.thumb}
+                width={photo.thumbWidth}
+                height={photo.thumbHeight}
+                alt={`AI Disrupt Summit 2026, photo ${photo.number} of ${total}.`}
+                class="aspect-[3/2] w-full bg-sand-200 object-cover transition duration-300 group-hover:brightness-95"
+                loading={index < 8 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</Base>

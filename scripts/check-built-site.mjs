@@ -25,8 +25,12 @@ const robots = await read('robots.txt');
   assert.ok(cards > 0, 'No speaker cards found on /summit-2026/speakers/');
   assert.ok(performers.length >= cards, `Summit Event data lists ${performers.length} performers for ${cards} speaker cards`);
   for (const person of performers) assert.ok(person.name && !/[<&]/.test(person.name), `Bad performer name: ${person.name}`);
-  // Google flags an Offer without validFrom, and an empty price or currency hides the ticket.
-  for (const key of ['url', 'price', 'priceCurrency', 'availability', 'validFrom']) assert.ok(ld.offers?.[key], `Summit Event offer is missing ${key}`);
+  // The summit is over, so the Event has no ticket offer. If a future summit adds
+  // one back, Google flags an Offer without validFrom, and an empty price or
+  // currency hides the ticket, so check those fields whenever offers exist.
+  if (ld.offers) {
+    for (const key of ['url', 'price', 'priceCurrency', 'availability', 'validFrom']) assert.ok(ld.offers[key], `Summit Event offer is missing ${key}`);
+  }
 }
 
 async function htmlFiles(dir) {

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pagesDir = join(root, 'public', 'summit-2026');
-const { tabs, registrationUrl } = JSON.parse(readFileSync(join(root, 'src', 'data', 'site.json'), 'utf8')).summit;
+const { tabs, cta, notice } = JSON.parse(readFileSync(join(root, 'src', 'data', 'site.json'), 'utf8')).summit;
 
 const START = '<!-- summit-tabs -->';
 const END = '<!-- /summit-tabs -->';
@@ -35,12 +35,13 @@ function tabBar(pagePath) {
     '  <div class="summit-tabs-box">',
     '    <div class="summit-tabs-head">',
     '      <h2 id="summit-tabs-title">Event information</h2>',
-    `      <a class="ticket-cta" href="${esc(registrationUrl)}" rel="noopener">Get your summit ticket <span aria-hidden="true">→</span></a>`,
+    `      <a class="ticket-cta" href="${esc(cta.href)}">${esc(cta.label)} <span aria-hidden="true">→</span></a>`,
     '    </div>',
     '    <ul>',
     ...items,
     '    </ul>',
     tabs.some((t) => !t.href) ? '    <p>Greyed-out sections are coming soon.</p>' : null,
+    notice ? `    <p class="summit-notice">${esc(notice)}</p>` : null,
     '  </div>',
     '</nav>',
     END,

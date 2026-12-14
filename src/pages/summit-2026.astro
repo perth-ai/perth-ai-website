@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import MailingList from '../components/MailingList.astro';
+import PhotoLightbox from '../components/PhotoLightbox.astro';
 import EoiForm from '../components/EoiForm.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
@@ -186,7 +187,7 @@ const summitEvent = {
           alt={lead.alt}
           width={lead.width}
           height={lead.height}
-          class="aspect-[3/2] w-full rounded-3xl object-cover transition duration-300 group-hover:brightness-95"
+          class="h-auto w-full rounded-3xl transition duration-300 group-hover:brightness-95"
           fetchpriority="high"
         />
       </a>
@@ -201,6 +202,9 @@ const summitEvent = {
           <li>
             <a
               href={photo.full}
+              data-lightbox
+              data-width={photo.width}
+              data-height={photo.height}
               class="group block overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900"
             >
               <img
@@ -439,4 +443,6 @@ const summitEvent = {
   <Section class="pt-0">
     <MailingList />
   </Section>
+
+  <PhotoLightbox />
 </Base>

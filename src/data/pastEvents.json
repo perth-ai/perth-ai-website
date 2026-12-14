@@ -12,6 +12,7 @@
     "image": "/images/2026/1212-disrupt-summit/photos/event-photographer/0v5a7548_347.webp",
     "imageAlt": "Attendees, speakers and volunteers crowd the stage for a group photo under the closing slide: Thank you, Perth.",
     "galleryTitle": "Highlights",
+    "hidePhotoCount": true,
     "gallery": [
       "/images/2026/1212-disrupt-summit/photos/susannah-cam/dsc_5577.webp",
       "/images/2026/1212-disrupt-summit/photos/event-photographer/0v5a7505_304.webp",
@@ -55,7 +56,7 @@
           [
             "A few highlights are below. ",
             {
-              "text": "See all 89 photos",
+              "text": "See all the photos",
               "url": "/summit-2026/photos/"
             },
             "."

@@ -16,7 +16,6 @@ import speakersPage from '../../public/summit-2026/speakers/index.html?raw';
 // The highlights and their alt text live in src/data/summit2026Photos.json.
 const photosUrl = '/summit-2026/photos/';
 const photoBase = '/images/2026/1212-disrupt-summit/photos';
-const photoTotal = summitPhotos.cameras.reduce((sum, camera) => sum + camera.photos.length, 0);
 const highlights = summitPhotos.highlights.map((h) => {
   const photo = summitPhotos.cameras
     .find((camera) => camera.id === h.camera)
@@ -117,7 +116,7 @@ const summitEvent = {
         href={photosUrl}
         class="group inline-flex items-center justify-center gap-3 rounded-2xl bg-sunset-500 px-8 py-4 font-display text-lg font-semibold text-ink-950 shadow-md ring-4 ring-sunset-100 transition hover:bg-sunset-600 hover:shadow-lg sm:text-xl"
       >
-        See all {photoTotal} photos
+        See all the photos
         <Icon name="arrow" class="h-5 w-5 transition-transform group-hover:translate-x-1" />
       </a>
       <p class="mt-3 text-sm text-ink-600">{site.summit.when}.</p>
@@ -223,7 +222,7 @@ const summitEvent = {
     </ul>
     <p class="mt-5">
       <Button href={photosUrl} variant="ghost">
-        See all {photoTotal} photos
+        See all the photos
         <Icon name="arrow" class="h-4 w-4" />
       </Button>
     </p>

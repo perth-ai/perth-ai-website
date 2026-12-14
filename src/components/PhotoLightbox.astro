@@ -27,7 +27,6 @@ const button =
         alt=""
         class="h-auto max-h-[calc(100dvh-9rem)] w-auto max-w-full rounded-lg object-contain shadow-2xl transition-opacity duration-200"
       />
-      <figcaption data-lb-caption class="mt-3 text-sm tabular-nums text-ink-200"></figcaption>
     </figure>
 
     <button type="button" data-lb-close class:list={[button, 'absolute right-3 top-3 sm:right-5 sm:top-5']}>
@@ -52,7 +51,6 @@ const button =
   if (dialog && links.length > 0 && typeof dialog.showModal === 'function') {
     const stage = dialog.querySelector<HTMLElement>('[data-lb-stage]')!;
     const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
-    const caption = dialog.querySelector<HTMLElement>('[data-lb-caption]')!;
     const single = links.length === 1;
     let index = 0;
     let opener: HTMLAnchorElement | null = null;
@@ -70,7 +68,6 @@ const button =
       img.height = Number(link.dataset.height) || 1067;
       img.alt = link.querySelector('img')?.alt ?? '';
       img.src = link.href;
-      caption.textContent = single ? '' : `${index + 1} of ${links.length}`;
       // Warm the cache for the neighbours so next/previous feel instant.
       for (const step of [1, -1]) new Image().src = links[(index + step + links.length) % links.length].href;
     };

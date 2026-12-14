@@ -7,6 +7,9 @@
 //   node scripts/summit-photos.mjs <folder-of-originals> <camera-id> "<photo credit>"
 //   node scripts/summit-photos.mjs "C:/photos/01 - susannah-cam" susannah-cam "Susannah"
 //
+// Pass "" as the credit if the photographer isn't confirmed yet. While any
+// camera has an empty credit, the gallery shows no credit line at all.
+//
 // For each JPEG in the folder it writes two WebP files under
 // public/images/2026/1212-disrupt-summit/photos/<camera-id>/:
 //   <name>.webp        1600px on the long edge, what the gallery links to
@@ -23,7 +26,7 @@ import { join, dirname, parse } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const [source, cameraId, credit] = process.argv.slice(2);
-if (!source || !cameraId || !credit) {
+if (!source || !cameraId || credit === undefined) {
   console.error('Usage: node scripts/summit-photos.mjs <folder-of-originals> <camera-id> "<photo credit>"');
   process.exit(1);
 }

@@ -1,5 +1,5 @@
 {
-  "_about": "Photos from AI Disrupt Summit 2026: a curated best-of, not every frame. scripts/summit-photos.mjs writes cameras. Edit highlights by hand: they are the photos on /summit-2026 and /events/past/2026-12-summit, in order, and the first is the lead photo. Alt text describes the scene and names nobody.",
+  "_about": "Photos from AI Disrupt Summit 2026: a curated best-of, not every frame. scripts/summit-photos.mjs writes cameras. Edit highlights by hand: they are the photos on /summit-2026 and /events/past/2026-12-summit, in order, and the first is the lead photo. Alt text describes the scene and names nobody. A camera credit that is an empty string means the photographer is not confirmed; the gallery hides its credit line until every camera has one.",
   "highlights": [
     {
       "camera": "event-photographer",
@@ -50,7 +50,7 @@
   "cameras": [
     {
       "id": "event-photographer",
-      "credit": "the summit photographer (name to be confirmed)",
+      "credit": "",
       "photos": [
         {
           "file": "0v5a7214_13",

@@ -21,9 +21,15 @@ import summitPhotos from '../../data/summit2026Photos.json';
    page isn't worth it. */
 
 const base = '/images/2026/1212-disrupt-summit/photos';
-const total = summitPhotos.cameras.reduce((sum, camera) => sum + camera.photos.length, 0);
+// No photo count on the page, by request. The credit line only shows once
+// every camera in summit2026Photos.json has a confirmed credit, so nobody is
+// credited for someone else's photos.
 const credits = summitPhotos.cameras.map((camera) => camera.credit);
-const creditLine = credits.length > 1 ? `${credits.slice(0, -1).join(', ')} and ${credits.at(-1)}` : credits[0];
+const creditLine = credits.every(Boolean)
+  ? credits.length > 1
+    ? `${credits.slice(0, -1).join(', ')} and ${credits.at(-1)}`
+    : credits[0]
+  : '';
 
 let n = 0;
 const photos = summitPhotos.cameras.flatMap((camera) =>
@@ -41,7 +47,7 @@ const photos = summitPhotos.cameras.flatMap((camera) =>
 
 <Base
   title="AI Disrupt Summit 2026 photos"
-  description={`${total} photos from AI Disrupt Summit 2026 at Curtin University, Bentley, on Saturday 12 December 2026.`}
+  description="Photos from AI Disrupt Summit 2026 at Curtin University, Bentley, on Saturday 12 December 2026."
   image={photos[0]?.full}
   imageAlt="A photo from AI Disrupt Summit 2026."
   imageWidth={String(photos[0]?.width ?? 1600)}
@@ -58,7 +64,7 @@ const photos = summitPhotos.cameras.flatMap((camera) =>
       &larr; Back to AI Disrupt Summit 2026
     </a>
     <p class="mt-4 text-sm text-ink-600">
-      {total} photos by {creditLine}. Select a photo to see it larger.
+      {creditLine && `Photos by ${creditLine}. `}Select a photo to see it larger.
     </p>
     <p class="mt-2 text-sm text-ink-600">
       In a photo and would rather not be? Email <a
@@ -86,7 +92,7 @@ const photos = summitPhotos.cameras.flatMap((camera) =>
                 src={photo.thumb}
                 width={photo.thumbWidth}
                 height={photo.thumbHeight}
-                alt={`AI Disrupt Summit 2026, photo ${photo.number} of ${total}.`}
+                alt={`AI Disrupt Summit 2026, photo ${photo.number}.`}
                 class="h-auto w-full bg-sand-200 transition duration-300 group-hover:brightness-95"
                 loading={index < 8 ? 'eager' : 'lazy'}
                 decoding="async"

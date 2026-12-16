@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import SummitPostCard from '../../components/SummitPostCard.astro';
+import PhotoLightbox from '../../components/PhotoLightbox.astro';
+import site from '../../data/site.json';
+import posts from '../../data/summit2026Posts.json';
+---
+
+<Base title={`${posts.title} from ${site.summit.name}`} description={posts.intro}>
+  <PageHero eyebrow={site.summit.name} title={posts.title} lead={posts.intro}>
+    <nav aria-label="Groups of posts" class="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+      {posts.groups.map(group => (
+        <a href={`#${group.id}`} class="flex items-center justify-center rounded-2xl border border-ink-400 bg-white px-2 py-3 text-center text-sm font-semibold text-ink-800 hover:bg-ink-900 hover:text-white sm:rounded-full sm:px-4">
+          {group.label}
+        </a>
+      ))}
+    </nav>
+  </PageHero>
+
+  {posts.groups.map((group, index) => (
+    <Section id={group.id} class="scroll-mt-6 py-8! sm:py-12! lg:scroll-mt-16" tone={index % 2 ? 'muted' : 'light'}>
+      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="text-3xl font-bold">{group.title}</h2>
+        {group.more && <a class="text-sm font-semibold text-orchid-700 hover:underline" href={group.more.href}>{group.more.label} ↗</a>}
+      </div>
+      <ul class:list={[
+        'gap-6 md:columns-2 [&>li]:mb-6',
+        group.posts.length === 3 && 'lg:grid lg:grid-cols-3 lg:[&>li]:mb-0',
+      ]}>
+        {group.posts.map(post => <SummitPostCard post={post} />)}
+      </ul>
+    </Section>
+  ))}
+
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-5 py-10 text-sm sm:px-8">
+    <a href={site.summit.url} class="font-semibold text-orchid-700 hover:underline">← Back to {site.summit.name}</a>
+    <p class="text-ink-600">For corrections or removals, email <a href={`mailto:${site.email}?subject=Summit%202026%20post`} class="text-orchid-700 underline">{site.email}</a>.</p>
+  </div>
+  <PhotoLightbox />
+</Base>

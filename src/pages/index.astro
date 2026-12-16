@@ -118,7 +118,7 @@ const organisation = {
       pb-0 so it sits close to "Who it's for" rather than leaving a double gap. */}
   <Section class="pb-0">
     <div
-      class="grid items-center gap-10 rounded-3xl bg-ink-900 px-6 py-12 sm:px-12 lg:grid-cols-[1.5fr_1fr]"
+      class="grid items-center gap-10 rounded-3xl bg-ink-900 px-6 py-12 sm:px-12 lg:grid-cols-[1.9fr_1fr]"
     >
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.14em] text-azure-300">
@@ -132,16 +132,20 @@ const organisation = {
           — for the people building it and the organisations trying to adopt it.
         </p>
       </div>
-      {/* The summit has happened: the card points to the photos. For next
+      {/* The summit has happened: the card points to the photos and posts. For next
           year's summit, put SummitCountdown back above the date. */}
-      <div class="lg:justify-self-end">
-        <p class="text-sm text-ink-300">Held {site.summit.when.replace(/, all day$/, '')}. Thanks for coming.</p>
-        <div class="mt-3 flex flex-wrap gap-3">
-          <Button href={site.summit.cta.href} variant="onDark">
+      <div>
+        <p class="text-sm text-ink-300">Held {site.summit.when.replace(/, all day$/, '')}.</p>
+        <div class="mt-3 grid gap-3">
+          <Button href={site.summit.cta.href}>
             {site.summit.cta.label}
             <Icon name="arrow" class="h-4 w-4" />
           </Button>
-          <Button href={site.summit.url} variant="onDark">About the summit</Button>
+          <Button href={site.summit.postsCta.href} variant="onDark">
+            {site.summit.postsCta.label}
+            <Icon name="arrow" class="h-4 w-4" />
+          </Button>
+          <Button href={site.summit.url} variant="ghostOnDark">About the summit</Button>
         </div>
       </div>
     </div>

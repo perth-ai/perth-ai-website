@@ -1,7 +1,7 @@
 ---
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'onDark';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'onDark' | 'ghostOnDark';
   class?: string;
 }
 
@@ -12,6 +12,7 @@ const variants = {
   secondary: 'bg-ink-900 text-white hover:bg-ink-800',
   ghost: 'border border-ink-400 text-ink-800 hover:border-ink-600 hover:bg-ink-50',
   onDark: 'bg-white text-ink-900 hover:bg-ink-100',
+  ghostOnDark: 'border border-ink-400 text-white hover:border-white hover:bg-white/10',
 };
 
 const external = href.startsWith('http') || href.startsWith('mailto:');

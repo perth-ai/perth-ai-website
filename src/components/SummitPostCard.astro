@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  post: {
+    id: string;
+    author: string;
+    topic: string;
+    quote: string;
+    url?: string;
+    credit?: string;
+    photos: string[];
+  };
+  compact?: boolean;
+}
+
+const { post, compact = false } = Astro.props;
+
+// Photos are optional. Use initials when a profile image isn't available.
+const files = import.meta.glob<ImageMetadata>('../assets/summit-posts/*.webp', {
+  eager: true, import: 'default',
+});
+const image = (key: string | number) => files[`../assets/summit-posts/${post.id}-${key}.webp`];
+const avatar = image('avatar');
+const names = post.author.split(' ');
+const initials = names[0][0] + names.at(-1)![0];
+const photos = compact ? [] : post.photos.flatMap((alt, index) => {
+  const file = image(index);
+  return file ? [{ alt, file }] : [];
+});
+---
+
+<li class="flex break-inside-avoid flex-col overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-sm">
+  <div class="flex items-center gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
+    {avatar ? (
+      <img src={avatar.src} alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 rounded-full object-cover" />
+    ) : (
+      <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center rounded-full bg-orchid-100 font-display font-bold text-orchid-700">{initials}</span>
+    )}
+    <div>
+      <h3 class="text-lg font-bold leading-tight">{post.author}</h3>
+      <p class="mt-0.5 text-sm leading-snug text-ink-600">{post.topic}</p>
+    </div>
+  </div>
+  <blockquote cite={post.url} class="flex-1 px-5 py-5 font-display text-xl leading-snug font-medium text-pretty text-ink-900 sm:px-6">
+    “{post.quote}”
+  </blockquote>
+  {photos.length > 0 && (
+    <figure>
+      <div class:list={[
+        'grid gap-0.5 overflow-hidden bg-sand-100',
+        photos.length === 3 && 'aspect-[3/2] grid-cols-[2fr_1fr] grid-rows-2',
+        photos.length === 2 && 'aspect-[3/2] grid-cols-2 grid-rows-1',
+      ]}>
+        {photos.map(({ file, alt }, index) => (
+          <a
+            href={file.src}
+            data-lightbox
+            data-width={file.width}
+            data-height={file.height}
+            class:list={[
+              'block min-h-0 cursor-zoom-in overflow-hidden focus-visible:-outline-offset-2',
+              photos.length === 3 && index === 0 && 'row-span-2',
+            ]}
+          >
+            <img
+              src={file.src}
+              width={file.width}
+              height={file.height}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              class:list={['w-full', photos.length === 1 ? 'h-auto max-h-[32rem] object-contain' : 'h-full object-cover']}
+            />
+          </a>
+        ))}
+      </div>
+      {post.credit && <figcaption class="px-5 py-2 text-xs text-ink-600 sm:px-6">{post.credit}</figcaption>}
+    </figure>
+  )}
+  <div class="border-t border-ink-100 px-5 sm:px-6">
+    {post.url ? (
+      <a href={post.url} class="inline-flex min-h-13 items-center gap-2 text-sm font-semibold text-orchid-700 hover:underline">
+        Read on LinkedIn<span class="sr-only"> — {post.author}, {post.topic}</span>
+        <Icon name="arrow" class="size-4 -rotate-45" />
+      </a>
+    ) : (
+      <p class="py-4 text-sm text-ink-600">Original LinkedIn post unavailable</p>
+    )}
+  </div>
+</li>

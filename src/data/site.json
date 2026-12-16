@@ -37,6 +37,7 @@
     "_venue": "The summit venue, used for search engines.",
     "_cta": "The button in the tab bar on every /summit-2026 page. Before the summit it was the Luma ticket link (https://luma.com/50dna1ry).",
     "cta": { "label": "See the photos", "href": "/summit-2026/photos/" },
+    "postsCta": { "label": "See what people said", "href": "/summit-2026/posts/" },
     "_notice": "Shown under the tab bar on every /summit-2026 page. Leave empty for no notice.",
     "notice": "The summit ran on Saturday 12 December 2026. Thanks for coming. These pages stay up for reference, so some details are written for the day itself.",
     "_tabs": "Quick links at the top of /summit-2026. A tab with no href shows greyed out as coming soon. Add an href to switch it on.",
@@ -44,6 +45,10 @@
       {
         "label": "Photos",
         "href": "/summit-2026/photos/"
+      },
+      {
+        "label": "Posts",
+        "href": "/summit-2026/posts/"
       },
       {
         "label": "Agenda",

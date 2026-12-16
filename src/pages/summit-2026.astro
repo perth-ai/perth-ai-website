@@ -4,12 +4,14 @@ import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import MailingList from '../components/MailingList.astro';
 import PhotoLightbox from '../components/PhotoLightbox.astro';
+import SummitPostCard from '../components/SummitPostCard.astro';
 import EoiForm from '../components/EoiForm.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import forms from '../data/forms.json';
 import site from '../data/site.json';
 import summitPhotos from '../data/summit2026Photos.json';
+import summitPosts from '../data/summit2026Posts.json';
 import speakersPage from '../../public/summit-2026/speakers/index.html?raw';
 
 // The summit has happened, so the page leads with photos instead of tickets.
@@ -31,6 +33,9 @@ const highlights = summitPhotos.highlights.map((h) => {
   };
 });
 const [lead, ...gridHighlights] = highlights;
+const postsUrl = site.summit.postsCta.href;
+const posts = summitPosts.groups.flatMap(group => group.posts);
+const featuredPosts = summitPosts.highlights.flatMap(id => posts.filter(post => post.id === id));
 
 // Event structured data, so the summit can show up in Google's event results.
 // Dates and venue come from site.summit in site.json.
@@ -111,7 +116,7 @@ const summitEvent = {
   >
     {/* The main call to action. Big, orange, first thing after the lead.
         Orange takes a dark label: white on sunset-500 fails contrast. */}
-    <div class="mt-8">
+    <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
       <a
         href={photosUrl}
         class="group inline-flex items-center justify-center gap-3 rounded-2xl bg-sunset-500 px-8 py-4 font-display text-lg font-semibold text-ink-950 shadow-md ring-4 ring-sunset-100 transition hover:bg-sunset-600 hover:shadow-lg sm:text-xl"
@@ -119,8 +124,15 @@ const summitEvent = {
         See all the photos
         <Icon name="arrow" class="h-5 w-5 transition-transform group-hover:translate-x-1" />
       </a>
-      <p class="mt-3 text-sm text-ink-600">{site.summit.when}.</p>
+      <a
+        href={postsUrl}
+        class="inline-flex items-center justify-center gap-3 rounded-2xl border-2 border-ink-400 bg-white px-8 py-4 font-display text-lg font-semibold text-ink-900 hover:border-ink-900 sm:text-xl"
+      >
+        {site.summit.postsCta.label}
+        <Icon name="arrow" class="h-5 w-5" />
+      </a>
     </div>
+    <p class="mt-3 text-sm text-ink-600">{site.summit.when}.</p>
 
     {/* A small card with the brand gradient as its border. The gradient
         does the attention work; the card itself stays quiet. Below the
@@ -311,6 +323,18 @@ const summitEvent = {
         </div>
       </div>
     </div>
+  </Section>
+
+  <Section id="posts" class="scroll-mt-10 pt-0! lg:scroll-mt-28" eyebrow="In their own words" title={summitPosts.title}>
+    <ul class="grid gap-5 md:grid-cols-2">
+      {featuredPosts.map(post => <SummitPostCard post={post} compact />)}
+    </ul>
+    <p class="mt-6">
+      <Button href={postsUrl} variant="ghost">
+        See all {posts.length} posts
+        <Icon name="arrow" class="size-4" />
+      </Button>
+    </p>
   </Section>
 
   <Section tone="muted" eyebrow="The day" title="What was on">

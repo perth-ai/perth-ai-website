@@ -36,3 +36,6 @@ __MACOSX/
 
 # Playwright output (tests/rotation)
 test-results/
+
+# Local Summit post photos pending permission from the authors
+/src/assets/summit-posts/

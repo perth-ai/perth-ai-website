@@ -1,0 +1,269 @@
+{
+  "_about": "Local review of excerpts from PR #78. Confirm permission before publishing. Each post has a LinkedIn activity ID, a verbatim excerpt and optional photos in order. An omitted URL means the source is currently unavailable. Image files under src/assets/summit-posts/ use <id>-avatar.webp and <id>-0.webp, <id>-1.webp, etc. Remove the entry to take down a post.",
+  "highlights": [
+    "7537725582298529792",
+    "7537753629756145664",
+    "7537526820733288448",
+    "7537873967999746048"
+  ],
+  "groups": [
+    {
+      "id": "crowd",
+      "label": "From the crowd",
+      "title": "From the crowd",
+      "posts": [
+        {
+          "id": "7537725582298529792",
+          "author": "Richard Giles",
+          "topic": "Perth’s tech community",
+          "quote": "What stood out most was the community feel. Ambitious, but generous. Plenty of expertise, alongside a willingness to listen and help.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537725582298529792/",
+          "photos": [
+            "A speaker in a red hoodie beside the Perth AI banner."
+          ]
+        },
+        {
+          "id": "7537672197977296896",
+          "author": "Dmitry Nefedov",
+          "topic": "Ideas to try",
+          "quote": "It was genuinely fun and inspiring. I've got a few ideas that I can't wait to try.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537672197977296896/",
+          "photos": [
+            "The summit opening slide above the lecture theatre.",
+            "A speaker presenting the No Slop Cop slide.",
+            "A presenter pointing to a chart."
+          ]
+        },
+        {
+          "id": "7537455541808283648",
+          "author": "Daniel Tan",
+          "topic": "The human side of AI",
+          "quote": "As transformative as AI is, we can't ignore the human side of this transition.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537455541808283648/",
+          "photos": [
+            "A selfie in the busy expo hall.",
+            "A view of the theatre from the back row.",
+            "A slide on helping people through change."
+          ]
+        },
+        {
+          "id": "7538095865073156096",
+          "author": "Justin Owen",
+          "topic": "Agentic coding workshop",
+          "quote": "Highlight of the day was the 'Speedrun' with Andy S. and Will Webster - it was a good opportunity to test myself and build my coding confidence and I enjoyed the challenge.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538095865073156096/",
+          "photos": []
+        },
+        {
+          "id": "7537808628938948608",
+          "author": "Mingma Tenzing Sherpa",
+          "topic": "Volunteering",
+          "quote": "Always great to be involved in events that bring the tech community together. Learnt a lot, made some great connections, and genuinely enjoyed the day!",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537808628938948608/",
+          "photos": [
+            "Attendees filling the lecture theatre.",
+            "Organisers on stage.",
+            "A volunteer pass."
+          ]
+        },
+        {
+          "id": "7538075661761007616",
+          "author": "Nadia Sivak",
+          "topic": "AI in practice",
+          "quote": "It was super interesting to see how researchers, engineers, and public-sector teams across different fields are actually building reliable, real-world AI systems, giving me plenty of practical ideas to take back to my own work.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538075661761007616/",
+          "photos": [
+            "An attendee badge held up in the lecture theatre."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speakers",
+      "label": "Sessions",
+      "title": "Speakers and workshops",
+      "posts": [
+        {
+          "id": "7537818020933611520",
+          "author": "Bright Qi",
+          "topic": "The Knowledge Your AI Will Never Have",
+          "quote": "Today at AI Disrupt Summit at Curtin I gave The Knowledge Your AI Will Never Have: the judgement calls your best people make every day never make it into the SOP, so your AI never gets them either.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537818020933611520/",
+          "photos": [
+            "A speaker presenting The Knowledge Your AI Will Never Have.",
+            "The audience looking towards the stage.",
+            "Two people posing for a selfie after the talks."
+          ]
+        },
+        {
+          "id": "7537489810974875648",
+          "author": "Will Webster",
+          "topic": "Agentic coding workshop",
+          "quote": "So cool supporting my buddy and collaborator Andy S. in his hands on 8 level of agentic coding workshop at Perth AI.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537489810974875648/",
+          "photos": [
+            "Workshop participants with laptops around tables.",
+            "A facilitator pointing at code on the projector.",
+            "A colourful Perth AI sticker."
+          ]
+        },
+        {
+          "id": "7537348019071918081",
+          "author": "Michelle Sandford",
+          "topic": "Full Stack Sorcery",
+          "quote": "The magic isn't the AI, the hardware or the software alone. It's how they're brought together to create something new.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537348019071918081/",
+          "photos": [
+            "A speaker beside the Full Stack Sorcery slide.",
+            "A closer view of the speaker and title slide.",
+            "A diagram on the projector."
+          ]
+        },
+        {
+          "id": "7537825426619023360",
+          "author": "Dr. Stephanie Stoll",
+          "topic": "Brain Enshittification",
+          "quote": "Here are some pictures from the day plus bonus picture of my dog, because remember to have a life beyond work and AI ❤️",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537825426619023360/",
+          "photos": [
+            "A dachshund sitting beside a rope toy.",
+            "A speaker in blue beside the Perth AI banner.",
+            "The speaker presenting to the room."
+          ]
+        },
+        {
+          "id": "7537753629756145664",
+          "author": "Jisoo Choi",
+          "topic": "Agentic coding workshop",
+          "quote": "Biggest lesson? Don't just take the agent's word for it. Mine told me all the tests passed, and when I ran them myself, one didn't.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537753629756145664/",
+          "photos": [
+            "The summit artwork on the lecture theatre screen.",
+            "An attendee pass.",
+            "A workshop demonstration."
+          ]
+        },
+        {
+          "id": "7538176808769200128",
+          "author": "Angla Li",
+          "topic": "AI and employee wellbeing",
+          "quote": "As AI gets better at what it does, how are we, as humans, doing in the midst of this transformation?",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538176808769200128/",
+          "photos": [
+            "A speaker with a microphone at the front of the room.",
+            "The speaker presenting beside a slide of illustrations.",
+            "A portrait beside the Perth AI banner."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hackathon",
+      "label": "Hackathon & expo",
+      "title": "Hackathon and expo",
+      "posts": [
+        {
+          "id": "7537756650649133057",
+          "author": "Deon Wilde",
+          "topic": "Hack for Hearts",
+          "quote": "AI helped us move quickly, but it was the way we listened, organised the work and checked it again that made me proud to be on this team.",
+          "photos": []
+        },
+        {
+          "id": "7538091802931732480",
+          "author": "Mark Mennell",
+          "topic": "Expo · fmsg.ai",
+          "quote": "Perth's isolation drives creativity while still having access to the online world.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538091802931732480/",
+          "credit": "Photo by Jim Owens",
+          "photos": [
+            "An exhibitor showing the fmsg.ai display."
+          ]
+        },
+        {
+          "id": "7537526820733288448",
+          "author": "Lili Zheng",
+          "topic": "Hack for Hearts",
+          "quote": "At the Hack for Hearts hackathon today, the most important thing during the build was the part nobody sees in the demo.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537526820733288448/",
+          "photos": [
+            "Hack for Hearts challenge poster for the Heart Foundation."
+          ]
+        },
+        {
+          "id": "7537848827379302400",
+          "author": "Muthukumar Murugesan",
+          "topic": "Expo · Keluvia.ai",
+          "quote": "Thank you also for the great questions. A lot of what I heard may well end up shaping the future direction of Keluvia.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537848827379302400/",
+          "photos": [
+            "Visitors at the expo stand.",
+            "A demonstration at the Keluvia.ai stand.",
+            "Two exhibitors behind a laptop."
+          ]
+        },
+        {
+          "id": "7538143734291615744",
+          "author": "Pavel Kuksa",
+          "topic": "Expo · K3-Team",
+          "quote": "My favourite part of Saturday at Perth AI’s Disrupt Summit? Watching people walk up to the K3-Team stand, pull out their phones and give Olivia Voice AI a go right in front of us.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538143734291615744/",
+          "photos": [
+            "A selfie with the Perth AI banner.",
+            "The voice AI receptionist stand.",
+            "Three people at the stand."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jim-owens",
+      "label": "Jim’s write-ups",
+      "title": "Jim Owens’ write-ups",
+      "more": {
+        "label": "See the rest on Jim's LinkedIn",
+        "href": "https://www.linkedin.com/in/jimowens1/"
+      },
+      "posts": [
+        {
+          "id": "7537758628305461248",
+          "author": "Jim Owens",
+          "topic": "Rafael Avigad’s keynote",
+          "quote": "What matters is not necessarily the quality of the output but the human thought, effort and intention behind it.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537758628305461248/",
+          "photos": [
+            "A portrait of the keynote speaker.",
+            "The keynote speaker with a microphone.",
+            "The audience watching the keynote."
+          ]
+        },
+        {
+          "id": "7537873967999746048",
+          "author": "Jim Owens",
+          "topic": "Peter Vesterbacka’s closing talk",
+          "quote": "There is no reason why the next global success story cannot originate in Perth.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537873967999746048/",
+          "photos": [
+            "A portrait of the closing speaker in a red hoodie.",
+            "The closing speaker in front of the stage.",
+            "The speaker facing the audience."
+          ]
+        },
+        {
+          "id": "7537796802725564416",
+          "author": "Jim Owens",
+          "topic": "Hack for Hearts",
+          "quote": "The Hackathon was a key drawcard of the AI Disrupt Summit 2026.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537796802725564416/",
+          "photos": [
+            "A summit organiser in a Perth AI shirt.",
+            "A second organiser in a black shirt.",
+            "Two participants smiling for a photo."
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "What people took away",
+  "intro": "A few words from the people who came to Curtin, shared their work and helped run the day. Excerpts from LinkedIn."
+}

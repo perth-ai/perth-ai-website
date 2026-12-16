@@ -116,16 +116,26 @@ const summitEvent = {
     title="AI Disrupt Summit 2026"
     lead="A one-day AI conference in Perth for people building with AI. On Saturday 12 December 2026 we filled Curtin University, Bentley, with talks, demos, an expo and a hackathon. Thanks to everyone who came along, spoke, exhibited, hacked and helped out."
   >
-    {/* The main call to action. Big, orange, first thing after the lead.
+    {/* The main calls to action, first thing after the lead. Photos lead in
+        orange; posts sit beside them, outlined, at the same size.
         Orange takes a dark label: white on sunset-500 fails contrast. */}
     <div class="mt-8">
-      <a
-        href={photosUrl}
-        class="group inline-flex items-center justify-center gap-3 rounded-2xl bg-sunset-500 px-8 py-4 font-display text-lg font-semibold text-ink-950 shadow-md ring-4 ring-sunset-100 transition hover:bg-sunset-600 hover:shadow-lg sm:text-xl"
-      >
-        See all the photos
-        <Icon name="arrow" class="h-5 w-5 transition-transform group-hover:translate-x-1" />
-      </a>
+      <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+        <a
+          href={photosUrl}
+          class="group inline-flex items-center justify-center gap-3 rounded-2xl bg-sunset-500 px-8 py-4 font-display text-lg font-semibold text-ink-950 shadow-md ring-4 ring-sunset-100 transition hover:bg-sunset-600 hover:shadow-lg sm:text-xl"
+        >
+          See all the photos
+          <Icon name="arrow" class="h-5 w-5 transition-transform group-hover:translate-x-1" />
+        </a>
+        <a
+          href={postsUrl}
+          class="group inline-flex items-center justify-center gap-3 rounded-2xl border-2 border-ink-400 bg-white px-8 py-4 font-display text-lg font-semibold text-ink-900 transition hover:border-ink-900 sm:text-xl"
+        >
+          See what people said
+          <Icon name="arrow" class="h-5 w-5 transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
       <p class="mt-3 text-sm text-ink-600">{site.summit.when}.</p>
     </div>
 

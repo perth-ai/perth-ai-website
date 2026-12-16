@@ -33,7 +33,7 @@ const highlights = summitPhotos.highlights.map((h) => {
   };
 });
 const [lead, ...gridHighlights] = highlights;
-const postsUrl = '/summit-2026/posts/';
+const postsUrl = site.summit.postsCta.href;
 const posts = summitPosts.groups.flatMap(group => group.posts);
 const featuredPosts = summitPosts.highlights.flatMap(id => posts.filter(post => post.id === id));
 
@@ -128,7 +128,7 @@ const summitEvent = {
         href={postsUrl}
         class="inline-flex items-center justify-center gap-3 rounded-2xl border-2 border-ink-400 bg-white px-8 py-4 font-display text-lg font-semibold text-ink-900 hover:border-ink-900 sm:text-xl"
       >
-        {summitPosts.title}
+        {site.summit.postsCta.label}
         <Icon name="arrow" class="h-5 w-5" />
       </a>
     </div>

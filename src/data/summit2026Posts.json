@@ -1,5 +1,5 @@
 {
-  "_about": "Local review of excerpts from PR #78. Confirm permission before publishing. Each post has a LinkedIn activity ID, a verbatim excerpt and optional photos in order. An omitted URL means the source is currently unavailable. Image files under src/assets/summit-posts/ use <id>-avatar.webp and <id>-0.webp, <id>-1.webp, etc. Remove the entry to take down a post.",
+  "_about": "Draft excerpts from the posts selected in PR #78. Confirm permissions before merging. Each post has a LinkedIn activity ID, a verbatim excerpt and optional photos in order. An omitted URL means the source is currently unavailable. Image files under src/assets/summit-posts/ use <id>-avatar.webp and <id>-0.webp, <id>-1.webp, etc. To take a post down, remove its entry, any highlight reference and the matching image files.",
   "highlights": [
     "7537725582298529792",
     "7537753629756145664",

@@ -17,8 +17,7 @@ interface Props {
 
 const { post, compact = false } = Astro.props;
 
-// Images are optional. A checkout without the local review photos still
-// renders the excerpts, author initials and links without broken images.
+// Photos are optional. Use initials when a profile image isn't available.
 const files = import.meta.glob<ImageMetadata>('../assets/summit-posts/*.webp', {
   eager: true, import: 'default',
 });

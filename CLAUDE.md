@@ -37,6 +37,7 @@ the thing you want to change is in `src/data/` or `src/content/`. It usually is.
 | Partner and recommended groups | `src/data/community.json` |
 | Cross-promoted events by other groups | `src/data/otherEvents.json` |
 | Form endpoints and intro copy | `src/data/forms.json` |
+| LinkedIn posts about Summit 2026 | `src/data/summit2026Posts.json`, then run `scripts/summit-posts.mjs` |
 | Blog posts | `src/content/blog/*.md` — one file per post |
 | Colours, fonts, spacing tokens | `src/styles/global.css` (the `@theme` block) |
 | Quokka Run gate statements | `src/data/quokkaRunStatements.json` |

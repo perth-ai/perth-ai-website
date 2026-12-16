@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import PhotoLightbox from '../../components/PhotoLightbox.astro';
+import SummitPostCard from '../../components/SummitPostCard.astro';
+import site from '../../data/site.json';
+import summitPosts from '../../data/summit2026Posts.json';
+
+/* A curated set of LinkedIn posts about the summit, in groups. The choice of
+   posts, their order and alt text live in src/data/summit2026Posts.json;
+   scripts/summit-posts.mjs makes the images. */
+---
+
+<Base
+  title="What people said about AI Disrupt Summit 2026"
+  description="LinkedIn posts from the attendees, speakers, exhibitors and hackathon teams at AI Disrupt Summit 2026 in Perth, on Saturday 12 December 2026."
+>
+  <PageHero
+    eyebrow="AI Disrupt Summit 2026"
+    title="What people said"
+    lead="Posts from the people who came along, spoke, exhibited, hacked and helped out on Saturday 12 December 2026."
+  >
+    <nav aria-label="Groups of posts" class="mt-8">
+      <ul class="flex flex-wrap gap-2">
+        {
+          summitPosts.groups.map((group) => (
+            <li>
+              <a
+                href={`#${group.id}`}
+                class="inline-block rounded-full bg-sand-200 px-4 py-2 text-sm font-semibold text-ink-800 transition-colors hover:bg-orchid-700 hover:text-white"
+              >
+                {group.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </PageHero>
+
+  <div class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
+    <a href={site.summit.url} class="text-sm font-semibold text-sunset-700 hover:underline">
+      &larr; Back to AI Disrupt Summit 2026
+    </a>
+    <p class="mt-4 text-sm text-ink-600">
+      Is your post here and you'd rather it wasn't? Email <a
+        href={`mailto:${site.email}?subject=Summit 2026 post`}
+        class="font-medium text-orchid-700 underline decoration-orchid-700/40 underline-offset-2 hover:decoration-orchid-700"
+        >{site.email}</a
+      > and we'll take it down.
+    </p>
+  </div>
+
+  {
+    summitPosts.groups.map((group, index) => (
+      <Section id={group.id} title={group.title} lead={group.lead} tone={index % 2 ? 'muted' : 'light'}>
+        <ul class="gap-5 md:columns-2">
+          {group.posts.map((post) => (
+            <SummitPostCard post={post} />
+          ))}
+        </ul>
+        {group.more && (
+          <p class="mt-3">
+            <Button href={group.more.href} variant="ghost">
+              {group.more.label}
+            </Button>
+          </p>
+        )}
+      </Section>
+    ))
+  }
+
+  <PhotoLightbox />
+</Base>

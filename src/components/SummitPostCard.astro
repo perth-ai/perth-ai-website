@@ -1,0 +1,48 @@
+---
+/* One LinkedIn post: a screenshot, who wrote it, and a link to the original.
+   Posts come from src/data/summit2026Posts.json. Tall ones are cut short with a
+   fade; the link opens the whole image, in PhotoLightbox when JavaScript is on. */
+interface Props {
+  post: { id: string; author?: string; url?: string; width?: number; height?: number; alt: string };
+}
+const { post } = Astro.props;
+const src = `/images/2026/1212-disrupt-summit/linkedin/${post.id}.webp`;
+const tall = (post.height ?? 0) > 700;
+---
+
+<li class="mb-5 break-inside-avoid overflow-hidden rounded-2xl border border-ink-200 bg-white">
+  <a
+    href={src}
+    data-lightbox="posts"
+    data-fit="width"
+    data-width={post.width}
+    data-height={post.height}
+    class="group relative block max-h-[560px] overflow-hidden px-2 pt-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink-900"
+  >
+    <img
+      src={src}
+      width={post.width}
+      height={post.height}
+      alt={`LinkedIn post by ${post.author}. ${post.alt}`}
+      class="h-auto w-full"
+      loading="lazy"
+      decoding="async"
+    />
+    {
+      tall && (
+        <span class="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-white to-60% pb-3 pt-20 text-center text-sm font-semibold text-orchid-700 group-hover:underline">
+          Read the full post
+        </span>
+      )
+    }
+  </a>
+  <p class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-ink-100 px-4 py-3 text-sm">
+    <span class="font-semibold text-ink-900">{post.author}</span>
+    <a
+      href={post.url}
+      class="font-medium text-orchid-700 underline decoration-orchid-700/40 underline-offset-2 hover:decoration-orchid-700"
+    >
+      View on LinkedIn<span class="sr-only">: post by {post.author}</span>
+    </a>
+  </p>
+</li>

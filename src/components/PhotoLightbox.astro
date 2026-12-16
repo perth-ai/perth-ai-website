@@ -1,11 +1,14 @@
 ---
 /* Opens photos in an overlay instead of sending people to the bare image file.
 
-   Put it once on a page. Every link with data-lightbox becomes part of one
+   Put it once on a page. Links with the same data-lightbox value become one
    set, in page order: the link's href is the full-size photo, data-width and
    data-height are its size, and the alt text of the <img> inside is reused.
    Previous and next buttons, arrow keys and swipe move through the set; Esc,
    the close button or a click outside the photo closes it.
+
+   data-fit="width" is for tall images full of text, such as LinkedIn posts:
+   they keep a readable width and scroll, instead of shrinking to fit.
 
    This is client JavaScript, which the site avoids by default. It's a
    progressive enhancement: with JS off, or on a middle-click or
@@ -21,7 +24,7 @@ const button =
   class="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-ink-950/95"
 >
   <div data-lb-stage class="relative flex h-full w-full flex-col items-center justify-center px-3 py-16 sm:px-20">
-    <figure class="flex max-h-full max-w-full flex-col items-center">
+    <figure data-lb-figure class="flex max-h-full max-w-full flex-col items-center">
       <img
         data-lb-img
         alt=""
@@ -46,23 +49,28 @@ const button =
 
 <script>
   const dialog = document.getElementById('photo-lightbox') as HTMLDialogElement | null;
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')];
+  const allLinks = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')];
 
-  if (dialog && links.length > 0 && typeof dialog.showModal === 'function') {
+  if (dialog && allLinks.length > 0 && typeof dialog.showModal === 'function') {
     const stage = dialog.querySelector<HTMLElement>('[data-lb-stage]')!;
     const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
-    const single = links.length === 1;
+    const figure = dialog.querySelector<HTMLElement>('[data-lb-figure]')!;
+    const prev = dialog.querySelector<HTMLElement>('[data-lb-prev]')!;
+    const next = dialog.querySelector<HTMLElement>('[data-lb-next]')!;
+    let links = allLinks;
     let index = 0;
     let opener: HTMLAnchorElement | null = null;
-
-    if (single) {
-      dialog.querySelector<HTMLElement>('[data-lb-prev]')!.hidden = true;
-      dialog.querySelector<HTMLElement>('[data-lb-next]')!.hidden = true;
-    }
 
     const show = (n: number) => {
       index = (n + links.length) % links.length;
       const link = links[index];
+      const scrolls = link.dataset.fit === 'width';
+      figure.style.overflowY = scrolls ? 'auto' : '';
+      img.style.maxHeight = scrolls ? 'none' : '';
+      // Focusable only when it scrolls, so the arrow keys can move it.
+      if (scrolls) figure.tabIndex = 0;
+      else figure.removeAttribute('tabindex');
+      figure.scrollTop = 0;
       img.style.opacity = '0';
       img.width = Number(link.dataset.width) || 1600;
       img.height = Number(link.dataset.height) || 1067;
@@ -74,12 +82,14 @@ const button =
 
     img.addEventListener('load', () => (img.style.opacity = '1'));
 
-    links.forEach((link, n) =>
+    allLinks.forEach((link) =>
       link.addEventListener('click', (event) => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         opener = link;
-        show(n);
+        links = allLinks.filter((other) => other.dataset.lightbox === link.dataset.lightbox);
+        prev.style.display = next.style.display = links.length === 1 ? 'none' : '';
+        show(links.indexOf(link));
         document.documentElement.style.overflow = 'hidden';
         dialog.showModal();
       }),
@@ -92,8 +102,8 @@ const button =
     });
 
     dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
-    dialog.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(index - 1));
-    dialog.querySelector('[data-lb-next]')!.addEventListener('click', () => show(index + 1));
+    prev.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
 
     // A click on the dark area around the photo closes it.
     dialog.addEventListener('click', (event) => {
@@ -111,7 +121,7 @@ const button =
       if (touchX === null) return;
       const dx = event.changedTouches[0].clientX - touchX;
       touchX = null;
-      if (Math.abs(dx) > 50 && !single) show(dx < 0 ? index + 1 : index - 1);
+      if (Math.abs(dx) > 50 && links.length > 1) show(dx < 0 ? index + 1 : index - 1);
     });
   }
 </script>

@@ -4,12 +4,14 @@ import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import MailingList from '../components/MailingList.astro';
 import PhotoLightbox from '../components/PhotoLightbox.astro';
+import SummitPostCard from '../components/SummitPostCard.astro';
 import EoiForm from '../components/EoiForm.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import forms from '../data/forms.json';
 import site from '../data/site.json';
 import summitPhotos from '../data/summit2026Photos.json';
+import summitPosts from '../data/summit2026Posts.json';
 import speakersPage from '../../public/summit-2026/speakers/index.html?raw';
 
 // The summit has happened, so the page leads with photos instead of tickets.
@@ -31,6 +33,11 @@ const highlights = summitPhotos.highlights.map((h) => {
   };
 });
 const [lead, ...gridHighlights] = highlights;
+
+// A few LinkedIn posts, chosen in src/data/summit2026Posts.json.
+const postsUrl = '/summit-2026/posts/';
+const allPosts = summitPosts.groups.flatMap((group) => group.posts);
+const postHighlights = summitPosts.highlights.flatMap((id) => allPosts.filter((post) => post.id === id));
 
 // Event structured data, so the summit can show up in Google's event results.
 // Dates and venue come from site.summit in site.json.
@@ -369,7 +376,19 @@ const summitEvent = {
     </ul>
   </Section>
 
-  <Section id="speak" eyebrow="Speakers and demos" title={forms.speaker.title} lead={forms.speaker.intro}>
+  <Section eyebrow="After the day" title="What people said">
+    <ul class="grid items-start gap-x-5 md:grid-cols-2">
+      {postHighlights.map((post) => <SummitPostCard post={post} />)}
+    </ul>
+    <p class="mt-3">
+      <Button href={postsUrl} variant="ghost">
+        See all the posts
+        <Icon name="arrow" class="h-4 w-4" />
+      </Button>
+    </p>
+  </Section>
+
+  <Section id="speak" tone="muted" eyebrow="Speakers and demos" title={forms.speaker.title} lead={forms.speaker.intro}>
     <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
       <div class="space-y-5 leading-relaxed text-ink-700">
         <p>

@@ -1,0 +1,201 @@
+{
+  "_about": "LinkedIn posts about AI Disrupt Summit 2026, shown on /summit-2026/posts/. Edit groups, order, highlights and alt by hand; then run scripts/summit-posts.mjs, which makes the images and fills in url, width and height. highlights are the posts on /summit-2026. Alt text sums up what the post says, because the image is mostly text. To take a post down, delete its entry here and its .webp in public/images/2026/1212-disrupt-summit/linkedin/.",
+  "highlights": [
+    "7538095865073156096",
+    "7537672197977296896"
+  ],
+  "groups": [
+    {
+      "id": "crowd",
+      "title": "From the crowd",
+      "lead": "Attendees and volunteers, in their own words.",
+      "posts": [
+        {
+          "id": "7537725582298529792",
+          "alt": "Says the summit recalled the buzz of the early 2000s web start-up community: ambitious but generous, with people sharing what they're learning.",
+          "author": "Richard Giles",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537725582298529792/",
+          "width": 551,
+          "height": 1148
+        },
+        {
+          "id": "7537672197977296896",
+          "alt": "Calls it an incredible day, fun and inspiring, and has a few ideas to try.",
+          "author": "Dmitry Nefedov",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537672197977296896/",
+          "width": 551,
+          "height": 532
+        },
+        {
+          "id": "7537455541808283648",
+          "alt": "Took away one recurring theme: as transformative as AI is, we can't ignore the human side of the transition.",
+          "author": "Daniel Tan",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537455541808283648/",
+          "width": 551,
+          "height": 969
+        },
+        {
+          "id": "7538095865073156096",
+          "alt": "Thanks the organisers for a great first WA tech event. The highlight was the Speedrun coding workshop.",
+          "author": "Justin Owen",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538095865073156096/",
+          "width": 551,
+          "height": 273
+        },
+        {
+          "id": "7537808628938948608",
+          "alt": "Enjoyed volunteering, meeting new people and being around people building the future of AI.",
+          "author": "Mingma Tenzing Sherpa",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537808628938948608/",
+          "width": 551,
+          "height": 847
+        },
+        {
+          "id": "7538075661761007616",
+          "alt": "Came away with practical ideas from researchers, engineers and public-sector teams, and found the hands-on agentic coding workshop a highlight.",
+          "author": "Nadia Sivak",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538075661761007616/",
+          "width": 551,
+          "height": 1007
+        }
+      ]
+    },
+    {
+      "id": "speakers",
+      "title": "Speakers and workshops",
+      "lead": "From the people on stage, and the people in the room with them.",
+      "posts": [
+        {
+          "id": "7537818020933611520",
+          "alt": "Gave a talk called The Knowledge Your AI Will Never Have, and lists the other talks that stuck.",
+          "author": "Bright Qi",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537818020933611520/",
+          "width": 551,
+          "height": 1130
+        },
+        {
+          "id": "7537489810974875648",
+          "alt": "Helped Andy Spamer run a full-house workshop on the 8 levels of agentic coding.",
+          "author": "Will Webster",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537489810974875648/",
+          "width": 551,
+          "height": 850
+        },
+        {
+          "id": "7537348019071918081",
+          "author": "Michelle Sandford",
+          "alt": "Enjoyed Jia Keatnuxsuo's session, Full Stack Sorcery, which combined voice AI, sensors and physical computing.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537348019071918081/",
+          "width": 551,
+          "height": 964
+        },
+        {
+          "id": "7537825426619023360",
+          "alt": "Had a wonderful time giving an extended version of a talk on Brain Enshittification, with photos from the day and a bonus dog.",
+          "author": "Dr. Stephanie Stoll",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537825426619023360/",
+          "width": 551,
+          "height": 787
+        },
+        {
+          "id": "7537753629756145664",
+          "alt": "Built a small app with several AI agents in the morning workshop. The biggest lesson: don't just take the agent's word for it.",
+          "author": "Jisoo Choi",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537753629756145664/",
+          "width": 551,
+          "height": 1007
+        },
+        {
+          "id": "7538176808769200128",
+          "alt": "Spoke in public for the first time, sharing early research on how generative AI affects employee wellbeing, and volunteered too.",
+          "author": "Angla Li",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538176808769200128/",
+          "width": 551,
+          "height": 1148
+        }
+      ]
+    },
+    {
+      "id": "hackathon",
+      "title": "Hackathon and expo",
+      "lead": "Hack for Hearts teams and the start-ups on the expo floor.",
+      "posts": [
+        {
+          "id": "7537756650649133057",
+          "alt": "Won Hack for Hearts with a team that built a kids' game, a virtual training lab bench and a planning simulator.",
+          "author": "Deon Wilde",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537756650649133057/",
+          "width": 551,
+          "height": 1148
+        },
+        {
+          "id": "7538091802931732480",
+          "alt": "Exhibited fmsg.ai, and was reminded by Peter Vesterbacka that the key is to keep trying: if a few kids from Helsinki can do it, Perth can too.",
+          "author": "Mark Mennell",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538091802931732480/",
+          "width": 551,
+          "height": 784
+        },
+        {
+          "id": "7537526820733288448",
+          "alt": "Says the most important part of the hackathon build was the data cleaning that nobody sees in the demo.",
+          "author": "Lili Zheng",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537526820733288448/",
+          "width": 551,
+          "height": 1148
+        },
+        {
+          "id": "7537848827379302400",
+          "alt": "Thanks everyone who stopped by to see Keluvia.ai, and says their questions may shape where it goes next.",
+          "author": "Muthukumar Murugesan",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537848827379302400/",
+          "width": 551,
+          "height": 887
+        },
+        {
+          "id": "7538143734291615744",
+          "alt": "Enjoyed watching people walk up to the K3-Team stand and try a voice AI receptionist on their own phones.",
+          "author": "Pavel Kuksa",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538143734291615744/",
+          "width": 551,
+          "height": 1148
+        }
+      ]
+    },
+    {
+      "id": "jim-owens",
+      "title": "Jim Owens' write-ups",
+      "lead": "Jim photographed the day and wrote up the talks one by one. Here are three.",
+      "more": {
+        "label": "See the rest on Jim's LinkedIn",
+        "href": "https://www.linkedin.com/in/jimowens1/"
+      },
+      "posts": [
+        {
+          "id": "7537758628305461248",
+          "author": "Jim Owens",
+          "alt": "Writes up Rafael Avigad's keynote, AI Slop: A deep dive, on why human thought and intention matter more than polish.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537758628305461248/",
+          "width": 551,
+          "height": 1148
+        },
+        {
+          "id": "7537873967999746048",
+          "author": "Jim Owens",
+          "alt": "Writes up Peter Vesterbacka's impromptu closing talk on Angry Birds, perseverance and ambition.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537873967999746048/",
+          "width": 551,
+          "height": 1148
+        },
+        {
+          "id": "7537796802725564416",
+          "author": "Jim Owens",
+          "alt": "Writes up the Hack for Hearts hackathon: the rheumatic heart disease challenge, the facilitators, judges and prizes.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537796802725564416/",
+          "width": 551,
+          "height": 1148
+        }
+      ]
+    }
+  ]
+}

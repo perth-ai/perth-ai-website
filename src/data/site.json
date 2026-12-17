@@ -20,6 +20,26 @@
   "summit": {
     "name": "AI Disrupt Summit 2026",
     "blurb": "Perth AI's annual signature event, bringing together people building with AI across Western Australia.",
+    "statsTitle": "The summit in numbers",
+    "stats": [
+      { "figure": "300+", "label": "registrations" },
+      { "figure": "33", "label": "speakers" },
+      { "figure": "2", "label": "speaker tracks" },
+      { "figure": "18", "label": "expo booths" },
+      { "figure": "1", "label": "agentic coding workshop" },
+      { "figure": "1", "label": "hackathon" }
+    ],
+    "workshop": {
+      "title": "Agentic coding workshop",
+      "summary": "Andy Spamer took participants through eight levels of agentic coding in two hours, from tab completion to building their own orchestrator."
+    },
+    "hackathon": {
+      "title": "Hack for Hearts",
+      "summary": "44 people formed 9 teams. Every team submitted a project using synthetic data from a fictional Strep A trial.",
+      "projects": "Strep A Atlas flagged positive tests with no treatment recorded. Pump Up showed outreach coordinators which five clinics to call each day and what to follow up on.",
+      "linkLabel": "Read the challenge",
+      "href": "/summit-2026/hackathon/"
+    },
     "url": "/summit-2026/",
     "when": "Saturday 12 December 2026, all day",
     "startsAt": "2026-12-12T09:00:00+08:00",

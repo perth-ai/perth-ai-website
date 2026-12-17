@@ -5,6 +5,7 @@ import Section from '../components/Section.astro';
 import MailingList from '../components/MailingList.astro';
 import PhotoLightbox from '../components/PhotoLightbox.astro';
 import SummitPostCard from '../components/SummitPostCard.astro';
+import SummitStats from '../components/SummitStats.astro';
 import EoiForm from '../components/EoiForm.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
@@ -34,6 +35,7 @@ const highlights = summitPhotos.highlights.map((h) => {
 });
 const [lead, ...gridHighlights] = highlights;
 const postsUrl = site.summit.postsCta.href;
+const { hackathon } = site.summit;
 const posts = summitPosts.groups.flatMap(group => group.posts);
 const featuredPosts = summitPosts.highlights.flatMap(id => posts.filter(post => post.id === id));
 
@@ -239,6 +241,22 @@ const summitEvent = {
       </Button>
     </p>
 
+    <div id="numbers" class="mt-12 grid scroll-mt-28 gap-8 rounded-3xl bg-ink-900 px-6 py-10 sm:px-10 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+      <div>
+        <h2 class="mb-6 text-2xl font-semibold text-white">{site.summit.statsTitle}</h2>
+        <SummitStats />
+      </div>
+      <div class="border-t border-ink-600 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+        <h3 class="text-xl font-semibold text-sunset-500">{hackathon.title}</h3>
+        <p class="mt-3 leading-relaxed text-ink-100">{hackathon.summary}</p>
+        <p class="mt-3 leading-relaxed text-ink-100">{hackathon.projects}</p>
+        <a href={hackathon.href} class="mt-4 inline-flex items-center gap-2 font-medium text-azure-300 underline underline-offset-4 hover:text-white">
+          {hackathon.linkLabel}
+          <Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+    </div>
+
     <div class="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
       <div>
         <h2 class="font-display text-2xl font-semibold">For people building what comes next</h2>
@@ -353,9 +371,9 @@ const summitEvent = {
         </p>
       </li>
       <li class="rounded-2xl bg-white p-7">
-        <h3 class="font-display text-lg font-semibold text-orchid-700"><span aria-hidden="true">🛠️</span> Workshops</h3>
+        <h3 class="font-display text-lg font-semibold text-orchid-700"><span aria-hidden="true">🛠️</span> {site.summit.workshop.title}</h3>
         <p class="mt-2 leading-relaxed text-ink-600">
-          Practical sessions for people who want to build, test and deploy AI for real.
+          {site.summit.workshop.summary}
         </p>
       </li>
       <li class="rounded-2xl bg-white p-7">

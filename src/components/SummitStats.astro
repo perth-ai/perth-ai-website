@@ -1,0 +1,14 @@
+---
+import site from '../data/site.json';
+---
+
+<ul class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
+  {site.summit.stats.map(({ figure, label }) => (
+    <li>
+      <span class="block font-display text-3xl font-semibold text-azure-300 sm:text-4xl">
+        {figure}
+      </span>
+      <span class="mt-1 block text-sm text-pretty text-ink-100">{label}</span>
+    </li>
+  ))}
+</ul>

@@ -7,8 +7,9 @@ interface Props {
     id: string;
     author: string;
     topic: string;
-    quote: string;
+    quote?: string;
     url?: string;
+    requiresSignIn?: boolean;
     credit?: string;
     photos: string[];
   };
@@ -23,8 +24,8 @@ const files = import.meta.glob<ImageMetadata>('../assets/summit-posts/*.webp', {
 });
 const image = (key: string | number) => files[`../assets/summit-posts/${post.id}-${key}.webp`];
 const avatar = image('avatar');
-const names = post.author.split(' ');
-const initials = names[0][0] + names.at(-1)![0];
+const names = post.author.replace(/^Dr\.? /, '').split(' (')[0].split(' ');
+const initials = names[0][0] + (names.length > 1 ? names.at(-1)![0] : '');
 const photos = compact ? [] : post.photos.flatMap((alt, index) => {
   const file = image(index);
   return file ? [{ alt, file }] : [];
@@ -32,7 +33,7 @@ const photos = compact ? [] : post.photos.flatMap((alt, index) => {
 ---
 
 <li class="flex break-inside-avoid flex-col overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-sm">
-  <div class="flex items-center gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
+  <div class:list={['flex items-center gap-3 px-5 pt-5 sm:px-6 sm:pt-6', !post.quote && 'pb-5 sm:pb-6']}>
     {avatar ? (
       <img src={avatar.src} alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 rounded-full object-cover" />
     ) : (
@@ -40,12 +41,14 @@ const photos = compact ? [] : post.photos.flatMap((alt, index) => {
     )}
     <div>
       <h3 class="text-lg font-bold leading-tight">{post.author}</h3>
-      <p class="mt-0.5 text-sm leading-snug text-ink-600">{post.topic}</p>
+      <p class:list={['mt-0.5 leading-snug text-ink-600', post.quote && 'text-sm']}>{post.topic}</p>
     </div>
   </div>
-  <blockquote cite={post.url} class="flex-1 px-5 py-5 font-display text-xl leading-snug font-medium text-pretty text-ink-900 sm:px-6">
-    “{post.quote}”
-  </blockquote>
+  {post.quote && (
+    <blockquote cite={post.url} class="flex-1 px-5 py-5 font-display text-xl leading-snug font-medium text-pretty text-ink-900 sm:px-6">
+      “{post.quote}”
+    </blockquote>
+  )}
   {photos.length > 0 && (
     <figure>
       <div class:list={[
@@ -82,7 +85,7 @@ const photos = compact ? [] : post.photos.flatMap((alt, index) => {
   <div class="border-t border-ink-100 px-5 sm:px-6">
     {post.url ? (
       <a href={post.url} class="inline-flex min-h-13 items-center gap-2 text-sm font-semibold text-orchid-700 hover:underline">
-        Read on LinkedIn<span class="sr-only"> — {post.author}, {post.topic}</span>
+        {post.requiresSignIn ? 'Sign in to LinkedIn to read' : 'Read on LinkedIn'}<span class="sr-only"> — {post.author}, {post.topic}</span>
         <Icon name="arrow" class="size-4 -rotate-45" />
       </a>
     ) : (

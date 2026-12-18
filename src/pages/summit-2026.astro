@@ -17,7 +17,7 @@ import speakersPage from '../../public/summit-2026/speakers/index.html?raw';
 
 // The summit has happened, so the page leads with recordings instead of tickets.
 // The highlights and their alt text live in src/data/summit2026Photos.json.
-const photosUrl = '/summit-2026/photos/';
+const photosUrl = site.summit.photosCta.href;
 const photoBase = '/images/2026/1212-disrupt-summit/photos';
 const highlights = summitPhotos.highlights.map((h) => {
   const photo = summitPhotos.cameras
@@ -130,7 +130,7 @@ const summitEvent = {
         href={photosUrl}
         class="inline-flex items-center justify-center gap-3 rounded-2xl border-2 border-ink-400 bg-white px-8 py-4 font-display text-lg font-semibold text-ink-900 hover:border-ink-900 sm:text-xl"
       >
-        See the photos
+        {site.summit.photosCta.label}
         <Icon name="arrow" class="h-5 w-5" />
       </a>
       <a

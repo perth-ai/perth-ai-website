@@ -132,13 +132,17 @@ const organisation = {
           <SummitStats />
         </div>
       </div>
-      {/* The summit has happened: the card points to the photos and posts. For next
+      {/* The card links to talks, photos and posts. For next
           year's summit, put SummitCountdown back above the date. */}
       <div>
         <p class="text-sm text-ink-300">Held {site.summit.when.replace(/, all day$/, '')}.</p>
         <div class="mt-3 grid gap-3">
           <Button href={site.summit.cta.href}>
             {site.summit.cta.label}
+            <Icon name="arrow" class="h-4 w-4" />
+          </Button>
+          <Button href={site.summit.photosCta.href} variant="onDark">
+            {site.summit.photosCta.label}
             <Icon name="arrow" class="h-4 w-4" />
           </Button>
           <Button href={site.summit.postsCta.href} variant="onDark">

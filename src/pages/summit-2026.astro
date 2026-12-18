@@ -15,9 +15,9 @@ import summitPhotos from '../data/summit2026Photos.json';
 import summitPosts from '../data/summit2026Posts.json';
 import speakersPage from '../../public/summit-2026/speakers/index.html?raw';
 
-// The summit has happened, so the page leads with photos instead of tickets.
+// The summit has happened, so the page leads with recordings instead of tickets.
 // The highlights and their alt text live in src/data/summit2026Photos.json.
-const photosUrl = '/summit-2026/photos/';
+const photosUrl = site.summit.photosCta.href;
 const photoBase = '/images/2026/1212-disrupt-summit/photos';
 const highlights = summitPhotos.highlights.map((h) => {
   const photo = summitPhotos.cameras
@@ -120,11 +120,18 @@ const summitEvent = {
         Orange takes a dark label: white on sunset-500 fails contrast. */}
     <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
       <a
-        href={photosUrl}
+        href={site.summit.cta.href}
         class="group inline-flex items-center justify-center gap-3 rounded-2xl bg-sunset-500 px-8 py-4 font-display text-lg font-semibold text-ink-950 shadow-md ring-4 ring-sunset-100 transition hover:bg-sunset-600 hover:shadow-lg sm:text-xl"
       >
-        See all the photos
+        {site.summit.cta.label}
         <Icon name="arrow" class="h-5 w-5 transition-transform group-hover:translate-x-1" />
+      </a>
+      <a
+        href={photosUrl}
+        class="inline-flex items-center justify-center gap-3 rounded-2xl border-2 border-ink-400 bg-white px-8 py-4 font-display text-lg font-semibold text-ink-900 hover:border-ink-900 sm:text-xl"
+      >
+        {site.summit.photosCta.label}
+        <Icon name="arrow" class="h-5 w-5" />
       </a>
       <a
         href={postsUrl}

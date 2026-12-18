@@ -1,0 +1,264 @@
+{
+  "title": "Watch the talks",
+  "description": "Watch all 28 talks from AI Disrupt Summit 2026 at Curtin University in Perth. Find a speaker, explore a topic or catch up on a lightning talk.",
+  "channel": "https://www.youtube.com/@perthai",
+  "playlist": "PLCkWjIU9iZ1A",
+  "topics": [
+    {
+      "id": "products",
+      "label": "Products & agents",
+      "playlist": "PLMM6xen82xh4"
+    },
+    {
+      "id": "work",
+      "label": "AI at work",
+      "playlist": "PLHIcAePokAZE"
+    },
+    {
+      "id": "safety",
+      "label": "Safety & trust",
+      "playlist": "PLBasj6tH0DD0"
+    },
+    {
+      "id": "society",
+      "label": "AI & society",
+      "playlist": "PLFn-VbZu_inQ"
+    }
+  ],
+  "talks": [
+    {
+      "id": "rmi2vEDbzpc",
+      "title": "Slop: A Deep Dive",
+      "speaker": "Rafael Avigad",
+      "topic": "society",
+      "seconds": 1331,
+      "description": "How can you tell when a piece of work is missing the human judgement you expected? Rafael Avigad opens the summit with a birthday card, a look at what makes AI output feel like slop and a practical checklist for teams."
+    },
+    {
+      "id": "foizSUVb0yg",
+      "title": "Full Stack Sorcery",
+      "speaker": "Jia Keatnuxsuo",
+      "topic": "products",
+      "seconds": 1403,
+      "description": "Jia Keatnuxsuo brings a crystal ball to life on stage. Follow the live demonstration as she connects a voice assistant, sensors and lights to give a physical object a personality."
+    },
+    {
+      "id": "1gNb6IXxJAQ",
+      "title": "From Idea to Impact: A WADSIH Case Study",
+      "speaker": "Alex Jenkins",
+      "topic": "products",
+      "seconds": 1245,
+      "description": "Alex Jenkins takes us inside the WA Data Science Innovation Hub. He shares examples from education and robotics and demonstrates how his team turns ideas into working applications."
+    },
+    {
+      "id": "EX7Ew28x2fo",
+      "title": "Breaking AI: How to Hack Intelligent Systems",
+      "speaker": "Dr Camilo Pestana",
+      "topic": "safety",
+      "seconds": 1464,
+      "description": "Dr Camilo Pestana asks how much trust to put in an AI system when its inputs change. Examples from computer vision, autonomous vehicles and generative AI illustrate where models can fail."
+    },
+    {
+      "id": "3qHh_WccGbk",
+      "title": "AI in Practice: A Tech Visit to China",
+      "speaker": "Jimmy Li & Alex Wood",
+      "topic": "work",
+      "seconds": 1618,
+      "description": "Jimmy Li and Alex Wood compare what they saw in Shenzhen with the work happening in Perth. Their field notes cover open models, hardware, robotics and the rise of AI agents."
+    },
+    {
+      "id": "wl9y0Pn86Zg",
+      "title": "Building the AI Native Cloud",
+      "speaker": "Michelle Sandford",
+      "topic": "products",
+      "seconds": 1711,
+      "description": "Michelle Sandford follows an AI application beyond its first successful demo. She explains how to limit what an agent can do, handle a service outage and use traces to find the cause of a failure."
+    },
+    {
+      "id": "Ff4Lvo8JwD8",
+      "title": "Navigating Copyright and AI in the Australian Context",
+      "speaker": "Lydia Dawe",
+      "topic": "safety",
+      "seconds": 1663,
+      "description": "Lydia Dawe explores how copyright and generative AI intersect in Australia. She compares the Australian and US approaches and considers the questions facing creators, publishers and technology companies."
+    },
+    {
+      "id": "4LPedTIxj1A",
+      "title": "Digital Twins That Act",
+      "speaker": "Vladimir Vorotilov",
+      "topic": "products",
+      "seconds": 1470,
+      "description": "Vladimir Vorotilov shows how a mine haulage simulation connects a physical truck to a digital model. He explains how a knowledge graph helps an agent interpret the data and act within limits set by people."
+    },
+    {
+      "id": "Lv-YOZOVb4g",
+      "title": "What Really Fuels an AI Superpower?",
+      "speaker": "Dr Noal Atkinson",
+      "topic": "society",
+      "seconds": 1570,
+      "description": "Dr Noal Atkinson compares Silicon Valley and Shenzhen to ask what it takes to become an AI superpower. His argument brings together investment, energy, computing infrastructure and Australia's next opportunity."
+    },
+    {
+      "id": "a3a3aaTlvJc",
+      "title": "From Alarm to Root Cause: Agentic NetOps on AWS AgentCore",
+      "speaker": "John Marshall",
+      "topic": "products",
+      "seconds": 1283,
+      "description": "John Marshall demonstrates how a network operations agent can investigate an alarm and work towards a likely cause. He walks through the tools, permissions and decisions involved in the workflow."
+    },
+    {
+      "id": "Byan3NC-Log",
+      "title": "AI Adoption & Change Management",
+      "speaker": "Charlotte Mawle",
+      "topic": "work",
+      "seconds": 1668,
+      "description": "Charlotte Mawle considers why a new AI tool can excite one colleague and worry another. She shares ways for managers to plan for changes in skills, confidence and work as they introduce AI."
+    },
+    {
+      "id": "CbIXCRY3cEI",
+      "title": "How Far Can You Let the Agents Run?",
+      "speaker": "Richard Giles",
+      "topic": "products",
+      "seconds": 1649,
+      "description": "Richard Giles uses his experience building a coaching product to explore how much software development he can delegate to agents. He shares what he learned about feedback, testing and trust."
+    },
+    {
+      "id": "P81rXzWTpcI",
+      "title": "Brain Enshittification: AI and Cognitive Outsourcing",
+      "speaker": "Dr Stephanie Stoll",
+      "topic": "society",
+      "seconds": 1392,
+      "description": "Dr Stephanie Stoll asks what happens to our thinking when we routinely hand work to AI. She explores cognitive debt, the loss of shared skills and practical ways to keep exercising our own judgement."
+    },
+    {
+      "id": "oI9jVxKBt-A",
+      "title": "The Road to HAL Is Paved with Good Intentions: Pragmatic AI Security",
+      "speaker": "Aidan Morgan & Cairo Malet",
+      "topic": "safety",
+      "seconds": 1792,
+      "description": "Aidan Morgan and Cairo Malet explore what can go wrong when teams move AI into production. They walk through the decisions behind a pre-launch security review for generative AI and agents."
+    },
+    {
+      "id": "6QwX_wAsr_k",
+      "title": "Politics Will Never Be the Same",
+      "speaker": "Jack Taylor",
+      "topic": "society",
+      "seconds": 1630,
+      "description": "Jack Taylor draws on his experience in television and Parliament to show what GovScanner can reveal about Western Australian politics. He uses public records to investigate what MPs have been asking about AI."
+    },
+    {
+      "id": "uEbWVUWuVIw",
+      "title": "AI in Scientific Research: Co-scientist for Protein Design",
+      "speaker": "Dr Kristina Gagalova",
+      "topic": "products",
+      "seconds": 1752,
+      "description": "Dr Kristina Gagalova shares a researcher's perspective on AI in bioinformatics. She discusses scientific collaboration, the limits of current models and the role of human expertise in interpreting results."
+    },
+    {
+      "id": "ijJrv8J9y7Q",
+      "title": "How a Chatbot Cost a Man His Italian Car Collection",
+      "speaker": "Jakub Suplicki",
+      "topic": "safety",
+      "seconds": 1580,
+      "description": "Jakub Suplicki tells the story of a fictional online shop, its refund chatbot and a treasured collection of Italian cars. His demo shows why a business needs to decide which actions an agent can authorise."
+    },
+    {
+      "id": "mVGPySjyJuU",
+      "title": "AI Architecture with ArcKit: Transforming Your Business with AI",
+      "speaker": "Chris McKelt",
+      "topic": "products",
+      "seconds": 549,
+      "description": "Chris McKelt demonstrates ArcKit and the decisions that come before writing code. He works from a business problem through existing systems, requirements and the choice to build or buy.",
+      "lightning": true
+    },
+    {
+      "id": "WDZBRGaVi8c",
+      "title": "How Does GenAI Impact Employees' Wellbeing?",
+      "speaker": "Angla Li",
+      "topic": "work",
+      "seconds": 398,
+      "description": "Angla Li shares what Australian developers and knowledge workers told her about using generative AI. Their experiences raise questions about productivity, professional confidence and job security.",
+      "lightning": true
+    },
+    {
+      "id": "9IkiztCvU0A",
+      "title": "My 20 AI Teammates Never Sleep",
+      "speaker": "Luca Intini",
+      "topic": "work",
+      "seconds": 493,
+      "description": "Luca Intini introduces the AI teammates behind his one-person company. He shares how he divides the work, checks results and keeps spending under control.",
+      "lightning": true
+    },
+    {
+      "id": "E9bUoLVryRo",
+      "title": "Big-Firm Polish, Small-Firm Overheads",
+      "speaker": "Will Webster",
+      "topic": "work",
+      "seconds": 453,
+      "description": "Will Webster explains how he runs Cohezion with a small team. Examples include creating consistent designs, publishing a website, automating administration and spotting an invoice mistake.",
+      "lightning": true
+    },
+    {
+      "id": "zCzJDdT_Jyg",
+      "title": "From 20 Years in Cybersecurity to an AI Advisor",
+      "speaker": "Josh Qwek",
+      "topic": "safety",
+      "seconds": 450,
+      "description": "Josh Qwek draws on two decades in cybersecurity to explain how he built an AI advisor. He demonstrates how a small business can turn its priorities into a practical security plan.",
+      "lightning": true
+    },
+    {
+      "id": "OwcGsb3uf0k",
+      "title": "The Democratisation of Code",
+      "speaker": "Marcus Holmes",
+      "topic": "work",
+      "seconds": 504,
+      "description": "Marcus Holmes reflects on decades of writing software and what changes when more people can make their own applications. He considers the implications for developers, customers and the software industry.",
+      "lightning": true
+    },
+    {
+      "id": "mC9fm1YvCZc",
+      "title": "AI in Physical Safety",
+      "speaker": "Bulat Almukhametov",
+      "topic": "safety",
+      "seconds": 471,
+      "description": "Bulat Almukhametov asks whether AI can help prevent workplace injuries. He looks at connected wearables, collision avoidance and the gap between promising technology and everyday use.",
+      "lightning": true
+    },
+    {
+      "id": "6b4PC7wUTCY",
+      "title": "The Chat Is the New App Store",
+      "speaker": "Dr Yifei Ren",
+      "topic": "products",
+      "seconds": 622,
+      "description": "Dr Yifei Ren explores what happens when people use software directly through a conversation. He looks at the interfaces and application state needed to make that experience work.",
+      "lightning": true
+    },
+    {
+      "id": "XzQ5XYHimlU",
+      "title": "Beyond the Prototype",
+      "speaker": "Yina Liu",
+      "topic": "safety",
+      "seconds": 575,
+      "description": "Yina Liu uses healthcare examples to explore what happens after an AI prototype works. She asks how the technology changes patient trust, clinical judgement and the way new clinicians learn.",
+      "lightning": true
+    },
+    {
+      "id": "F9BsbYIReus",
+      "title": "The Knowledge Your AI Will Never Have",
+      "speaker": "Bright Qi",
+      "topic": "work",
+      "seconds": 438,
+      "description": "Bright Qi shares a method for uncovering expert judgement that rarely makes it into a manual. He uses a banking example to show how targeted questions can make that knowledge easier to share.",
+      "lightning": true
+    },
+    {
+      "id": "80PUDLAGpSY",
+      "title": "Our Lives in 2027/28: AI Predictions",
+      "speaker": "Dr Sam Donegan",
+      "topic": "society",
+      "seconds": 1630,
+      "description": "Dr Sam Donegan closes the summit with an audience exercise about exponential growth. He makes predictions for 2027 and 2028 and asks how AI might change work, relationships and everyday decisions."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import Section from '../../components/Section.astro';
+import site from '../../data/site.json';
+import library from '../../data/summit2026Videos.json';
+
+const { talks, topics } = library;
+const images = '/images/2026/1212-disrupt-summit';
+const hero = images + '/photos/susannah-cam/dsc_6105.webp';
+const playlistUrl = (id: string) => 'https://www.youtube.com/playlist?list=' + id;
+const duration = (seconds: number) =>
+  Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+const filters = [{ id: '', label: 'All talks', playlist: library.playlist }, ...topics];
+const playlistItems = talks.map(({ id, title, speaker }, i) => ({
+  '@type': 'ListItem', position: i + 1, name: title + ' | ' + speaker,
+  url: 'https://www.youtube.com/watch?v=' + id,
+}));
+---
+
+<Base
+  title={site.summit.name + ' videos'}
+  description={library.description}
+  image={hero}
+  imageAlt="The audience at AI Disrupt Summit 2026 at Curtin University."
+  imageWidth="1600"
+  imageHeight="1067"
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'ItemList',
+    name: site.summit.name + ' talks', itemListElement: playlistItems }}
+>
+  <div class="relative isolate overflow-hidden bg-ink-900 text-white">
+    <img src={hero} alt="" width="1600" height="1067" fetchpriority="high"
+      class="audience absolute inset-y-0 right-0 -z-10 h-full w-full object-cover opacity-20 md:w-3/4 lg:w-2/3" />
+    <div class="mx-auto max-w-6xl px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-12 lg:pt-26">
+      <a href={site.summit.url} class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-azure-300 uppercase hover:underline">
+        <Icon name="arrow" class="size-4 rotate-180" />{site.summit.name}
+      </a>
+      <h1 class="mt-3 text-4xl font-bold sm:text-6xl">{library.title}</h1>
+      <p class="mt-3 text-base text-ink-100 sm:text-lg">
+        {talks.length} talks from Curtin University, Perth · 12 December 2026
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-5">
+        <Button href={playlistItems[0].url + '&list=' + library.playlist} class="text-base">
+          <Icon name="play" class="size-5 fill-current" /> Play all {talks.length} talks
+        </Button>
+        <a href={library.channel} class="inline-flex items-center gap-1 text-sm font-semibold text-white hover:underline">
+          Perth AI on YouTube <Icon name="arrow" class="size-4 -rotate-45" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <Section class="py-8! sm:py-10!">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h2 class="text-2xl font-bold sm:text-3xl">Browse talks</h2>
+      <label hidden data-control class="relative w-full sm:w-88">
+        <span class="sr-only">Search talks by title, speaker or keyword</span>
+        <svg aria-hidden="true" class="absolute top-3 left-4 size-5 text-ink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+        </svg>
+        <input id="talk-search" type="search" placeholder="Search talks or speakers" class="w-full rounded-xl border border-ink-400 bg-white py-2.5 pr-4 pl-12 text-base placeholder:text-ink-600 focus-visible:outline-orchid-700" />
+      </label>
+    </div>
+    <div hidden data-control class="mt-5 flex flex-wrap items-center gap-2">
+      {filters.map(({id, label, playlist}) => (
+        <button type="button" data-topic={id} data-playlist={playlistUrl(playlist)} aria-pressed={id === ''}
+          class="cursor-pointer rounded-full border border-ink-400 px-3.5 py-2 text-sm font-semibold hover:bg-ink-100 focus-visible:outline-orchid-700 aria-pressed:border-ink-900 aria-pressed:bg-ink-900 aria-pressed:text-white">
+          {label}
+        </button>
+      ))}
+      <label class="flex cursor-pointer items-center gap-2 py-2 text-sm font-semibold lg:ml-auto">
+        <input id="lightning" type="checkbox" class="size-4 accent-orchid-700 focus-visible:outline-orchid-700" />
+        Lightning talks only
+      </label>
+    </div>
+    <div hidden data-control class="mt-4 flex flex-wrap items-baseline justify-between gap-2 text-sm">
+      <p role="status" id="talk-count" class="text-ink-600">{talks.length} talks</p>
+      <a hidden id="topic-playlist" class="font-semibold text-orchid-700 hover:underline">Open topic playlist ↗</a>
+      <button type="button" hidden id="reset-talks" class="cursor-pointer font-semibold text-orchid-700 hover:underline">Clear filters</button>
+    </div>
+
+    <ul id="talks" class="mt-5 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      {talks.map(talk => (
+        <li data-category={talk.topic} data-description={talk.description} data-lightning={talk.lightning}>
+          <a class="group block rounded-xl focus-visible:outline-orchid-700" data-video={talk.id}
+            href={'https://www.youtube.com/watch?v=' + talk.id}>
+            <img class="aspect-video w-full rounded-xl bg-ink-900 shadow-sm transition-shadow group-hover:shadow-lg" loading="lazy"
+              src={images + '/videos/' + talk.id + '.webp'} width="768" height="432" alt="" />
+            <h3 class="mt-3 text-lg leading-snug font-bold group-hover:text-orchid-700 group-hover:underline">
+              <span class="sr-only">Watch </span>{talk.title}
+            </h3>
+            <div class="mt-1.5 flex items-baseline justify-between gap-2 text-sm text-ink-600">
+              <span data-speaker>{talk.speaker}</span>
+              <span class="inline-flex shrink-0 items-center gap-1 font-medium tabular-nums">
+                <Icon name="play" class="size-3.5 fill-current" />{duration(talk.seconds)}
+              </span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <dialog id="watch" aria-labelledby="watch-title" class="fixed inset-0 m-auto max-h-[92dvh] w-[min(92vw,60rem)] overflow-auto rounded-2xl bg-white text-ink-900 shadow-xl backdrop:bg-ink-950/80">
+      <div class="flex items-center justify-between gap-4 px-5 py-3">
+        <h2 id="watch-title" class="text-lg font-bold sm:text-xl"></h2>
+        <form method="dialog"><button autofocus class="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold hover:bg-ink-100">Close</button></form>
+      </div>
+      <div id="screen" class="aspect-video bg-ink-950"></div>
+      <div class="p-5">
+        <div class="flex flex-wrap justify-between gap-2">
+          <p id="watch-speaker" class="font-semibold"></p>
+          <a id="watch-link" class="font-semibold text-orchid-700 hover:underline">Watch on YouTube ↗</a>
+        </div>
+        <p id="watch-description" class="mt-3 leading-relaxed text-ink-600"></p>
+      </div>
+    </dialog>
+  </Section>
+</Base>
+
+<style>
+  /* Keep the title legible against the bright wall of the lecture theatre. */
+  @media (min-width: 48rem) {
+    .audience {
+      opacity: 0.9;
+      mask-image: linear-gradient(to right, transparent, transparent 20%, currentColor 90%);
+    }
+  }
+  @media (min-width: 64rem) {
+    .audience {
+      mask-image: linear-gradient(to right, transparent, currentColor 72%);
+    }
+  }
+</style>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#talk-search')!;
+  const lightning = document.querySelector<HTMLInputElement>('#lightning')!;
+  const topics = document.querySelectorAll<HTMLButtonElement>('button[data-topic]');
+  const cards = document.querySelectorAll<HTMLElement>('#talks li');
+  const reset = document.querySelector<HTMLButtonElement>('#reset-talks')!;
+  const playlist = document.querySelector<HTMLAnchorElement>('#topic-playlist')!;
+  const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const index = Array.from(cards, card => ({
+    card, words: normalise(card.innerText + ' ' + card.dataset.description),
+  }));
+  let selected = topics[0];
+  function filter() {
+    const topic = selected.dataset.topic;
+    const terms = normalise(search.value).split(' ');
+    let count = 0;
+    for (const {card, words} of index) {
+      card.hidden = !!((topic && card.dataset.category !== topic)
+        || (lightning.checked && !card.hasAttribute('data-lightning'))
+        || !terms.every(term => words.includes(term)));
+      if (!card.hidden) count++;
+    }
+    for (const button of topics) button.setAttribute('aria-pressed', String(button === selected));
+    reset.hidden = !topic && !lightning.checked && !search.value;
+    playlist.hidden = !topic;
+    playlist.href = selected.dataset.playlist!;
+    document.getElementById('talk-count')!.textContent = count
+      ? count + (count === 1 ? ' talk' : ' talks') : 'No talks found. Try another name or topic.';
+  }
+  for (const button of topics) button.onclick = () => { selected = button; filter(); };
+  search.oninput = lightning.onchange = filter;
+  reset.onclick = () => {
+    selected = topics[0];
+    lightning.checked = false;
+    search.value = '';
+    filter();
+    search.focus();
+  };
+  document.querySelectorAll<HTMLElement>('[data-control]').forEach(el => el.hidden = false);
+  filter();
+
+  // Keep ordinary YouTube links usable without scripts and for new tabs.
+  // No YouTube requests until someone chooses a recording.
+  const dialog = document.querySelector<HTMLDialogElement>('#watch')!;
+  const screen = document.getElementById('screen')!;
+  dialog.onclose = () => screen.replaceChildren();
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-video]')) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+      event.preventDefault();
+      const title = link.querySelector('h3')!.innerText.replace(/^Watch\s*/, '');
+      document.getElementById('watch-title')!.textContent = title;
+      document.getElementById('watch-speaker')!.textContent = link.querySelector('[data-speaker]')!.textContent;
+      document.getElementById('watch-description')!.textContent = link.parentElement!.dataset.description!;
+      document.querySelector<HTMLAnchorElement>('#watch-link')!.href = link.href;
+      const frame = document.createElement('iframe');
+      frame.className = 'size-full';
+      frame.title = title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.video + '?autoplay=1&rel=0';
+      screen.replaceChildren(frame);
+      dialog.showModal();
+    });
+  }
+</script>
